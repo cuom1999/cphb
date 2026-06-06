@@ -11,8 +11,8 @@
 \else
   \usepackage[vietnamese,provide=*]{babel}
   \usepackage{fontspec}
-  \setmainfont{DejaVu Serif}
-  \setsansfont{DejaVu Sans}
+  \setmainfont{TeX Gyre Schola}
+  \setsansfont{Latin Modern Sans}
   \setmonofont{DejaVu Sans Mono}
 \fi
 \usepackage{listings}
@@ -68,6 +68,9 @@
 \renewcommand{\contentsname}{Mục lục}
 \renewcommand{\bibname}{Tài liệu tham khảo}
 \renewcommand{\indexname}{Chỉ mục}
+\makeatletter
+\renewcommand*\numberline[1]{\hb@xt@\@tempdima{#1\hfil}\hspace{0.4em}}
+\makeatother
 
 \title{\Huge Cẩm nang lập trình thi đấu}
 \author{\Large Antti Laaksonen\\[1.5em]\normalsize Bản dịch tiếng Việt: cuom1999\\\normalsize \href{mailto:lephuocdinh99@gmail.com}{lephuocdinh99@gmail.com}}
