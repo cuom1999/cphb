@@ -1,70 +1,69 @@
-\chapter{Bit manipulation}
+\chapter{Thao tác bit}
 
-All data in computer programs is internally stored as bits,
-i.e., as numbers 0 and 1.
-This chapter discusses the bit representation
-of integers, and shows examples
-of how to use bit operations.
-It turns out that there are many uses for
-bit manipulation in algorithm programming.
+Mọi dữ liệu trong chương trình máy tính đều được lưu trữ bên trong
+dưới dạng bit, tức là các số 0 và 1.
+Chương này thảo luận về biểu diễn bit
+của số nguyên, và trình bày các ví dụ
+về cách sử dụng các phép toán bit.
+Hóa ra thao tác bit (bit manipulation) có rất nhiều ứng dụng
+trong lập trình thuật toán.
 
-\section{Bit representation}
+\section{Biểu diễn bit}
 
 \index{bit representation}
 
-In programming, an $n$ bit integer is internally
-stored as a binary number that consists of $n$ bits.
-For example, the C++ type \texttt{int} is
-a 32-bit type, which means that every \texttt{int}
-number consists of 32 bits.
+Trong lập trình, một số nguyên $n$ bit được lưu trữ bên trong
+dưới dạng một số nhị phân gồm $n$ bit.
+Ví dụ, kiểu C++ \texttt{int} là
+một kiểu 32 bit, nghĩa là mỗi số \texttt{int}
+gồm 32 bit.
 
-Here is the bit representation of
-the \texttt{int} number 43: 
+Đây là biểu diễn bit của
+số \texttt{int} 43:
 \[00000000000000000000000000101011\]
-The bits in the representation are indexed from right to left.
-To convert a bit representation $b_k \cdots b_2 b_1 b_0$ into a number,
-we can use the formula
+Các bit trong biểu diễn được đánh chỉ số từ phải sang trái.
+Để chuyển biểu diễn bit $b_k \cdots b_2 b_1 b_0$ thành một số,
+ta có thể dùng công thức
 \[b_k 2^k + \ldots + b_2 2^2 + b_1 2^1 + b_0 2^0.\]
-For example,
+Ví dụ,
 \[1 \cdot 2^5 + 1 \cdot 2^3 + 1 \cdot 2^1 + 1 \cdot 2^0 = 43.\]
 
-The bit representation of a number is either
-\key{signed} or \key{unsigned}.
-Usually a signed representation is used,
-which means that both negative and positive
-numbers can be represented.
-A signed variable of $n$ bits can contain any
-integer between $-2^{n-1}$ and $2^{n-1}-1$.
-For example, the \texttt{int} type in C++ is
-a signed type, so an \texttt{int} variable can contain any
-integer between $-2^{31}$ and $2^{31}-1$.
+Biểu diễn bit của một số có thể là
+\key{signed} hoặc \key{unsigned}.
+Thông thường, ta dùng biểu diễn có dấu,
+nghĩa là có thể biểu diễn cả số âm và số dương.
+Một biến có dấu gồm $n$ bit có thể chứa mọi
+số nguyên từ $-2^{n-1}$ đến $2^{n-1}-1$.
+Ví dụ, kiểu \texttt{int} trong C++ là
+một kiểu có dấu, nên một biến \texttt{int} có thể chứa mọi
+số nguyên từ $-2^{31}$ đến $2^{31}-1$.
 
-The first bit in a signed representation
-is the sign of the number (0 for nonnegative numbers
-and 1 for negative numbers), and
-the remaining $n-1$ bits contain the magnitude of the number.
-\key{Two's complement} is used, which means that the
-opposite number of a number is calculated by first
-inverting all the bits in the number,
-and then increasing the number by one.
+Bit đầu tiên trong một biểu diễn có dấu
+là dấu của số (0 cho số không âm
+và 1 cho số âm), và
+$n-1$ bit còn lại chứa độ lớn của số.
+\key{Two's complement} được sử dụng, nghĩa là số
+đối của một số được tính bằng cách trước hết
+đảo tất cả các bit trong số đó,
+rồi tăng số lên một.
 
-For example, the bit representation of
-the \texttt{int} number $-43$ is
+Ví dụ, biểu diễn bit của
+số \texttt{int} $-43$ là
 \[11111111111111111111111111010101.\]
 
-In an unsigned representation, only nonnegative
-numbers can be used, but the upper bound for the values is larger.
-An unsigned variable of $n$ bits can contain any
-integer between $0$ and $2^n-1$.
-For example, in C++, an \texttt{unsigned int} variable
-can contain any integer between $0$ and $2^{32}-1$.
+Trong biểu diễn không dấu, chỉ có thể dùng
+các số không âm, nhưng cận trên của giá trị lớn hơn.
+Một biến không dấu gồm $n$ bit có thể chứa mọi
+số nguyên từ $0$ đến $2^n-1$.
+Ví dụ, trong C++, một biến \texttt{unsigned int}
+có thể chứa mọi số nguyên từ $0$ đến $2^{32}-1$.
 
-There is a connection between the
-representations:
-a signed number $-x$ equals an unsigned number $2^n-x$.
-For example, the following code shows that
-the signed number $x=-43$ equals the unsigned
-number $y=2^{32}-43$:
+Có một mối liên hệ giữa các
+biểu diễn:
+một số có dấu $-x$ bằng với một số không dấu $2^n-x$.
+Ví dụ, đoạn mã sau cho thấy
+số có dấu $x=-43$ bằng với số không dấu
+$y=2^{32}-43$:
 \begin{lstlisting}
 int x = -43;
 unsigned int y = x;
@@ -72,13 +71,13 @@ cout << x << "\n"; // -43
 cout << y << "\n"; // 4294967253
 \end{lstlisting}
 
-If a number is larger than the upper bound
-of the bit representation, the number will overflow.
-In a signed representation,
-the next number after $2^{n-1}-1$ is $-2^{n-1}$,
-and in an unsigned representation,
-the next number after $2^n-1$ is $0$.
-For example, consider the following code:
+Nếu một số lớn hơn cận trên
+của biểu diễn bit, số đó sẽ bị tràn.
+Trong biểu diễn có dấu,
+số kế tiếp sau $2^{n-1}-1$ là $-2^{n-1}$,
+và trong biểu diễn không dấu,
+số kế tiếp sau $2^n-1$ là $0$.
+Ví dụ, xét đoạn mã sau:
 \begin{lstlisting}
 int x = 2147483647
 cout << x << "\n"; // 2147483647
@@ -86,24 +85,24 @@ x++;
 cout << x << "\n"; // -2147483648
 \end{lstlisting}
 
-Initially, the value of $x$ is $2^{31}-1$.
-This is the largest value that can be stored
-in an \texttt{int} variable,
-so the next number after $2^{31}-1$ is $-2^{31}$.
+Ban đầu, giá trị của $x$ là $2^{31}-1$.
+Đây là giá trị lớn nhất có thể được lưu
+trong một biến \texttt{int},
+nên số kế tiếp sau $2^{31}-1$ là $-2^{31}$.
 
 
-\section{Bit operations}
+\section{Các phép toán bit}
 
 \newcommand\XOR{\mathbin{\char`\^}}
 
-\subsubsection{And operation}
+\subsubsection{Phép and}
 
 \index{and operation}
 
-The \key{and} operation $x$ \& $y$ produces a number
-that has one bits in positions where both
-$x$ and $y$ have one bits.
-For example, $22$ \& $26$ = 18, because
+Phép toán \key{and} $x$ \& $y$ tạo ra một số
+có các bit một ở những vị trí mà cả
+$x$ và $y$ đều có bit một.
+Ví dụ, $22$ \& $26$ = 18, vì
 
 \begin{center}
 \begin{tabular}{rrr}
@@ -114,21 +113,21 @@ For example, $22$ \& $26$ = 18, because
 \end{tabular}
 \end{center}
 
-Using the and operation, we can check if a number
-$x$ is even because
-$x$ \& $1$ = 0 if $x$ is even, and
-$x$ \& $1$ = 1 if $x$ is odd.
-More generally, $x$ is divisible by $2^k$
-exactly when $x$ \& $(2^k-1)$ = 0.
+Dùng phép and, ta có thể kiểm tra một số
+$x$ có chẵn hay không vì
+$x$ \& $1$ = 0 nếu $x$ chẵn, và
+$x$ \& $1$ = 1 nếu $x$ lẻ.
+Tổng quát hơn, $x$ chia hết cho $2^k$
+đúng khi và chỉ khi $x$ \& $(2^k-1)$ = 0.
 
-\subsubsection{Or operation}
+\subsubsection{Phép or}
 
 \index{or operation}
 
-The \key{or} operation $x$ | $y$ produces a number
-that has one bits in positions where at least one
-of $x$ and $y$ have one bits.
-For example, $22$ | $26$ = 30, because
+Phép toán \key{or} $x$ | $y$ tạo ra một số
+có các bit một ở những vị trí mà ít nhất một
+trong $x$ và $y$ có bit một.
+Ví dụ, $22$ | $26$ = 30, vì
 
 \begin{center}
 \begin{tabular}{rrr}
@@ -139,14 +138,14 @@ For example, $22$ | $26$ = 30, because
 \end{tabular}
 \end{center}
 
-\subsubsection{Xor operation}
+\subsubsection{Phép xor}
 
 \index{xor operation}
 
-The \key{xor} operation $x$ $\XOR$ $y$ produces a number
-that has one bits in positions where exactly one
-of $x$ and $y$ have one bits.
-For example, $22$ $\XOR$ $26$ = 12, because
+Phép toán \key{xor} $x$ $\XOR$ $y$ tạo ra một số
+có các bit một ở những vị trí mà đúng một
+trong $x$ và $y$ có bit một.
+Ví dụ, $22$ $\XOR$ $26$ = 12, vì
 
 \begin{center}
 \begin{tabular}{rrr}
@@ -157,21 +156,21 @@ $\XOR$ & 11010 & (26) \\
 \end{tabular}
 \end{center}
 
-\subsubsection{Not operation}
+\subsubsection{Phép not}
 
 \index{not operation}
 
-The \key{not} operation \textasciitilde$x$
-produces a number where all the bits of $x$
-have been inverted.
-The formula \textasciitilde$x = -x-1$ holds,
-for example, \textasciitilde$29 = -30$.
+Phép toán \key{not} \textasciitilde$x$
+tạo ra một số trong đó tất cả các bit của $x$
+đã bị đảo.
+Công thức \textasciitilde$x = -x-1$ luôn đúng,
+ví dụ, \textasciitilde$29 = -30$.
 
-The result of the not operation at the bit level
-depends on the length of the bit representation,
-because the operation inverts all bits.
-For example, if the numbers are 32-bit
-\texttt{int} numbers, the result is as follows:
+Kết quả của phép not ở mức bit
+phụ thuộc vào độ dài của biểu diễn bit,
+vì phép toán này đảo tất cả các bit.
+Ví dụ, nếu các số là các số \texttt{int}
+32 bit, kết quả như sau:
 
 \begin{center}
 \begin{tabular}{rrrr}
@@ -180,34 +179,34 @@ $x$ & = & 29 &   00000000000000000000000000011101 \\
 \end{tabular}
 \end{center}
 
-\subsubsection{Bit shifts}
+\subsubsection{Dịch bit}
 
 \index{bit shift}
 
-The left bit shift $x < < k$ appends $k$
-zero bits to the number,
-and the right bit shift $x > > k$
-removes the $k$ last bits from the number.
-For example, $14 < < 2 = 56$,
-because $14$ and $56$ correspond to 1110 and 111000.
-Similarly, $49 > > 3 = 6$,
-because $49$ and $6$ correspond to 110001 and 110.
+Phép dịch bit trái $x < < k$ thêm $k$
+bit không vào cuối số,
+và phép dịch bit phải $x > > k$
+loại bỏ $k$ bit cuối của số.
+Ví dụ, $14 < < 2 = 56$,
+vì $14$ và $56$ tương ứng với 1110 và 111000.
+Tương tự, $49 > > 3 = 6$,
+vì $49$ và $6$ tương ứng với 110001 và 110.
 
-Note that $x < < k$
-corresponds to multiplying $x$ by $2^k$,
-and $x > > k$
-corresponds to dividing $x$ by $2^k$
-rounded down to an integer.
+Lưu ý rằng $x < < k$
+tương ứng với việc nhân $x$ với $2^k$,
+và $x > > k$
+tương ứng với việc chia $x$ cho $2^k$
+rồi làm tròn xuống thành một số nguyên.
 
-\subsubsection{Applications}
+\subsubsection{Ứng dụng}
 
-A number of the form $1 < < k$ has a one bit
-in position $k$ and all other bits are zero,
-so we can use such numbers to access single bits of numbers.
-In particular, the $k$th bit of a number is one
-exactly when $x$ \& $(1 < < k)$ is not zero.
-The following code prints the bit representation
-of an \texttt{int} number $x$:
+Một số có dạng $1 < < k$ có một bit một
+ở vị trí $k$ và tất cả các bit khác bằng không,
+nên ta có thể dùng những số như vậy để truy cập từng bit riêng lẻ của số.
+Cụ thể, bit thứ $k$ của một số là một
+đúng khi và chỉ khi $x$ \& $(1 < < k)$ khác không.
+Đoạn mã sau in biểu diễn bit
+của một số \texttt{int} $x$:
 
 \begin{lstlisting}
 for (int i = 31; i >= 0; i--) {
@@ -216,48 +215,48 @@ for (int i = 31; i >= 0; i--) {
 }
 \end{lstlisting}
 
-It is also possible to modify single bits
-of numbers using similar ideas.
-For example, the formula $x$ | $(1 < < k)$
-sets the $k$th bit of $x$ to one,
-the formula
+Cũng có thể sửa đổi từng bit riêng lẻ
+của số bằng các ý tưởng tương tự.
+Ví dụ, công thức $x$ | $(1 < < k)$
+đặt bit thứ $k$ của $x$ thành một,
+công thức
 $x$ \& \textasciitilde $(1 < < k)$
-sets the $k$th bit of $x$ to zero,
-and the formula
+đặt bit thứ $k$ của $x$ thành không,
+và công thức
 $x$ $\XOR$ $(1 < < k)$
-inverts the $k$th bit of $x$.
+đảo bit thứ $k$ của $x$.
 
-The formula $x$ \& $(x-1)$ sets the last
-one bit of $x$ to zero,
-and the formula $x$ \& $-x$ sets all the
-one bits to zero, except for the last one bit.
-The formula $x$ | $(x-1)$
-inverts all the bits after the last one bit.
-Also note that a positive number $x$ is
-a power of two exactly when $x$ \& $(x-1) = 0$.
+Công thức $x$ \& $(x-1)$ đặt bit một
+cuối cùng của $x$ thành không,
+và công thức $x$ \& $-x$ đặt tất cả các
+bit một thành không, ngoại trừ bit một cuối cùng.
+Công thức $x$ | $(x-1)$
+đảo tất cả các bit sau bit một cuối cùng.
+Ngoài ra, lưu ý rằng một số dương $x$ là
+một lũy thừa của hai đúng khi và chỉ khi $x$ \& $(x-1) = 0$.
 
-\subsubsection*{Additional functions}
+\subsubsection*{Các hàm bổ sung}
 
-The g++ compiler provides the following
-functions for counting bits:
+Trình biên dịch g++ cung cấp các hàm
+sau để đếm bit:
 
 \begin{itemize}
 \item
 $\texttt{\_\_builtin\_clz}(x)$:
-the number of zeros at the beginning of the number
+số lượng số không ở đầu số
 \item
 $\texttt{\_\_builtin\_ctz}(x)$:
-the number of zeros at the end of the number
+số lượng số không ở cuối số
 \item
 $\texttt{\_\_builtin\_popcount}(x)$:
-the number of ones in the number
+số lượng bit một trong số
 \item
 $\texttt{\_\_builtin\_parity}(x)$:
-the parity (even or odd) of the number of ones
+tính chẵn lẻ (even or odd) của số lượng bit một
 \end{itemize}
 \begin{samepage}
 
-The functions can be used as follows:
+Các hàm có thể được sử dụng như sau:
 \begin{lstlisting}
 int x = 5328; // 00000000000000000001010011010000
 cout << __builtin_clz(x) << "\n"; // 19
@@ -267,35 +266,35 @@ cout << __builtin_parity(x) << "\n"; // 1
 \end{lstlisting}
 \end{samepage}
 
-While the above functions only support \texttt{int} numbers,
-there are also \texttt{long long} versions of
-the functions available with the suffix \texttt{ll}.
+Trong khi các hàm trên chỉ hỗ trợ số \texttt{int},
+cũng có các phiên bản \texttt{long long} của
+các hàm này với hậu tố \texttt{ll}.
 
-\section{Representing sets}
+\section{Biểu diễn tập hợp}
 
-Every subset of a set
+Mọi tập con của một tập
 $\{0,1,2,\ldots,n-1\}$
-can be represented as an $n$ bit integer
-whose one bits indicate which
-elements belong to the subset.
-This is an efficient way to represent sets,
-because every element requires only one bit of memory,
-and set operations can be implemented as bit operations.
+có thể được biểu diễn bằng một số nguyên $n$ bit
+mà các bit một cho biết những
+phần tử nào thuộc về tập con.
+Đây là một cách hiệu quả để biểu diễn tập hợp,
+vì mỗi phần tử chỉ cần một bit bộ nhớ,
+và các phép toán trên tập hợp có thể được cài đặt bằng phép toán bit.
 
-For example, since \texttt{int} is a 32-bit type,
-an \texttt{int} number can represent any subset
-of the set $\{0,1,2,\ldots,31\}$.
-The bit representation of the set $\{1,3,4,8\}$ is
+Ví dụ, vì \texttt{int} là một kiểu 32 bit,
+một số \texttt{int} có thể biểu diễn bất kỳ tập con nào
+của tập $\{0,1,2,\ldots,31\}$.
+Biểu diễn bit của tập $\{1,3,4,8\}$ là
 \[00000000000000000000000100011010,\]
-which corresponds to the number $2^8+2^4+2^3+2^1=282$.
+tương ứng với số $2^8+2^4+2^3+2^1=282$.
 
-\subsubsection{Set implementation}
+\subsubsection{Cài đặt tập hợp}
 
-The following code declares an \texttt{int}
-variable $x$ that can contain
-a subset of $\{0,1,2,\ldots,31\}$.
-After this, the code adds the elements 1, 3, 4 and 8
-to the set and prints the size of the set.
+Đoạn mã sau khai báo một biến \texttt{int}
+$x$ có thể chứa
+một tập con của $\{0,1,2,\ldots,31\}$.
+Sau đó, đoạn mã thêm các phần tử 1, 3, 4 và 8
+vào tập hợp và in kích thước của tập hợp.
 \begin{lstlisting}
 int x = 0;
 x |= (1<<1);
@@ -304,8 +303,8 @@ x |= (1<<4);
 x |= (1<<8);
 cout << __builtin_popcount(x) << "\n"; // 4
 \end{lstlisting}
-Then, the following code prints all
-elements that belong to the set:
+Tiếp theo, đoạn mã sau in tất cả
+các phần tử thuộc về tập hợp:
 \begin{lstlisting}
 for (int i = 0; i < 32; i++) {
     if (x&(1<<i)) cout << i << " ";
@@ -313,24 +312,24 @@ for (int i = 0; i < 32; i++) {
 // output: 1 3 4 8
 \end{lstlisting}
 
-\subsubsection{Set operations}
+\subsubsection{Phép toán tập hợp}
 
-Set operations can be implemented as follows as bit operations:
+Các phép toán tập hợp có thể được cài đặt như sau bằng phép toán bit:
 
 \begin{center}
 \begin{tabular}{lll}
-& set syntax & bit syntax \\
+& cú pháp tập hợp & cú pháp bit \\
 \hline
-intersection & $a \cap b$ & $a$ \& $b$ \\
-union & $a \cup b$ & $a$ | $b$ \\
-complement & $\bar a$ & \textasciitilde$a$ \\
-difference & $a \setminus b$ & $a$ \& (\textasciitilde$b$) \\
+giao & $a \cap b$ & $a$ \& $b$ \\
+hợp & $a \cup b$ & $a$ | $b$ \\
+bù & $\bar a$ & \textasciitilde$a$ \\
+hiệu & $a \setminus b$ & $a$ \& (\textasciitilde$b$) \\
 \end{tabular}
 \end{center}
 
-For example, the following code first constructs
-the sets $x=\{1,3,4,8\}$ and $y=\{3,6,8,9\}$,
-and then constructs the set $z = x \cup y = \{1,3,4,6,8,9\}$:
+Ví dụ, đoạn mã sau trước hết xây dựng
+các tập $x=\{1,3,4,8\}$ và $y=\{3,6,8,9\}$,
+rồi xây dựng tập $z = x \cup y = \{1,3,4,6,8,9\}$:
 
 \begin{lstlisting}
 int x = (1<<1)|(1<<3)|(1<<4)|(1<<8);
@@ -339,18 +338,18 @@ int z = x|y;
 cout << __builtin_popcount(z) << "\n"; // 6
 \end{lstlisting}
 
-\subsubsection{Iterating through subsets}
+\subsubsection{Duyệt các tập con}
 
-The following code goes through
-the subsets of $\{0,1,\ldots,n-1\}$:
+Đoạn mã sau duyệt qua
+các tập con của $\{0,1,\ldots,n-1\}$:
 
 \begin{lstlisting}
 for (int b = 0; b < (1<<n); b++) {
     // process subset b
 }
 \end{lstlisting}
-The following code goes through
-the subsets with exactly $k$ elements:
+Đoạn mã sau duyệt qua
+các tập con có đúng $k$ phần tử:
 \begin{lstlisting}
 for (int b = 0; b < (1<<n); b++) {
     if (__builtin_popcount(b) == k) {
@@ -358,8 +357,8 @@ for (int b = 0; b < (1<<n); b++) {
     }
 }
 \end{lstlisting}
-The following code goes through the subsets
-of a set $x$:
+Đoạn mã sau duyệt qua các tập con
+của một tập $x$:
 \begin{lstlisting}
 int b = 0;
 do {
@@ -367,45 +366,45 @@ do {
 } while (b=(b-x)&x);
 \end{lstlisting}
 
-\section{Bit optimizations}
+\section{Tối ưu hóa bằng bit}
 
-Many algorithms can be optimized using
-bit operations.
-Such optimizations do not change the
-time complexity of the algorithm,
-but they may have a large impact
-on the actual running time of the code.
-In this section we discuss examples
-of such situations.
+Nhiều thuật toán có thể được tối ưu hóa bằng
+các phép toán bit.
+Những tối ưu hóa như vậy không thay đổi
+độ phức tạp thời gian của thuật toán,
+nhưng chúng có thể có ảnh hưởng lớn
+đến thời gian chạy thực tế của mã.
+Trong mục này, ta thảo luận một số ví dụ
+về các tình huống như vậy.
 
-\subsubsection{Hamming distances}
+\subsubsection{Khoảng cách Hamming}
 
 \index{Hamming distance}
-The \key{Hamming distance}
-$\texttt{hamming}(a,b)$ between two
-strings $a$ and $b$ of equal length is
-the number of positions where the strings differ.
-For example,
+\key{Hamming distance}
+$\texttt{hamming}(a,b)$ giữa hai
+xâu $a$ và $b$ có cùng độ dài là
+số vị trí mà hai xâu khác nhau.
+Ví dụ,
 \[\texttt{hamming}(01101,11001)=2.\]
 
-Consider the following problem: Given
-a list of $n$ bit strings, each of length $k$,
-calculate the minimum Hamming distance
-between two strings in the list.
-For example, the answer for $[00111,01101,11110]$
-is 2, because
+Xét bài toán sau: Cho
+một danh sách gồm $n$ xâu bit, mỗi xâu có độ dài $k$,
+tính khoảng cách Hamming nhỏ nhất
+giữa hai xâu trong danh sách.
+Ví dụ, đáp án cho $[00111,01101,11110]$
+là 2, vì
 \begin{itemize}[noitemsep]
 \item $\texttt{hamming}(00111,01101)=2$,
-\item $\texttt{hamming}(00111,11110)=3$, and
+\item $\texttt{hamming}(00111,11110)=3$, và
 \item $\texttt{hamming}(01101,11110)=3$.
 \end{itemize}
 
-A straightforward way to solve the problem is
-to go through all pairs of strings and calculate
-their Hamming distances,
-which yields an $O(n^2 k)$ time algorithm.
-The following function can be used to
-calculate distances:
+Một cách trực tiếp để giải bài toán là
+duyệt qua tất cả các cặp xâu và tính
+khoảng cách Hamming của chúng,
+tạo ra một thuật toán thời gian $O(n^2 k)$.
+Hàm sau có thể được dùng để
+tính khoảng cách:
 \begin{lstlisting}
 int hamming(string a, string b) {
     int d = 0;
@@ -416,40 +415,40 @@ int hamming(string a, string b) {
 }
 \end{lstlisting}
 
-However, if $k$ is small, we can optimize the code
-by storing the bit strings as integers and
-calculating the Hamming distances using bit operations.
-In particular, if $k \le 32$, we can just store
-the strings as \texttt{int} values and use the
-following function to calculate distances:
+Tuy nhiên, nếu $k$ nhỏ, ta có thể tối ưu hóa mã
+bằng cách lưu các xâu bit dưới dạng số nguyên và
+tính khoảng cách Hamming bằng phép toán bit.
+Cụ thể, nếu $k \le 32$, ta chỉ cần lưu
+các xâu dưới dạng giá trị \texttt{int} và dùng
+hàm sau để tính khoảng cách:
 \begin{lstlisting}
 int hamming(int a, int b) {
     return __builtin_popcount(a^b);
 }
 \end{lstlisting}
-In the above function, the xor operation constructs
-a bit string that has one bits in positions
-where $a$ and $b$ differ.
-Then, the number of bits is calculated using
-the \texttt{\_\_builtin\_popcount} function.
+Trong hàm trên, phép xor xây dựng
+một xâu bit có các bit một ở những vị trí
+mà $a$ và $b$ khác nhau.
+Sau đó, số lượng bit được tính bằng
+hàm \texttt{\_\_builtin\_popcount}.
 
-To compare the implementations, we generated
-a list of 10000 random bit strings of length 30.
-Using the first approach, the search took
-13.5 seconds, and after the bit optimization,
-it only took 0.5 seconds.
-Thus, the bit optimized code was almost
-30 times faster than the original code.
+Để so sánh các cách cài đặt, chúng tôi sinh
+một danh sách gồm 10000 xâu bit ngẫu nhiên có độ dài 30.
+Với cách đầu tiên, việc tìm kiếm mất
+13.5 giây, và sau khi tối ưu hóa bằng bit,
+nó chỉ mất 0.5 giây.
+Vì vậy, mã được tối ưu hóa bằng bit nhanh hơn gần
+30 lần so với mã ban đầu.
 
-\subsubsection{Counting subgrids}
+\subsubsection{Đếm lưới con}
 
-As another example, consider the
-following problem:
-Given an $n \times n$ grid whose
-each square is either black (1) or white (0),
-calculate the number of subgrids
-whose all corners are black.
-For example, the grid
+Là một ví dụ khác, xét
+bài toán sau:
+Cho một lưới $n \times n$ mà
+mỗi ô là đen (1) hoặc trắng (0),
+tính số lưới con
+có tất cả các góc đều màu đen.
+Ví dụ, lưới
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
 \fill[black] (1,1) rectangle (2,2);
@@ -463,7 +462,7 @@ For example, the grid
 \draw (0,0) grid (5,5);
 \end{tikzpicture}
 \end{center}
-contains two such subgrids:
+chứa hai lưới con như vậy:
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
 \fill[black] (1,1) rectangle (2,2);
@@ -491,70 +490,70 @@ contains two such subgrids:
 \end{tikzpicture}
 \end{center}
 
-There is an $O(n^3)$ time algorithm for solving the problem:
-go through all $O(n^2)$ pairs of rows and for each pair
-$(a,b)$ calculate the number of columns that contain a black
-square in both rows in $O(n)$ time.
-The following code assumes that $\texttt{color}[y][x]$
-denotes the color in row $y$ and column $x$:
+Có một thuật toán thời gian $O(n^3)$ để giải bài toán:
+duyệt qua tất cả $O(n^2)$ cặp hàng và với mỗi cặp
+$(a,b)$ tính số cột có một ô đen
+ở cả hai hàng trong thời gian $O(n)$.
+Đoạn mã sau giả sử rằng $\texttt{color}[y][x]$
+biểu thị màu ở hàng $y$ và cột $x$:
 \begin{lstlisting}
 int count = 0;
 for (int i = 0; i < n; i++) {
     if (color[a][i] == 1 && color[b][i] == 1) count++;
 }
 \end{lstlisting}
-Then, those columns
-account for $\texttt{count}(\texttt{count}-1)/2$ subgrids with black corners,
-because we can choose any two of them to form a subgrid.
+Khi đó, các cột đó
+đóng góp $\texttt{count}(\texttt{count}-1)/2$ lưới con có góc đen,
+vì ta có thể chọn bất kỳ hai cột nào trong chúng để tạo thành một lưới con.
 
-To optimize this algorithm, we divide the grid into blocks
-of columns such that each block consists of $N$
-consecutive columns. Then, each row is stored as
-a list of $N$-bit numbers that describe the colors
-of the squares. Now we can process $N$ columns at the same time
-using bit operations. In the following code,
-$\texttt{color}[y][k]$ represents
-a block of $N$ colors as bits.
+Để tối ưu hóa thuật toán này, ta chia lưới thành các khối
+cột sao cho mỗi khối gồm $N$
+cột liên tiếp. Sau đó, mỗi hàng được lưu dưới dạng
+một danh sách các số $N$ bit mô tả màu
+của các ô. Bây giờ ta có thể xử lý $N$ cột cùng lúc
+bằng phép toán bit. Trong đoạn mã sau,
+$\texttt{color}[y][k]$ biểu diễn
+một khối gồm $N$ màu dưới dạng bit.
 \begin{lstlisting}
 int count = 0;
 for (int i = 0; i <= n/N; i++) {
     count += __builtin_popcount(color[a][i]&color[b][i]);
 }
 \end{lstlisting}
-The resulting algorithm works in $O(n^3/N)$ time.
+Thuật toán thu được chạy trong thời gian $O(n^3/N)$.
 
-We generated a random grid of size $2500 \times 2500$
-and compared the original and bit optimized implementation.
-While the original code took $29.6$ seconds,
-the bit optimized version only took $3.1$ seconds
-with $N=32$ (\texttt{int} numbers) and $1.7$ seconds
-with $N=64$ (\texttt{long long} numbers).
+Chúng tôi sinh một lưới ngẫu nhiên kích thước $2500 \times 2500$
+và so sánh cách cài đặt ban đầu với cách cài đặt được tối ưu hóa bằng bit.
+Trong khi mã ban đầu mất $29.6$ giây,
+phiên bản tối ưu hóa bằng bit chỉ mất $3.1$ giây
+với $N=32$ (các số \texttt{int}) và $1.7$ giây
+với $N=64$ (các số \texttt{long long}).
 
-\section{Dynamic programming}
+\section{Quy hoạch động}
 
-Bit operations provide an efficient and convenient
-way to implement dynamic programming algorithms
-whose states contain subsets of elements,
-because such states can be stored as integers.
-Next we discuss examples of combining
-bit operations and dynamic programming.
+Các phép toán bit cung cấp một cách hiệu quả và tiện lợi
+để cài đặt các thuật toán quy hoạch động
+mà trạng thái chứa các tập con của các phần tử,
+vì những trạng thái như vậy có thể được lưu dưới dạng số nguyên.
+Tiếp theo, ta thảo luận các ví dụ về việc kết hợp
+phép toán bit và quy hoạch động.
 
-\subsubsection{Optimal selection}
+\subsubsection{Lựa chọn tối ưu}
 
-As a first example, consider the following problem:
-We are given the prices of $k$ products
-over $n$ days, and we want to buy each product
-exactly once.
-However, we are allowed to buy at most one product
-in a day.
-What is the minimum total price?
-For example, consider the following scenario ($k=3$ and $n=8$):
+Là ví dụ đầu tiên, xét bài toán sau:
+Ta được cho giá của $k$ sản phẩm
+trong $n$ ngày, và muốn mua mỗi sản phẩm
+đúng một lần.
+Tuy nhiên, ta chỉ được phép mua nhiều nhất một sản phẩm
+trong một ngày.
+Tổng giá nhỏ nhất là bao nhiêu?
+Ví dụ, xét tình huống sau ($k=3$ và $n=8$):
 \begin{center}
 \begin{tikzpicture}[scale=.65]
     \draw (0, 0) grid (8,3);
-    \node at (-2.5,2.5) {product 0};
-    \node at (-2.5,1.5) {product 1};
-    \node at (-2.5,0.5) {product 2};
+    \node at (-2.5,2.5) {sản phẩm 0};
+    \node at (-2.5,1.5) {sản phẩm 1};
+    \node at (-2.5,0.5) {sản phẩm 2};
 
     \foreach \x in {0,...,7}
         {\node at (\x+0.5,3.5) {\x};}
@@ -566,16 +565,16 @@ For example, consider the following scenario ($k=3$ and $n=8$):
         {\node at (\x+0.5,0.5) {\v};}
 \end{tikzpicture}
 \end{center}
-In this scenario, the minimum total price is $5$:
+Trong tình huống này, tổng giá nhỏ nhất là $5$:
 \begin{center}
 \begin{tikzpicture}[scale=.65]
     \fill [color=lightgray] (1, 1) rectangle (2, 2);
     \fill [color=lightgray] (3, 2) rectangle (4, 3);
     \fill [color=lightgray] (6, 0) rectangle (7, 1);
     \draw (0, 0) grid (8,3);
-    \node at (-2.5,2.5) {product 0};
-    \node at (-2.5,1.5) {product 1};
-    \node at (-2.5,0.5) {product 2};
+    \node at (-2.5,2.5) {sản phẩm 0};
+    \node at (-2.5,1.5) {sản phẩm 1};
+    \node at (-2.5,0.5) {sản phẩm 2};
 
     \foreach \x in {0,...,7}
         {\node at (\x+0.5,3.5) {\x};}
@@ -588,47 +587,47 @@ In this scenario, the minimum total price is $5$:
 \end{tikzpicture}
 \end{center}
 
-Let $\texttt{price}[x][d]$ denote the price of product $x$
-on day $d$.
-For example, in the above scenario $\texttt{price}[2][3] = 7$.
-Then, let $\texttt{total}(S,d)$ denote the minimum total
-price for buying a subset $S$ of products by day $d$.
-Using this function, the solution to the problem is
+Gọi $\texttt{price}[x][d]$ là giá của sản phẩm $x$
+vào ngày $d$.
+Ví dụ, trong tình huống trên $\texttt{price}[2][3] = 7$.
+Tiếp theo, gọi $\texttt{total}(S,d)$ là tổng giá nhỏ nhất
+để mua một tập con $S$ các sản phẩm trước hoặc trong ngày $d$.
+Dùng hàm này, lời giải của bài toán là
 $\texttt{total}(\{0 \ldots k-1\},n-1)$.
 
-First, $\texttt{total}(\emptyset,d) = 0$,
-because it does not cost anything to buy an empty set,
-and $\texttt{total}(\{x\},0) = \texttt{price}[x][0]$,
-because there is one way to buy one product on the first day.
-Then, the following recurrence can be used:
+Trước hết, $\texttt{total}(\emptyset,d) = 0$,
+vì không tốn chi phí gì để mua một tập rỗng,
+và $\texttt{total}(\{x\},0) = \texttt{price}[x][0]$,
+vì có một cách để mua một sản phẩm vào ngày đầu tiên.
+Sau đó, có thể dùng công thức truy hồi sau:
 \begin{equation*}
 \begin{split}
 \texttt{total}(S,d) = \min( & \texttt{total}(S,d-1), \\
 & \min_{x \in S} (\texttt{total}(S \setminus x,d-1)+\texttt{price}[x][d]))
 \end{split}
 \end{equation*}
-This means that we either do not buy any product on day $d$
-or buy a product $x$ that belongs to $S$.
-In the latter case, we remove $x$ from $S$ and add the
-price of $x$ to the total price.
+Điều này có nghĩa là ta hoặc không mua sản phẩm nào vào ngày $d$,
+hoặc mua một sản phẩm $x$ thuộc $S$.
+Trong trường hợp sau, ta loại $x$ khỏi $S$ và cộng
+giá của $x$ vào tổng giá.
 
-The next step is to calculate the values of the function
-using dynamic programming.
-To store the function values, we declare an array
+Bước tiếp theo là tính các giá trị của hàm
+bằng quy hoạch động.
+Để lưu các giá trị của hàm, ta khai báo một mảng
 \begin{lstlisting}
 int total[1<<K][N];
 \end{lstlisting}
-where $K$ and $N$ are suitably large constants.
-The first dimension of the array corresponds to a bit
-representation of a subset.
+trong đó $K$ và $N$ là các hằng đủ lớn.
+Chiều đầu tiên của mảng tương ứng với một biểu diễn bit
+của một tập con.
 
-First, the cases where $d=0$ can be processed as follows:
+Trước hết, các trường hợp $d=0$ có thể được xử lý như sau:
 \begin{lstlisting}
 for (int x = 0; x < k; x++) {
     total[1<<x][0] = price[x][0];
 }
 \end{lstlisting}
-Then, the recurrence translates into the following code:
+Sau đó, công thức truy hồi được chuyển thành đoạn mã sau:
 \begin{lstlisting}
 for (int d = 1; d < n; d++) {
     for (int s = 0; s < (1<<k); s++) {
@@ -642,35 +641,35 @@ for (int d = 1; d < n; d++) {
     }
 }
 \end{lstlisting}
-The time complexity of the algorithm is $O(n 2^k k)$.
+Độ phức tạp thời gian của thuật toán là $O(n 2^k k)$.
 
-\subsubsection{From permutations to subsets}
+\subsubsection{Từ hoán vị đến tập con}
 
-Using dynamic programming, it is often possible
-to change an iteration over permutations into
-an iteration over subsets\footnote{This technique was introduced in 1962
-by M. Held and R. M. Karp \cite{hel62}.}.
-The benefit of this is that
-$n!$, the number of permutations,
-is much larger than $2^n$, the number of subsets.
-For example, if $n=20$, then
-$n! \approx 2.4 \cdot 10^{18}$ and $2^n \approx 10^6$.
-Thus, for certain values of $n$,
-we can efficiently go through the subsets but not through the permutations.
+Dùng quy hoạch động, thường có thể
+chuyển một vòng lặp trên các hoán vị thành
+một vòng lặp trên các tập con\footnote{Kỹ thuật này được giới thiệu năm 1962
+bởi M. Held và R. M. Karp \cite{hel62}.}.
+Lợi ích của việc này là
+$n!$, số lượng hoán vị,
+lớn hơn rất nhiều so với $2^n$, số lượng tập con.
+Ví dụ, nếu $n=20$, thì
+$n! \approx 2.4 \cdot 10^{18}$ và $2^n \approx 10^6$.
+Do đó, với một số giá trị của $n$,
+ta có thể duyệt các tập con một cách hiệu quả nhưng không thể duyệt các hoán vị.
 
-As an example, consider the following problem:
-There is an elevator with maximum weight $x$,
-and $n$ people with known weights
-who want to get from the ground floor
-to the top floor.
-What is the minimum number of rides needed
-if the people enter the elevator in an optimal order?
+Là một ví dụ, xét bài toán sau:
+Có một thang máy với trọng lượng tối đa $x$,
+và $n$ người với trọng lượng đã biết
+muốn đi từ tầng trệt
+lên tầng cao nhất.
+Cần ít nhất bao nhiêu lượt đi
+nếu mọi người vào thang máy theo một thứ tự tối ưu?
 
-For example, suppose that $x=10$, $n=5$
-and the weights are as follows:
+Ví dụ, giả sử $x=10$, $n=5$
+và các trọng lượng như sau:
 \begin{center}
 \begin{tabular}{ll}
-person & weight \\
+người & trọng lượng \\
 \hline
 0 & 2 \\
 1 & 3 \\
@@ -679,60 +678,60 @@ person & weight \\
 4 & 6 \\
 \end{tabular}
 \end{center}
-In this case, the minimum number of rides is 2.
-One optimal order is $\{0,2,3,1,4\}$,
-which partitions the people into two rides:
-first $\{0,2,3\}$ (total weight 10),
-and then $\{1,4\}$ (total weight 9).
+Trong trường hợp này, số lượt đi nhỏ nhất là 2.
+Một thứ tự tối ưu là $\{0,2,3,1,4\}$,
+chia mọi người thành hai lượt đi:
+đầu tiên $\{0,2,3\}$ (tổng trọng lượng 10),
+và sau đó $\{1,4\}$ (tổng trọng lượng 9).
 
-The problem can be easily solved in $O(n! n)$ time
-by testing all possible permutations of $n$ people.
-However, we can use dynamic programming to get
-a more efficient $O(2^n n)$ time algorithm.
-The idea is to calculate for each subset of people
-two values: the minimum number of rides needed and
-the minimum weight of people who ride in the last group.
+Bài toán có thể được giải dễ dàng trong thời gian $O(n! n)$
+bằng cách thử tất cả các hoán vị có thể của $n$ người.
+Tuy nhiên, ta có thể dùng quy hoạch động để có
+một thuật toán hiệu quả hơn với thời gian $O(2^n n)$.
+Ý tưởng là tính cho mỗi tập con người
+hai giá trị: số lượt đi nhỏ nhất cần thiết và
+trọng lượng nhỏ nhất của những người đi trong nhóm cuối cùng.
 
-Let $\texttt{weight}[p]$ denote the weight of
-person $p$.
-We define two functions:
-$\texttt{rides}(S)$ is the minimum number of
-rides for a subset $S$,
-and $\texttt{last}(S)$ is the minimum weight
-of the last ride.
-For example, in the above scenario
-\[ \texttt{rides}(\{1,3,4\})=2 \hspace{10px} \textrm{and}
+Gọi $\texttt{weight}[p]$ là trọng lượng của
+người $p$.
+Ta định nghĩa hai hàm:
+$\texttt{rides}(S)$ là số lượt đi nhỏ nhất cho
+một tập con $S$,
+và $\texttt{last}(S)$ là trọng lượng nhỏ nhất
+của lượt đi cuối cùng.
+Ví dụ, trong tình huống trên
+\[ \texttt{rides}(\{1,3,4\})=2 \hspace{10px} \textrm{và}
 \hspace{10px} \texttt{last}(\{1,3,4\})=5,\]
-because the optimal rides are $\{1,4\}$ and $\{3\}$,
-and the second ride has weight 5.
-Of course, our final goal is to calculate the value
-of $\texttt{rides}(\{0 \ldots n-1\})$.
+vì các lượt đi tối ưu là $\{1,4\}$ và $\{3\}$,
+và lượt đi thứ hai có trọng lượng 5.
+Dĩ nhiên, mục tiêu cuối cùng của ta là tính giá trị
+của $\texttt{rides}(\{0 \ldots n-1\})$.
 
-We can calculate the values
-of the functions recursively and then apply
-dynamic programming.
-The idea is to go through all people
-who belong to $S$ and optimally
-choose the last person $p$ who enters the elevator.
-Each such choice yields a subproblem
-for a smaller subset of people.
-If $\texttt{last}(S \setminus p)+\texttt{weight}[p] \le x$,
-we can add $p$ to the last ride.
-Otherwise, we have to reserve a new ride
-that initially only contains $p$.
+Ta có thể tính các giá trị
+của các hàm một cách đệ quy rồi áp dụng
+quy hoạch động.
+Ý tưởng là duyệt qua tất cả những người
+thuộc $S$ và chọn tối ưu
+người cuối cùng $p$ bước vào thang máy.
+Mỗi lựa chọn như vậy tạo ra một bài toán con
+cho một tập người nhỏ hơn.
+Nếu $\texttt{last}(S \setminus p)+\texttt{weight}[p] \le x$,
+ta có thể thêm $p$ vào lượt đi cuối cùng.
+Ngược lại, ta phải dành một lượt đi mới
+mà ban đầu chỉ chứa $p$.
 
-To implement dynamic programming,
-we declare an array
+Để cài đặt quy hoạch động,
+ta khai báo một mảng
 \begin{lstlisting}
 pair<int,int> best[1<<N];
 \end{lstlisting}
-that contains for each subset $S$
-a pair $(\texttt{rides}(S),\texttt{last}(S))$.
-We set the value for an empty group as follows:
+chứa cho mỗi tập con $S$
+một cặp $(\texttt{rides}(S),\texttt{last}(S))$.
+Ta đặt giá trị cho nhóm rỗng như sau:
 \begin{lstlisting}
 best[0] = {1,0};
 \end{lstlisting}
-Then, we can fill the array as follows:
+Sau đó, ta có thể điền mảng như sau:
 
 \begin{lstlisting}
 for (int s = 1; s < (1<<n); s++) {
@@ -754,22 +753,22 @@ for (int s = 1; s < (1<<n); s++) {
     }
 }
 \end{lstlisting}
-Note that the above loop guarantees that
-for any two subsets $S_1$ and $S_2$
-such that $S_1 \subset S_2$, we process $S_1$ before $S_2$.
-Thus, the dynamic programming values are calculated in the
-correct order.
+Lưu ý rằng vòng lặp trên đảm bảo rằng
+với bất kỳ hai tập con $S_1$ và $S_2$
+sao cho $S_1 \subset S_2$, ta xử lý $S_1$ trước $S_2$.
+Do đó, các giá trị quy hoạch động được tính theo
+đúng thứ tự.
 
-\subsubsection{Counting subsets}
+\subsubsection{Đếm tập con}
 
-Our last problem in this chapter is as follows:
-Let $X=\{0 \ldots n-1\}$, and each subset $S \subset X$
-is assigned an integer $\texttt{value}[S]$.
-Our task is to calculate for each $S$
+Bài toán cuối cùng của chúng ta trong chương này như sau:
+Cho $X=\{0 \ldots n-1\}$, và mỗi tập con $S \subset X$
+được gán một số nguyên $\texttt{value}[S]$.
+Nhiệm vụ của ta là tính cho mỗi $S$
 \[\texttt{sum}(S) = \sum_{A \subset S} \texttt{value}[A],\]
-i.e., the sum of values of subsets of $S$.
+tức là tổng giá trị của các tập con của $S$.
 
-For example, suppose that $n=3$ and the values are as follows:
+Ví dụ, giả sử $n=3$ và các giá trị như sau:
 \begin{multicols}{2}
 \begin{itemize}
 \item $\texttt{value}[\emptyset] = 3$
@@ -782,7 +781,7 @@ For example, suppose that $n=3$ and the values are as follows:
 \item $\texttt{value}[\{0,1,2\}] = 3$
 \end{itemize}
 \end{multicols}
-In this case, for example,
+Trong trường hợp này, ví dụ,
 \begin{equation*}
 \begin{split}
 \texttt{sum}(\{0,2\}) &= \texttt{value}[\emptyset]+\texttt{value}[\{0\}]+\texttt{value}[\{2\}]+\texttt{value}[\{0,2\}] \\ 
@@ -790,51 +789,51 @@ In this case, for example,
 \end{split}
 \end{equation*}
 
-Because there are a total of $2^n$ subsets,
-one possible solution is to go through all
-pairs of subsets in $O(2^{2n})$ time.
-However, using dynamic programming, we
-can solve the problem in $O(2^n n)$ time.
-The idea is to focus on sums where the
-elements that may be removed from $S$ are restricted.
+Vì có tổng cộng $2^n$ tập con,
+một lời giải khả dĩ là duyệt qua tất cả
+các cặp tập con trong thời gian $O(2^{2n})$.
+Tuy nhiên, bằng quy hoạch động, ta
+có thể giải bài toán trong thời gian $O(2^n n)$.
+Ý tưởng là tập trung vào các tổng mà
+các phần tử có thể được loại khỏi $S$ bị giới hạn.
 
-Let $\texttt{partial}(S,k)$ denote the sum of
-values of subsets of $S$ with the restriction
-that only elements $0 \ldots k$
-may be removed from $S$.
-For example,
+Gọi $\texttt{partial}(S,k)$ là tổng
+giá trị của các tập con của $S$ với ràng buộc
+rằng chỉ các phần tử $0 \ldots k$
+có thể bị loại khỏi $S$.
+Ví dụ,
 \[\texttt{partial}(\{0,2\},1)=\texttt{value}[\{2\}]+\texttt{value}[\{0,2\}],\]
-because we may only remove elements $0 \ldots 1$.
-We can calculate values of \texttt{sum} using
-values of \texttt{partial}, because
+vì ta chỉ có thể loại các phần tử $0 \ldots 1$.
+Ta có thể tính các giá trị của \texttt{sum} bằng
+các giá trị của \texttt{partial}, vì
 \[\texttt{sum}(S) = \texttt{partial}(S,n-1).\]
-The base cases for the function are
+Các trường hợp cơ sở của hàm là
 \[\texttt{partial}(S,-1)=\texttt{value}[S],\]
-because in this case no elements can be removed from $S$.
-Then, in the general case we can use the following recurrence:
+vì trong trường hợp này không phần tử nào có thể bị loại khỏi $S$.
+Sau đó, trong trường hợp tổng quát, ta có thể dùng công thức truy hồi sau:
 \begin{equation*}
     \texttt{partial}(S,k) = \begin{cases}
                \texttt{partial}(S,k-1) & k \notin S \\
                \texttt{partial}(S,k-1) + \texttt{partial}(S \setminus \{k\},k-1) & k \in S
            \end{cases}
 \end{equation*}
-Here we focus on the element $k$.
-If $k \in S$, we have two options: we may either keep $k$ in $S$
-or remove it from $S$.
+Ở đây ta tập trung vào phần tử $k$.
+Nếu $k \in S$, ta có hai lựa chọn: hoặc giữ $k$ trong $S$
+hoặc loại nó khỏi $S$.
 
-There is a particularly clever way to implement the
-calculation of sums. We can declare an array
+Có một cách đặc biệt khéo léo để cài đặt việc
+tính các tổng. Ta có thể khai báo một mảng
 \begin{lstlisting}
 int sum[1<<N];
 \end{lstlisting}
-that will contain the sum of each subset.
-The array is initialized as follows:
+sẽ chứa tổng của mỗi tập con.
+Mảng được khởi tạo như sau:
 \begin{lstlisting}
 for (int s = 0; s < (1<<n); s++) {
     sum[s] = value[s];
 }
 \end{lstlisting}
-Then, we can fill the array as follows:
+Sau đó, ta có thể điền mảng như sau:
 \begin{lstlisting}
 for (int k = 0; k < n; k++) {
     for (int s = 0; s < (1<<n); s++) {
@@ -842,8 +841,8 @@ for (int k = 0; k < n; k++) {
     }
 }
 \end{lstlisting}
-This code calculates the values of $\texttt{partial}(S,k)$
-for $k=0 \ldots n-1$ to the array \texttt{sum}.
-Since $\texttt{partial}(S,k)$ is always based on
-$\texttt{partial}(S,k-1)$, we can reuse the array
-\texttt{sum}, which yields a very efficient implementation.
+Đoạn mã này tính các giá trị của $\texttt{partial}(S,k)$
+với $k=0 \ldots n-1$ vào mảng \texttt{sum}.
+Vì $\texttt{partial}(S,k)$ luôn dựa trên
+$\texttt{partial}(S,k-1)$, ta có thể tái sử dụng mảng
+\texttt{sum}, tạo ra một cách cài đặt rất hiệu quả.

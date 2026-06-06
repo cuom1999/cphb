@@ -1,92 +1,89 @@
-\chapter{Introduction}
+\chapter{Giới thiệu}
 
-Competitive programming combines two topics:
-(1) the design of algorithms and (2) the implementation of algorithms.
+Lập trình thi đấu (Competitive Programming) kết hợp hai chủ đề:
+(1) thiết kế thuật toán (design of algorithms) và (2) cài đặt thuật toán (implementation of algorithms).
 
-The \key{design of algorithms} consists of problem solving
-and mathematical thinking.
-Skills for analyzing problems and solving them
-creatively are needed.
-An algorithm for solving a problem
-has to be both correct and efficient,
-and the core of the problem is often
-about inventing an efficient algorithm.
+\key{Thiết kế thuật toán (design of algorithms)} bao gồm giải quyết bài toán
+và tư duy toán học.
+Cần có kỹ năng phân tích bài toán và giải chúng
+một cách sáng tạo.
+Một thuật toán để giải một bài toán
+phải vừa đúng vừa hiệu quả,
+và cốt lõi của bài toán thường là
+nghĩ ra một thuật toán hiệu quả.
 
-Theoretical knowledge of algorithms
-is important to competitive programmers.
-Typically, a solution to a problem is
-a combination of well-known techniques and
-new insights.
-The techniques that appear in competitive programming
-also form the basis for the scientific research
-of algorithms.
+Kiến thức lý thuyết về thuật toán
+rất quan trọng đối với người lập trình thi đấu.
+Thông thường, lời giải cho một bài toán là
+sự kết hợp giữa các kỹ thuật quen thuộc và
+những quan sát mới.
+Các kỹ thuật xuất hiện trong lập trình thi đấu
+cũng tạo thành nền tảng cho nghiên cứu khoa học
+về thuật toán.
 
-The \key{implementation of algorithms} requires good
-programming skills.
-In competitive programming, the solutions
-are graded by testing an implemented algorithm
-using a set of test cases.
-Thus, it is not enough that the idea of the
-algorithm is correct, but the implementation also
-has to be correct.
+\key{Cài đặt thuật toán (implementation of algorithms)} đòi hỏi
+kỹ năng lập trình tốt.
+Trong lập trình thi đấu, lời giải
+được chấm bằng cách kiểm thử một thuật toán đã cài đặt
+trên một tập các bộ test.
+Vì vậy, ý tưởng của thuật toán đúng là chưa đủ;
+phần cài đặt cũng phải đúng.
 
-A good coding style in contests is
-straightforward and concise.
-Programs should be written quickly,
-because there is not much time available.
-Unlike in traditional software engineering,
-the programs are short (usually at most a few
-hundred lines of code), and they do not need to 
-be maintained after the contest.
+Phong cách viết mã tốt trong các kỳ thi là
+trực tiếp và ngắn gọn.
+Chương trình cần được viết nhanh,
+vì thời gian không nhiều.
+Khác với kỹ nghệ phần mềm truyền thống,
+các chương trình thường ngắn (thường nhiều nhất chỉ vài
+trăm dòng mã), và không cần được bảo trì
+sau cuộc thi.
 
-\section{Programming languages}
+\section{Ngôn ngữ lập trình}
 
 \index{programming language}
 
-At the moment, the most popular programming
-languages used in contests are C++, Python and Java.
-For example, in Google Code Jam 2017,
-among the best 3,000 participants,
-79 \% used C++,
-16 \% used Python and
-8 \% used Java \cite{goo17}.
-Some participants also used several languages.
+Hiện nay, các ngôn ngữ lập trình
+phổ biến nhất được dùng trong các cuộc thi là C++, Python và Java.
+Ví dụ, trong Google Code Jam 2017,
+trong số 3,000 thí sinh tốt nhất,
+79 \% dùng C++,
+16 \% dùng Python và
+8 \% dùng Java \cite{goo17}.
+Một số thí sinh cũng dùng nhiều ngôn ngữ.
 
-Many people think that C++ is the best choice
-for a competitive programmer,
-and C++ is nearly always available in
-contest systems.
-The benefits of using C++ are that
-it is a very efficient language and
-its standard library contains a 
-large collection
-of data structures and algorithms.
+Nhiều người cho rằng C++ là lựa chọn tốt nhất
+cho một lập trình viên thi đấu,
+và C++ hầu như luôn có mặt trong
+các hệ thống thi.
+Lợi ích của việc dùng C++ là
+đây là một ngôn ngữ rất hiệu quả và
+thư viện chuẩn của nó chứa một
+tập lớn
+các cấu trúc dữ liệu và thuật toán.
 
-On the other hand, it is good to
-master several languages and understand
-their strengths.
-For example, if large integers are needed
-in the problem,
-Python can be a good choice, because it
-contains built-in operations for
-calculating with large integers.
-Still, most problems in programming contests
-are set so that
-using a specific programming language
-is not an unfair advantage.
+Mặt khác, việc thành thạo nhiều ngôn ngữ và hiểu
+điểm mạnh của chúng cũng rất hữu ích.
+Ví dụ, nếu bài toán cần số nguyên lớn,
+Python có thể là một lựa chọn tốt, vì nó
+có sẵn các phép toán để
+tính toán với số nguyên lớn.
+Dù vậy, hầu hết bài toán trong các cuộc thi lập trình
+được đặt ra sao cho
+việc dùng một ngôn ngữ lập trình cụ thể
+không tạo ra lợi thế không công bằng.
 
-All example programs in this book are written in C++,
-and the standard library's
-data structures and algorithms are often used.
-The programs follow the C++11 standard,
-which can be used in most contests nowadays.
-If you cannot program in C++ yet,
-now is a good time to start learning.
+Tất cả chương trình ví dụ trong cuốn sách này được viết bằng C++,
+và các cấu trúc dữ liệu cùng thuật toán của
+thư viện chuẩn thường xuyên được sử dụng.
+Các chương trình tuân theo chuẩn C++11,
+chuẩn này hiện có thể dùng trong hầu hết các cuộc thi.
+Nếu bạn chưa biết lập trình bằng C++,
+bây giờ là thời điểm tốt để bắt đầu học.
 
-\subsubsection{C++ code template}
+\subsubsection{Mẫu mã C++}
 
-A typical C++ code template for competitive programming
-looks like this:
+Một mẫu mã C++ điển hình cho lập trình thi đấu
+có dạng như sau:
 
 \begin{lstlisting}
 #include <bits/stdc++.h>
@@ -98,51 +95,51 @@ int main() {
 }
 \end{lstlisting}
 
-The \texttt{\#include} line at the beginning
-of the code is a feature of the \texttt{g++} compiler
-that allows us to include the entire standard library.
-Thus, it is not needed to separately include
-libraries such as \texttt{iostream},
-\texttt{vector} and \texttt{algorithm},
-but rather they are available automatically.
+Dòng \texttt{\#include} ở đầu
+mã là một tính năng của trình biên dịch \texttt{g++}
+cho phép chúng ta đưa vào toàn bộ thư viện chuẩn.
+Vì vậy, không cần đưa riêng
+các thư viện như \texttt{iostream},
+\texttt{vector} và \texttt{algorithm};
+thay vào đó, chúng sẽ tự động sẵn dùng.
 
-The \texttt{using} line declares
-that the classes and functions
-of the standard library can be used directly
-in the code.
-Without the \texttt{using} line we would have
-to write, for example, \texttt{std::cout},
-but now it suffices to write \texttt{cout}.
+Dòng \texttt{using} khai báo
+rằng các lớp và hàm
+của thư viện chuẩn có thể được dùng trực tiếp
+trong mã.
+Nếu không có dòng \texttt{using}, chẳng hạn ta sẽ phải viết
+\texttt{std::cout},
+nhưng giờ chỉ cần viết \texttt{cout}.
 
-The code can be compiled using the following command:
+Mã có thể được biên dịch bằng lệnh sau:
 
 \begin{lstlisting}
 g++ -std=c++11 -O2 -Wall test.cpp -o test
 \end{lstlisting}
 
-This command produces a binary file \texttt{test}
-from the source code \texttt{test.cpp}.
-The compiler follows the C++11 standard
+Lệnh này tạo ra một tệp nhị phân \texttt{test}
+từ mã nguồn \texttt{test.cpp}.
+Trình biên dịch tuân theo chuẩn C++11
 (\texttt{-std=c++11}),
-optimizes the code (\texttt{-O2})
-and shows warnings about possible errors (\texttt{-Wall}).
+tối ưu mã (\texttt{-O2})
+và hiển thị cảnh báo về các lỗi có thể xảy ra (\texttt{-Wall}).
 
-\section{Input and output}
+\section{Nhập và xuất}
 
 \index{input and output}
 
-In most contests, standard streams are used for
-reading input and writing output.
-In C++, the standard streams are
-\texttt{cin} for input and \texttt{cout} for output.
-In addition, the C functions
-\texttt{scanf} and \texttt{printf} can be used.
+Trong hầu hết các cuộc thi, các luồng chuẩn được dùng để
+đọc input và ghi output.
+Trong C++, các luồng chuẩn là
+\texttt{cin} cho input và \texttt{cout} cho output.
+Ngoài ra, các hàm C
+\texttt{scanf} và \texttt{printf} cũng có thể được dùng.
 
-The input for the program usually consists of
-numbers and strings that are separated with
-spaces and newlines.
-They can be read from the \texttt{cin} stream
-as follows:
+Input của chương trình thường gồm
+các số và chuỗi được phân tách bằng
+dấu cách và ký tự xuống dòng.
+Chúng có thể được đọc từ luồng \texttt{cin}
+như sau:
 
 \begin{lstlisting}
 int a, b;
@@ -150,11 +147,11 @@ string x;
 cin >> a >> b >> x;
 \end{lstlisting}
 
-This kind of code always works,
-assuming that there is at least one space
-or newline between each element in the input.
-For example, the above code can read
-both of the following inputs:
+Kiểu mã này luôn hoạt động,
+miễn là giữa mỗi phần tử trong input
+có ít nhất một dấu cách hoặc ký tự xuống dòng.
+Ví dụ, đoạn mã trên có thể đọc
+cả hai input sau:
 \begin{lstlisting}
 123 456 monkey
 \end{lstlisting}
@@ -162,107 +159,107 @@ both of the following inputs:
 123    456
 monkey
 \end{lstlisting}
-The \texttt{cout} stream is used for output
-as follows:
+Luồng \texttt{cout} được dùng để ghi output
+như sau:
 \begin{lstlisting}
 int a = 123, b = 456;
 string x = "monkey";
 cout << a << " " << b << " " << x << "\n";
 \end{lstlisting}
 
-Input and output is sometimes
-a bottleneck in the program.
-The following lines at the beginning of the code
-make input and output more efficient:
+Nhập và xuất đôi khi là
+nút thắt cổ chai của chương trình.
+Các dòng sau ở đầu mã
+làm cho nhập và xuất hiệu quả hơn:
 
 \begin{lstlisting}
 ios::sync_with_stdio(0);
 cin.tie(0);
 \end{lstlisting}
 
-Note that the newline \texttt{"\textbackslash n"}
-works faster than \texttt{endl},
-because \texttt{endl} always causes
-a flush operation.
+Lưu ý rằng ký tự xuống dòng \texttt{"\textbackslash n"}
+chạy nhanh hơn \texttt{endl},
+vì \texttt{endl} luôn gây ra
+một thao tác flush.
 
-The C functions \texttt{scanf}
-and \texttt{printf} are an alternative
-to the C++ standard streams.
-They are usually a bit faster,
-but they are also more difficult to use.
-The following code reads two integers from the input:
+Các hàm C \texttt{scanf}
+và \texttt{printf} là một lựa chọn thay thế
+cho các luồng chuẩn của C++.
+Chúng thường nhanh hơn một chút,
+nhưng cũng khó dùng hơn.
+Đoạn mã sau đọc hai số nguyên từ input:
 \begin{lstlisting}
 int a, b;
 scanf("%d %d", &a, &b);
 \end{lstlisting}
-The following code prints two integers:
+Đoạn mã sau in hai số nguyên:
 \begin{lstlisting}
 int a = 123, b = 456;
 printf("%d %d\n", a, b);
 \end{lstlisting}
 
-Sometimes the program should read a whole line
-from the input, possibly containing spaces.
-This can be accomplished by using the
-\texttt{getline} function:
+Đôi khi chương trình cần đọc cả một dòng
+từ input, có thể chứa dấu cách.
+Việc này có thể được thực hiện bằng cách dùng
+hàm \texttt{getline}:
 
 \begin{lstlisting}
 string s;
 getline(cin, s);
 \end{lstlisting}
 
-If the amount of data is unknown, the following
-loop is useful:
+Nếu lượng dữ liệu không biết trước, vòng lặp sau
+rất hữu ích:
 \begin{lstlisting}
 while (cin >> x) {
     // code
 }
 \end{lstlisting}
-This loop reads elements from the input
-one after another, until there is no
-more data available in the input.
+Vòng lặp này đọc lần lượt các phần tử từ input,
+cho đến khi không còn
+dữ liệu nào trong input.
 
-In some contest systems, files are used for
-input and output.
-An easy solution for this is to write
-the code as usual using standard streams,
-but add the following lines to the beginning of the code:
+Trong một số hệ thống thi, các tệp được dùng cho
+input và output.
+Một cách đơn giản để xử lý là viết
+mã như bình thường bằng các luồng chuẩn,
+nhưng thêm các dòng sau vào đầu mã:
 \begin{lstlisting}
 freopen("input.txt", "r", stdin);
 freopen("output.txt", "w", stdout);
 \end{lstlisting}
-After this, the program reads the input from the file
-''input.txt'' and writes the output to the file
+Sau đó, chương trình đọc input từ tệp
+''input.txt'' và ghi output ra tệp
 ''output.txt''.
 
-\section{Working with numbers}
+\section{Làm việc với số}
 
 \index{integer}
 
-\subsubsection{Integers}
+\subsubsection{Số nguyên}
 
-The most used integer type in competitive programming
-is \texttt{int}, which is a 32-bit type with
-a value range of $-2^{31} \ldots 2^{31}-1$
-or about $-2 \cdot 10^9 \ldots 2 \cdot 10^9$.
-If the type \texttt{int} is not enough,
-the 64-bit type \texttt{long long} can be used.
-It has a value range of $-2^{63} \ldots 2^{63}-1$
-or about $-9 \cdot 10^{18} \ldots 9 \cdot 10^{18}$.
+Kiểu số nguyên được dùng nhiều nhất trong lập trình thi đấu
+là \texttt{int}, một kiểu 32 bit với
+miền giá trị $-2^{31} \ldots 2^{31}-1$
+hay xấp xỉ $-2 \cdot 10^9 \ldots 2 \cdot 10^9$.
+Nếu kiểu \texttt{int} không đủ,
+có thể dùng kiểu 64 bit \texttt{long long}.
+Nó có miền giá trị $-2^{63} \ldots 2^{63}-1$
+hay xấp xỉ $-9 \cdot 10^{18} \ldots 9 \cdot 10^{18}$.
 
-The following code defines a
-\texttt{long long} variable:
+Đoạn mã sau định nghĩa một biến
+\texttt{long long}:
 \begin{lstlisting}
 long long x = 123456789123456789LL;
 \end{lstlisting}
-The suffix \texttt{LL} means that the
-type of the number is \texttt{long long}.
+Hậu tố \texttt{LL} có nghĩa là
+kiểu của số là \texttt{long long}.
 
-A common mistake when using the type \texttt{long long}
-is that the type \texttt{int} is still used somewhere
-in the code.
-For example, the following code contains
-a subtle error:
+Một lỗi phổ biến khi dùng kiểu \texttt{long long}
+là kiểu \texttt{int} vẫn còn được dùng ở đâu đó
+trong mã.
+Ví dụ, đoạn mã sau chứa
+một lỗi khó nhận ra:
 
 \begin{lstlisting}
 int a = 123456789;
@@ -270,48 +267,48 @@ long long b = a*a;
 cout << b << "\n"; // -1757895751
 \end{lstlisting}
 
-Even though the variable \texttt{b} is of type \texttt{long long},
-both numbers in the expression \texttt{a*a}
-are of type \texttt{int} and the result is
-also of type \texttt{int}.
-Because of this, the variable \texttt{b} will
-contain a wrong result.
-The problem can be solved by changing the type
-of \texttt{a} to \texttt{long long} or
-by changing the expression to \texttt{(long long)a*a}.
+Dù biến \texttt{b} có kiểu \texttt{long long},
+cả hai số trong biểu thức \texttt{a*a}
+đều có kiểu \texttt{int} và kết quả
+cũng có kiểu \texttt{int}.
+Vì vậy, biến \texttt{b} sẽ
+chứa một kết quả sai.
+Có thể giải quyết vấn đề bằng cách đổi kiểu
+của \texttt{a} thành \texttt{long long} hoặc
+đổi biểu thức thành \texttt{(long long)a*a}.
 
-Usually contest problems are set so that the
-type \texttt{long long} is enough.
-Still, it is good to know that
-the \texttt{g++} compiler also provides
-a 128-bit type \texttt{\_\_int128\_t}
-with a value range of
-$-2^{127} \ldots 2^{127}-1$ or about $-10^{38} \ldots 10^{38}$.
-However, this type is not available in all contest systems.
+Thông thường, các bài toán thi được đặt sao cho
+kiểu \texttt{long long} là đủ.
+Dù vậy, cũng nên biết rằng
+trình biên dịch \texttt{g++} còn cung cấp
+kiểu 128 bit \texttt{\_\_int128\_t}
+với miền giá trị
+$-2^{127} \ldots 2^{127}-1$ hay xấp xỉ $-10^{38} \ldots 10^{38}$.
+Tuy nhiên, kiểu này không có trong mọi hệ thống thi.
 
-\subsubsection{Modular arithmetic}
+\subsubsection{Số học modulo (Modular arithmetic)}
 
 \index{remainder}
 \index{modular arithmetic}
 
-We denote by $x \bmod m$ the remainder
-when $x$ is divided by $m$.
-For example, $17 \bmod 5 = 2$,
-because $17 = 3 \cdot 5 + 2$.
+Ta ký hiệu $x \bmod m$ là phần dư
+khi $x$ được chia cho $m$.
+Ví dụ, $17 \bmod 5 = 2$,
+vì $17 = 3 \cdot 5 + 2$.
 
-Sometimes, the answer to a problem is a
-very large number but it is enough to
-output it ''modulo $m$'', i.e.,
-the remainder when the answer is divided by $m$
-(for example, ''modulo $10^9+7$'').
-The idea is that even if the actual answer
-is very large,
-it suffices to use the types
-\texttt{int} and \texttt{long long}.
+Đôi khi đáp án của một bài toán là một
+số rất lớn nhưng chỉ cần
+in nó ''modulo $m$'', tức là
+phần dư khi đáp án được chia cho $m$
+(ví dụ, ''modulo $10^9+7$'').
+Ý tưởng là dù đáp án thật sự
+rất lớn,
+ta vẫn chỉ cần dùng các kiểu
+\texttt{int} và \texttt{long long}.
 
-An important property of the remainder is that
-in addition, subtraction and multiplication,
-the remainder can be taken before the operation:
+Một tính chất quan trọng của phần dư là
+trong phép cộng, phép trừ và phép nhân,
+có thể lấy phần dư trước khi thực hiện phép toán:
 
 \[
 \begin{array}{rcr}
@@ -321,11 +318,11 @@ the remainder can be taken before the operation:
 \end{array}
 \]
 
-Thus, we can take the remainder after every operation
-and the numbers will never become too large.
+Vì vậy, ta có thể lấy phần dư sau mỗi phép toán
+và các số sẽ không bao giờ trở nên quá lớn.
 
-For example, the following code calculates $n!$,
-the factorial of $n$, modulo $m$:
+Ví dụ, đoạn mã sau tính $n!$,
+giai thừa của $n$, modulo $m$:
 \begin{lstlisting}
 long long x = 1;
 for (int i = 2; i <= n; i++) {
@@ -334,75 +331,75 @@ for (int i = 2; i <= n; i++) {
 cout << x%m << "\n";
 \end{lstlisting}
 
-Usually we want the remainder to always
-be between $0\ldots m-1$.
-However, in C++ and other languages,
-the remainder of a negative number
-is either zero or negative.
-An easy way to make sure there
-are no negative remainders is to first calculate
-the remainder as usual and then add $m$
-if the result is negative:
+Thông thường ta muốn phần dư luôn
+nằm trong khoảng $0\ldots m-1$.
+Tuy nhiên, trong C++ và các ngôn ngữ khác,
+phần dư của một số âm
+có thể bằng không hoặc âm.
+Một cách đơn giản để bảo đảm
+không có phần dư âm là trước hết tính
+phần dư như bình thường rồi cộng thêm $m$
+nếu kết quả âm:
 \begin{lstlisting}
 x = x%m;
 if (x < 0) x += m;
 \end{lstlisting}
-However, this is only needed when there
-are subtractions in the code and the
-remainder may become negative.
+Tuy nhiên, điều này chỉ cần thiết khi
+trong mã có phép trừ và
+phần dư có thể trở thành âm.
 
-\subsubsection{Floating point numbers}
+\subsubsection{Số thực dấu phẩy động}
 
 \index{floating point number}
 
-The usual floating point types in
-competitive programming are
-the 64-bit \texttt{double}
-and, as an extension in the \texttt{g++} compiler,
-the 80-bit \texttt{long double}.
-In most cases, \texttt{double} is enough,
-but \texttt{long double} is more accurate.
+Các kiểu số thực dấu phẩy động thường dùng trong
+lập trình thi đấu là
+\texttt{double} 64 bit
+và, như một phần mở rộng trong trình biên dịch \texttt{g++},
+\texttt{long double} 80 bit.
+Trong hầu hết trường hợp, \texttt{double} là đủ,
+nhưng \texttt{long double} chính xác hơn.
 
-The required precision of the answer
-is usually given in the problem statement.
-An easy way to output the answer is to use
-the \texttt{printf} function
-and give the number of decimal places
-in the formatting string.
-For example, the following code prints
-the value of $x$ with 9 decimal places:
+Độ chính xác cần thiết của đáp án
+thường được nêu trong đề bài.
+Một cách đơn giản để in đáp án là dùng
+hàm \texttt{printf}
+và đưa số chữ số thập phân
+vào chuỗi định dạng.
+Ví dụ, đoạn mã sau in
+giá trị của $x$ với 9 chữ số thập phân:
 
 \begin{lstlisting}
 printf("%.9f\n", x);
 \end{lstlisting}
 
-A difficulty when using floating point numbers
-is that some numbers cannot be represented
-accurately as floating point numbers,
-and there will be rounding errors.
-For example, the result of the following code
-is surprising:
+Một khó khăn khi dùng số thực dấu phẩy động
+là một số số không thể được biểu diễn
+chính xác dưới dạng số thực dấu phẩy động,
+và sẽ có sai số làm tròn.
+Ví dụ, kết quả của đoạn mã sau
+khá bất ngờ:
 
 \begin{lstlisting}
 double x = 0.3*3+0.1;
 printf("%.20f\n", x); // 0.99999999999999988898
 \end{lstlisting}
 
-Due to a rounding error,
-the value of \texttt{x} is a bit smaller than 1,
-while the correct value would be 1.
+Do sai số làm tròn,
+giá trị của \texttt{x} nhỏ hơn 1 một chút,
+trong khi giá trị đúng phải là 1.
 
-It is risky to compare floating point numbers
-with the \texttt{==} operator,
-because it is possible that the values should be
-equal but they are not because of precision errors.
-A better way to compare floating point numbers
-is to assume that two numbers are equal
-if the difference between them is less than $\varepsilon$,
-where $\varepsilon$ is a small number.
+So sánh các số thực dấu phẩy động
+bằng toán tử \texttt{==} là rủi ro,
+vì có thể các giá trị đáng lẽ
+bằng nhau nhưng lại không bằng do sai số độ chính xác.
+Cách tốt hơn để so sánh số thực dấu phẩy động
+là giả sử hai số bằng nhau
+nếu hiệu giữa chúng nhỏ hơn $\varepsilon$,
+trong đó $\varepsilon$ là một số nhỏ.
 
-In practice, the numbers can be compared
-as follows ($\varepsilon=10^{-9}$):
+Trong thực tế, có thể so sánh các số
+như sau ($\varepsilon=10^{-9}$):
 
 \begin{lstlisting}
 if (abs(a-b) < 1e-9) {
@@ -410,223 +407,223 @@ if (abs(a-b) < 1e-9) {
 }
 \end{lstlisting}
 
-Note that while floating point numbers are inaccurate,
-integers up to a certain limit can still be
-represented accurately.
-For example, using \texttt{double},
-it is possible to accurately represent all
-integers whose absolute value is at most $2^{53}$.
+Lưu ý rằng tuy số thực dấu phẩy động không chính xác,
+các số nguyên đến một giới hạn nhất định vẫn có thể
+được biểu diễn chính xác.
+Ví dụ, khi dùng \texttt{double},
+có thể biểu diễn chính xác mọi
+số nguyên có giá trị tuyệt đối không vượt quá $2^{53}$.
 
-\section{Shortening code}
+\section{Rút gọn mã}
 
-Short code is ideal in competitive programming,
-because programs should be written
-as fast as possible.
-Because of this, competitive programmers often define
-shorter names for datatypes and other parts of code.
+Mã ngắn là lý tưởng trong lập trình thi đấu,
+vì chương trình cần được viết
+nhanh nhất có thể.
+Vì vậy, các lập trình viên thi đấu thường định nghĩa
+tên ngắn hơn cho kiểu dữ liệu và các phần khác của mã.
 
-\subsubsection{Type names}
+\subsubsection{Tên kiểu}
 \index{tuppdef@\texttt{typedef}}
-Using the command \texttt{typedef}
-it is possible to give a shorter name
-to a datatype.
-For example, the name \texttt{long long} is long,
-so we can define a shorter name \texttt{ll}:
+Dùng lệnh \texttt{typedef}
+có thể đặt một tên ngắn hơn
+cho một kiểu dữ liệu.
+Ví dụ, tên \texttt{long long} khá dài,
+nên ta có thể định nghĩa tên ngắn hơn \texttt{ll}:
 \begin{lstlisting}
 typedef long long ll;
 \end{lstlisting}
-After this, the code
+Sau đó, đoạn mã
 \begin{lstlisting}
 long long a = 123456789;
 long long b = 987654321;
 cout << a*b << "\n";
 \end{lstlisting}
-can be shortened as follows:
+có thể được rút gọn như sau:
 \begin{lstlisting}
 ll a = 123456789;
 ll b = 987654321;
 cout << a*b << "\n";
 \end{lstlisting}
 
-The command \texttt{typedef}
-can also be used with more complex types.
-For example, the following code gives
-the name \texttt{vi} for a vector of integers
-and the name \texttt{pi} for a pair
-that contains two integers.
+Lệnh \texttt{typedef}
+cũng có thể được dùng với các kiểu phức tạp hơn.
+Ví dụ, đoạn mã sau đặt
+tên \texttt{vi} cho một vector các số nguyên
+và tên \texttt{pi} cho một pair
+chứa hai số nguyên.
 \begin{lstlisting}
 typedef vector<int> vi;
 typedef pair<int,int> pi;
 \end{lstlisting}
 
-\subsubsection{Macros}
+\subsubsection{Macro}
 \index{macro}
-Another way to shorten code is to define
-\key{macros}.
-A macro means that certain strings in
-the code will be changed before the compilation.
-In C++, macros are defined using the
-\texttt{\#define} keyword.
+Một cách khác để rút gọn mã là định nghĩa
+\key{macro (macros)}.
+Macro có nghĩa là một số chuỗi nhất định trong
+mã sẽ được thay đổi trước khi biên dịch.
+Trong C++, macro được định nghĩa bằng
+từ khóa \texttt{\#define}.
 
-For example, we can define the following macros:
+Ví dụ, ta có thể định nghĩa các macro sau:
 \begin{lstlisting}
 #define F first
 #define S second
 #define PB push_back
 #define MP make_pair
 \end{lstlisting}
-After this, the code
+Sau đó, đoạn mã
 \begin{lstlisting}
 v.push_back(make_pair(y1,x1));
 v.push_back(make_pair(y2,x2));
 int d = v[i].first+v[i].second;
 \end{lstlisting}
-can be shortened as follows:
+có thể được rút gọn như sau:
 \begin{lstlisting}
 v.PB(MP(y1,x1));
 v.PB(MP(y2,x2));
 int d = v[i].F+v[i].S;
 \end{lstlisting}
 
-A macro can also have parameters
-which makes it possible to shorten loops and other
-structures.
-For example, we can define the following macro:
+Macro cũng có thể có tham số,
+nhờ đó có thể rút gọn vòng lặp và các
+cấu trúc khác.
+Ví dụ, ta có thể định nghĩa macro sau:
 \begin{lstlisting}
 #define REP(i,a,b) for (int i = a; i <= b; i++)
 \end{lstlisting}
-After this, the code
+Sau đó, đoạn mã
 \begin{lstlisting}
 for (int i = 1; i <= n; i++) {
     search(i);
 }
 \end{lstlisting}
-can be shortened as follows:
+có thể được rút gọn như sau:
 \begin{lstlisting}
 REP(i,1,n) {
     search(i);
 }
 \end{lstlisting}
 
-Sometimes macros cause bugs that may be difficult
-to detect. For example, consider the following macro
-that calculates the square of a number:
+Đôi khi macro gây ra lỗi có thể khó
+phát hiện. Ví dụ, xét macro sau
+tính bình phương của một số:
 \begin{lstlisting}
 #define SQ(a) a*a
 \end{lstlisting}
-This macro \emph{does not} always work as expected.
-For example, the code
+Macro này \emph{không} phải lúc nào cũng hoạt động như mong đợi.
+Ví dụ, đoạn mã
 \begin{lstlisting}
 cout << SQ(3+3) << "\n";
 \end{lstlisting}
-corresponds to the code
+tương ứng với đoạn mã
 \begin{lstlisting}
 cout << 3+3*3+3 << "\n"; // 15
 \end{lstlisting}
 
-A better version of the macro is as follows:
+Một phiên bản tốt hơn của macro là:
 \begin{lstlisting}
 #define SQ(a) (a)*(a)
 \end{lstlisting}
-Now the code
+Bây giờ đoạn mã
 \begin{lstlisting}
 cout << SQ(3+3) << "\n";
 \end{lstlisting}
-corresponds to the code
+tương ứng với đoạn mã
 \begin{lstlisting}
 cout << (3+3)*(3+3) << "\n"; // 36
 \end{lstlisting}
 
 
-\section{Mathematics}
+\section{Toán học}
 
-Mathematics plays an important role in competitive
-programming, and it is not possible to become
-a successful competitive programmer without
-having good mathematical skills.
-This section discusses some important
-mathematical concepts and formulas that
-are needed later in the book.
+Toán học đóng vai trò quan trọng trong lập trình
+thi đấu, và không thể trở thành
+một lập trình viên thi đấu thành công nếu
+không có kỹ năng toán học tốt.
+Phần này thảo luận một số
+khái niệm và công thức toán học quan trọng
+cần dùng ở các phần sau của cuốn sách.
 
-\subsubsection{Sum formulas}
+\subsubsection{Công thức tổng}
 
-Each sum of the form
+Mỗi tổng có dạng
 \[\sum_{x=1}^n x^k = 1^k+2^k+3^k+\ldots+n^k,\]
-where $k$ is a positive integer,
-has a closed-form formula that is a
-polynomial of degree $k+1$.
-For example\footnote{\index{Faulhaber's formula}
-There is even a general formula for such sums, called \key{Faulhaber's formula},
-but it is too complex to be presented here.},
+trong đó $k$ là một số nguyên dương,
+có một công thức đóng là
+một đa thức bậc $k+1$.
+Ví dụ\footnote{\index{Faulhaber's formula}
+Thậm chí còn có một công thức tổng quát cho các tổng như vậy, gọi là \key{công thức Faulhaber (Faulhaber's formula)},
+nhưng nó quá phức tạp để trình bày ở đây.},
 \[\sum_{x=1}^n x = 1+2+3+\ldots+n = \frac{n(n+1)}{2}\]
-and
+và
 \[\sum_{x=1}^n x^2 = 1^2+2^2+3^2+\ldots+n^2 = \frac{n(n+1)(2n+1)}{6}.\]
 
-An \key{arithmetic progression} is a \index{arithmetic progression}
-sequence of numbers
-where the difference between any two consecutive
-numbers is constant.
-For example,
+\key{Cấp số cộng (arithmetic progression)} là một \index{arithmetic progression}
+dãy số
+mà hiệu giữa hai số liên tiếp bất kỳ
+là hằng số.
+Ví dụ,
 \[3, 7, 11, 15\]
-is an arithmetic progression with constant 4.
-The sum of an arithmetic progression can be calculated
-using the formula
-\[\underbrace{a + \cdots + b}_{n \,\, \textrm{numbers}} = \frac{n(a+b)}{2}\]
-where $a$ is the first number,
-$b$ is the last number and
-$n$ is the amount of numbers.
-For example,
+là một cấp số cộng với công sai 4.
+Tổng của một cấp số cộng có thể được tính
+bằng công thức
+\[\underbrace{a + \cdots + b}_{n \,\, \textrm{số}} = \frac{n(a+b)}{2}\]
+trong đó $a$ là số đầu tiên,
+$b$ là số cuối cùng và
+$n$ là số lượng số.
+Ví dụ,
 \[3+7+11+15=\frac{4 \cdot (3+15)}{2} = 36.\]
-The formula is based on the fact
-that the sum consists of $n$ numbers and
-the value of each number is $(a+b)/2$ on average.
+Công thức dựa trên thực tế
+rằng tổng gồm $n$ số và
+giá trị trung bình của mỗi số là $(a+b)/2$.
 
 \index{geometric progression}
-A \key{geometric progression} is a sequence
-of numbers
-where the ratio between any two consecutive
-numbers is constant.
-For example,
+\key{Cấp số nhân (geometric progression)} là một dãy
+các số
+mà tỉ số giữa hai số liên tiếp bất kỳ
+là hằng số.
+Ví dụ,
 \[3,6,12,24\]
-is a geometric progression with constant 2.
-The sum of a geometric progression can be calculated
-using the formula
+là một cấp số nhân với công bội 2.
+Tổng của một cấp số nhân có thể được tính
+bằng công thức
 \[a + ak + ak^2 + \cdots + b = \frac{bk-a}{k-1}\]
-where $a$ is the first number,
-$b$ is the last number and the
-ratio between consecutive numbers is $k$.
-For example,
+trong đó $a$ là số đầu tiên,
+$b$ là số cuối cùng và
+tỉ số giữa hai số liên tiếp là $k$.
+Ví dụ,
 \[3+6+12+24=\frac{24 \cdot 2 - 3}{2-1} = 45.\]
 
-This formula can be derived as follows. Let
+Công thức này có thể được suy ra như sau. Đặt
 \[ S = a + ak + ak^2 + \cdots + b .\]
-By multiplying both sides by $k$, we get
+Nhân hai vế với $k$, ta được
 \[ kS = ak + ak^2 + ak^3 + \cdots + bk,\]
-and solving the equation
+và giải phương trình
 \[ kS-S = bk-a\]
-yields the formula.
+sẽ thu được công thức.
 
-A special case of a sum of a geometric progression is the formula
+Một trường hợp đặc biệt của tổng cấp số nhân là công thức
 \[1+2+4+8+\ldots+2^{n-1}=2^n-1.\]
 
 \index{harmonic sum}
 
-A \key{harmonic sum} is a sum of the form
+\key{Tổng điều hòa (harmonic sum)} là tổng có dạng
 \[ \sum_{x=1}^n \frac{1}{x} = 1+\frac{1}{2}+\frac{1}{3}+\ldots+\frac{1}{n}.\]
 
-An upper bound for a harmonic sum is $\log_2(n)+1$.
-Namely, we can
-modify each term $1/k$ so that $k$ becomes
-the nearest power of two that does not exceed $k$.
-For example, when $n=6$, we can estimate
-the sum as follows:
+Một cận trên cho tổng điều hòa là $\log_2(n)+1$.
+Cụ thể, ta có thể
+thay đổi mỗi hạng tử $1/k$ sao cho $k$ trở thành
+lũy thừa của hai gần nhất không vượt quá $k$.
+Ví dụ, khi $n=6$, ta có thể ước lượng
+tổng như sau:
 \[ 1+\frac{1}{2}+\frac{1}{3}+\frac{1}{4}+\frac{1}{5}+\frac{1}{6} \le
 1+\frac{1}{2}+\frac{1}{2}+\frac{1}{4}+\frac{1}{4}+\frac{1}{4}.\]
-This upper bound consists of $\log_2(n)+1$ parts
-($1$, $2 \cdot 1/2$, $4 \cdot 1/4$, etc.),
-and the value of each part is at most 1.
+Cận trên này gồm $\log_2(n)+1$ phần
+($1$, $2 \cdot 1/2$, $4 \cdot 1/4$, v.v.),
+và giá trị của mỗi phần nhiều nhất là 1.
 
-\subsubsection{Set theory}
+\subsubsection{Lý thuyết tập hợp (Set theory)}
 
 \index{set theory}
 \index{set}
@@ -637,76 +634,76 @@ and the value of each part is at most 1.
 \index{universal set}
 \index{complement}
 
-A \key{set} is a collection of elements.
-For example, the set
+\key{Tập hợp (set)} là một tập các phần tử.
+Ví dụ, tập
 \[X=\{2,4,7\}\]
-contains elements 2, 4 and 7.
-The symbol $\emptyset$ denotes an empty set,
-and $|S|$ denotes the size of a set $S$,
-i.e., the number of elements in the set.
-For example, in the above set, $|X|=3$.
+chứa các phần tử 2, 4 và 7.
+Ký hiệu $\emptyset$ biểu diễn tập rỗng,
+và $|S|$ biểu diễn kích thước của một tập $S$,
+tức là số phần tử trong tập.
+Ví dụ, trong tập trên, $|X|=3$.
 
-If a set $S$ contains an element $x$,
-we write $x \in S$,
-and otherwise we write $x \notin S$.
-For example, in the above set
-\[4 \in X \hspace{10px}\textrm{and}\hspace{10px} 5 \notin X.\]
+Nếu một tập $S$ chứa một phần tử $x$,
+ta viết $x \in S$,
+và ngược lại ta viết $x \notin S$.
+Ví dụ, trong tập trên
+\[4 \in X \hspace{10px}\textrm{và}\hspace{10px} 5 \notin X.\]
 
 \begin{samepage}
-New sets can be constructed using set operations:
+Các tập mới có thể được xây dựng bằng các phép toán trên tập hợp:
 \begin{itemize}
-\item The \key{intersection} $A \cap B$ consists of elements
-that are in both $A$ and $B$.
-For example, if $A=\{1,2,5\}$ and $B=\{2,4\}$,
-then $A \cap B = \{2\}$.
-\item The \key{union} $A \cup B$ consists of elements
-that are in $A$ or $B$ or both.
-For example, if $A=\{3,7\}$ and $B=\{2,3,8\}$,
-then $A \cup B = \{2,3,7,8\}$.
-\item The \key{complement} $\bar A$ consists of elements
-that are not in $A$.
-The interpretation of a complement depends on
-the \key{universal set}, which contains all possible elements.
-For example, if $A=\{1,2,5,7\}$ and the universal set is
-$\{1,2,\ldots,10\}$, then $\bar A = \{3,4,6,8,9,10\}$.
-\item The \key{difference} $A \setminus B = A \cap \bar B$
-consists of elements that are in $A$ but not in $B$.
-Note that $B$ can contain elements that are not in $A$.
-For example, if $A=\{2,3,7,8\}$ and $B=\{3,5,8\}$,
-then $A \setminus B = \{2,7\}$.
+\item \key{Giao (intersection)} $A \cap B$ gồm các phần tử
+nằm trong cả $A$ và $B$.
+Ví dụ, nếu $A=\{1,2,5\}$ và $B=\{2,4\}$,
+thì $A \cap B = \{2\}$.
+\item \key{Hợp (union)} $A \cup B$ gồm các phần tử
+nằm trong $A$ hoặc $B$ hoặc cả hai.
+Ví dụ, nếu $A=\{3,7\}$ và $B=\{2,3,8\}$,
+thì $A \cup B = \{2,3,7,8\}$.
+\item \key{Phần bù (complement)} $\bar A$ gồm các phần tử
+không nằm trong $A$.
+Cách hiểu phần bù phụ thuộc vào
+\key{tập vũ trụ (universal set)}, là tập chứa mọi phần tử có thể xét.
+Ví dụ, nếu $A=\{1,2,5,7\}$ và tập vũ trụ là
+$\{1,2,\ldots,10\}$, thì $\bar A = \{3,4,6,8,9,10\}$.
+\item \key{Hiệu (difference)} $A \setminus B = A \cap \bar B$
+gồm các phần tử nằm trong $A$ nhưng không nằm trong $B$.
+Lưu ý rằng $B$ có thể chứa các phần tử không nằm trong $A$.
+Ví dụ, nếu $A=\{2,3,7,8\}$ và $B=\{3,5,8\}$,
+thì $A \setminus B = \{2,7\}$.
 \end{itemize}
 \end{samepage}
 
-If each element of $A$ also belongs to $S$,
-we say that $A$ is a \key{subset} of $S$,
-denoted by $A \subset S$.
-A set $S$ always has $2^{|S|}$ subsets,
-including the empty set.
-For example, the subsets of the set $\{2,4,7\}$ are
+Nếu mỗi phần tử của $A$ cũng thuộc về $S$,
+ta nói rằng $A$ là một \key{tập con (subset)} của $S$,
+ký hiệu là $A \subset S$.
+Một tập $S$ luôn có $2^{|S|}$ tập con,
+bao gồm cả tập rỗng.
+Ví dụ, các tập con của tập $\{2,4,7\}$ là
 \begin{center}
 $\emptyset$,
-$\{2\}$, $\{4\}$, $\{7\}$, $\{2,4\}$, $\{2,7\}$, $\{4,7\}$ and $\{2,4,7\}$.
+$\{2\}$, $\{4\}$, $\{7\}$, $\{2,4\}$, $\{2,7\}$, $\{4,7\}$ và $\{2,4,7\}$.
 \end{center}
 
-Some often used sets are
-$\mathbb{N}$ (natural numbers),
-$\mathbb{Z}$ (integers),
-$\mathbb{Q}$ (rational numbers) and
-$\mathbb{R}$ (real numbers).
-The set $\mathbb{N}$
-can be defined in two ways, depending
-on the situation:
-either $\mathbb{N}=\{0,1,2,\ldots\}$
-or $\mathbb{N}=\{1,2,3,...\}$.
+Một số tập thường dùng là
+$\mathbb{N}$ (số tự nhiên),
+$\mathbb{Z}$ (số nguyên),
+$\mathbb{Q}$ (số hữu tỉ) và
+$\mathbb{R}$ (số thực).
+Tập $\mathbb{N}$
+có thể được định nghĩa theo hai cách, tùy
+tình huống:
+hoặc $\mathbb{N}=\{0,1,2,\ldots\}$
+hoặc $\mathbb{N}=\{1,2,3,...\}$.
 
-We can also construct a set using a rule of the form
+Ta cũng có thể xây dựng một tập bằng một quy tắc có dạng
 \[\{f(n) : n \in S\},\]
-where $f(n)$ is some function.
-This set contains all elements of the form $f(n)$,
-where $n$ is an element in $S$.
-For example, the set
+trong đó $f(n)$ là một hàm nào đó.
+Tập này chứa mọi phần tử có dạng $f(n)$,
+trong đó $n$ là một phần tử trong $S$.
+Ví dụ, tập
 \[X=\{2n : n \in \mathbb{Z}\}\]
-contains all even integers.
+chứa tất cả số nguyên chẵn.
 
 \subsubsection{Logic}
 
@@ -717,15 +714,15 @@ contains all even integers.
 \index{implication}
 \index{equivalence}
 
-The value of a logical expression is either
-\key{true} (1) or \key{false} (0).
-The most important logical operators are
-$\lnot$ (\key{negation}),
-$\land$ (\key{conjunction}),
-$\lor$ (\key{disjunction}),
-$\Rightarrow$ (\key{implication}) and
-$\Leftrightarrow$ (\key{equivalence}).
-The following table shows the meanings of these operators:
+Giá trị của một biểu thức logic là
+\key{đúng (true)} (1) hoặc \key{sai (false)} (0).
+Các toán tử logic quan trọng nhất là
+$\lnot$ (\key{phủ định (negation)}),
+$\land$ (\key{hội (conjunction)}),
+$\lor$ (\key{tuyển (disjunction)}),
+$\Rightarrow$ (\key{kéo theo (implication)}) và
+$\Leftrightarrow$ (\key{tương đương (equivalence)}).
+Bảng sau cho biết ý nghĩa của các toán tử này:
 
 \begin{center}
 \begin{tabular}{rr|rrrrrrr}
@@ -738,69 +735,69 @@ $A$ & $B$ & $\lnot A$ & $\lnot B$ & $A \land B$ & $A \lor B$ & $A \Rightarrow B$
 \end{tabular}
 \end{center}
 
-The expression $\lnot A$ has the opposite value of $A$.
-The expression $A \land B$ is true if both $A$ and $B$
-are true,
-and the expression $A \lor B$ is true if $A$ or $B$ or both
-are true.
-The expression $A \Rightarrow B$ is true
-if whenever $A$ is true, also $B$ is true.
-The expression $A \Leftrightarrow B$ is true
-if $A$ and $B$ are both true or both false.
+Biểu thức $\lnot A$ có giá trị đối ngược với $A$.
+Biểu thức $A \land B$ đúng nếu cả $A$ và $B$
+đều đúng,
+và biểu thức $A \lor B$ đúng nếu $A$ hoặc $B$ hoặc cả hai
+đều đúng.
+Biểu thức $A \Rightarrow B$ đúng
+nếu mỗi khi $A$ đúng thì $B$ cũng đúng.
+Biểu thức $A \Leftrightarrow B$ đúng
+nếu $A$ và $B$ cùng đúng hoặc cùng sai.
 
 \index{predicate}
 
-A \key{predicate} is an expression that is true or false
-depending on its parameters.
-Predicates are usually denoted by capital letters.
-For example, we can define a predicate $P(x)$
-that is true exactly when $x$ is a prime number.
-Using this definition, $P(7)$ is true but $P(8)$ is false.
+\key{Vị từ (predicate)} là một biểu thức đúng hoặc sai
+tùy thuộc vào các tham số của nó.
+Vị từ thường được ký hiệu bằng chữ cái in hoa.
+Ví dụ, ta có thể định nghĩa vị từ $P(x)$
+đúng khi và chỉ khi $x$ là một số nguyên tố.
+Theo định nghĩa này, $P(7)$ đúng nhưng $P(8)$ sai.
 
 \index{quantifier}
 
-A \key{quantifier} connects a logical expression
-to the elements of a set.
-The most important quantifiers are
-$\forall$ (\key{for all}) and $\exists$ (\key{there is}).
-For example,
+\key{Lượng từ (quantifier)} kết nối một biểu thức logic
+với các phần tử của một tập.
+Các lượng từ quan trọng nhất là
+$\forall$ (\key{với mọi (for all)}) và $\exists$ (\key{tồn tại (there is)}).
+Ví dụ,
 \[\forall x (\exists y (y < x))\]
-means that for each element $x$ in the set,
-there is an element $y$ in the set
-such that $y$ is smaller than $x$.
-This is true in the set of integers,
-but false in the set of natural numbers.
+có nghĩa là với mỗi phần tử $x$ trong tập,
+tồn tại một phần tử $y$ trong tập
+sao cho $y$ nhỏ hơn $x$.
+Điều này đúng trong tập số nguyên,
+nhưng sai trong tập số tự nhiên.
 
-Using the notation described above,
-we can express many kinds of logical propositions.
-For example,
+Dùng ký hiệu đã mô tả ở trên,
+ta có thể biểu diễn nhiều loại mệnh đề logic.
+Ví dụ,
 \[\forall x ((x>1 \land \lnot P(x)) \Rightarrow (\exists a (\exists b (a > 1 \land b > 1 \land x = ab))))\]
-means that if a number $x$ is larger than 1
-and not a prime number,
-then there are numbers $a$ and $b$
-that are larger than $1$ and whose product is $x$.
-This proposition is true in the set of integers.
+có nghĩa là nếu một số $x$ lớn hơn 1
+và không phải số nguyên tố,
+thì tồn tại các số $a$ và $b$
+lớn hơn $1$ và có tích bằng $x$.
+Mệnh đề này đúng trong tập số nguyên.
 
-\subsubsection{Functions}
+\subsubsection{Hàm}
 
-The function $\lfloor x \rfloor$ rounds the number $x$
-down to an integer, and the function
-$\lceil x \rceil$ rounds the number $x$
-up to an integer. For example,
-\[ \lfloor 3/2 \rfloor = 1 \hspace{10px} \textrm{and} \hspace{10px} \lceil 3/2 \rceil = 2.\]
+Hàm $\lfloor x \rfloor$ làm tròn số $x$
+xuống một số nguyên, và hàm
+$\lceil x \rceil$ làm tròn số $x$
+lên một số nguyên. Ví dụ,
+\[ \lfloor 3/2 \rfloor = 1 \hspace{10px} \textrm{và} \hspace{10px} \lceil 3/2 \rceil = 2.\]
 
-The functions $\min(x_1,x_2,\ldots,x_n)$
-and $\max(x_1,x_2,\ldots,x_n)$
-give the smallest and largest of values
+Các hàm $\min(x_1,x_2,\ldots,x_n)$
+và $\max(x_1,x_2,\ldots,x_n)$
+cho giá trị nhỏ nhất và lớn nhất trong các giá trị
 $x_1,x_2,\ldots,x_n$.
-For example,
-\[ \min(1,2,3)=1 \hspace{10px} \textrm{and} \hspace{10px} \max(1,2,3)=3.\]
+Ví dụ,
+\[ \min(1,2,3)=1 \hspace{10px} \textrm{và} \hspace{10px} \max(1,2,3)=3.\]
 
 \index{factorial}
 
-The \key{factorial} $n!$ can be defined
+\key{Giai thừa (factorial)} $n!$ có thể được định nghĩa là
 \[\prod_{x=1}^n x = 1 \cdot 2 \cdot 3 \cdot \ldots \cdot n\]
-or recursively
+hoặc đệ quy là
 \[
 \begin{array}{lcl}
 0! & = & 1 \\
@@ -810,10 +807,10 @@ n! & = & n \cdot (n-1)! \\
 
 \index{Fibonacci number}
 
-The \key{Fibonacci numbers}
+\key{Số Fibonacci (Fibonacci numbers)}
 %\footnote{Fibonacci (c. 1175--1250) was an Italian mathematician.}
-arise in many situations.
-They can be defined recursively as follows:
+xuất hiện trong nhiều tình huống.
+Chúng có thể được định nghĩa đệ quy như sau:
 \[
 \begin{array}{lcl}
 f(0) & = & 0 \\
@@ -821,148 +818,148 @@ f(1) & = & 1 \\
 f(n) & = & f(n-1)+f(n-2) \\
 \end{array}
 \]
-The first Fibonacci numbers are
+Các số Fibonacci đầu tiên là
 \[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \ldots\]
-There is also a closed-form formula
-for calculating Fibonacci numbers, which is sometimes called
-\index{Binet's formula} \key{Binet's formula}:
+Cũng có một công thức đóng
+để tính số Fibonacci, đôi khi được gọi là
+\index{Binet's formula} \key{công thức Binet (Binet's formula)}:
 \[f(n)=\frac{(1 + \sqrt{5})^n - (1-\sqrt{5})^n}{2^n \sqrt{5}}.\]
 
-\subsubsection{Logarithms}
+\subsubsection{Logarit}
 
 \index{logarithm}
 
-The \key{logarithm} of a number $x$
-is denoted $\log_k(x)$, where $k$ is the base
-of the logarithm.
-According to the definition,
-$\log_k(x)=a$ exactly when $k^a=x$.
+\key{Logarit (logarithm)} của một số $x$
+được ký hiệu là $\log_k(x)$, trong đó $k$ là cơ số
+của logarit.
+Theo định nghĩa,
+$\log_k(x)=a$ đúng khi và chỉ khi $k^a=x$.
 
-A useful property of logarithms is
-that $\log_k(x)$ equals the number of times
-we have to divide $x$ by $k$ before we reach 
-the number 1.
-For example, $\log_2(32)=5$
-because 5 divisions by 2 are needed:
+Một tính chất hữu ích của logarit là
+$\log_k(x)$ bằng số lần
+ta phải chia $x$ cho $k$ trước khi đạt tới
+số 1.
+Ví dụ, $\log_2(32)=5$
+vì cần 5 lần chia cho 2:
 
 \[32 \rightarrow 16 \rightarrow 8 \rightarrow 4 \rightarrow 2 \rightarrow 1 \]
 
-Logarithms are often used in the analysis of
-algorithms, because many efficient algorithms
-halve something at each step.
-Hence, we can estimate the efficiency of such algorithms
-using logarithms.
+Logarit thường được dùng trong phân tích
+thuật toán, vì nhiều thuật toán hiệu quả
+chia đôi một thứ gì đó ở mỗi bước.
+Do đó, ta có thể ước lượng độ hiệu quả của các thuật toán như vậy
+bằng logarit.
 
-The logarithm of a product is
+Logarit của một tích là
 \[\log_k(ab) = \log_k(a)+\log_k(b),\]
-and consequently,
+và do đó,
 \[\log_k(x^n) = n \cdot \log_k(x).\]
-In addition, the logarithm of a quotient is
+Ngoài ra, logarit của một thương là
 \[\log_k\Big(\frac{a}{b}\Big) = \log_k(a)-\log_k(b).\]
-Another useful formula is
+Một công thức hữu ích khác là
 \[\log_u(x) = \frac{\log_k(x)}{\log_k(u)},\]
-and using this, it is possible to calculate
-logarithms to any base if there is a way to
-calculate logarithms to some fixed base.
+và nhờ đó, có thể tính
+logarit với bất kỳ cơ số nào nếu có cách
+tính logarit với một cơ số cố định nào đó.
 
 \index{natural logarithm}
 
-The \key{natural logarithm} $\ln(x)$ of a number $x$
-is a logarithm whose base is $e \approx 2.71828$.
-Another property of logarithms is that
-the number of digits of an integer $x$ in base $b$ is
+\key{Logarit tự nhiên (natural logarithm)} $\ln(x)$ của một số $x$
+là logarit có cơ số $e \approx 2.71828$.
+Một tính chất khác của logarit là
+số chữ số của một số nguyên $x$ trong cơ số $b$ là
 $\lfloor \log_b(x)+1 \rfloor$.
-For example, the representation of
-$123$ in base $2$ is 1111011 and
+Ví dụ, biểu diễn của
+$123$ trong cơ số $2$ là 1111011 và
 $\lfloor \log_2(123)+1 \rfloor = 7$.
 
-\section{Contests and resources}
+\section{Cuộc thi và tài nguyên}
 
 \subsubsection{IOI}
 
-The International Olympiad in Informatics (IOI)
-is an annual programming contest for
-secondary school students.
-Each country is allowed to send a team of
-four students to the contest.
-There are usually about 300 participants
-from 80 countries.
+International Olympiad in Informatics (IOI)
+là một cuộc thi lập trình hằng năm dành cho
+học sinh trung học.
+Mỗi quốc gia được phép gửi một đội gồm
+bốn học sinh đến cuộc thi.
+Thường có khoảng 300 thí sinh
+từ 80 quốc gia.
 
-The IOI consists of two five-hour long contests.
-In both contests, the participants are asked to
-solve three algorithm tasks of various difficulty.
-The tasks are divided into subtasks,
-each of which has an assigned score.
-Even if the contestants are divided into teams,
-they compete as individuals.
+IOI gồm hai cuộc thi, mỗi cuộc kéo dài năm giờ.
+Trong cả hai cuộc thi, thí sinh được yêu cầu
+giải ba bài toán thuật toán với độ khó khác nhau.
+Các bài toán được chia thành các subtasks,
+mỗi subtask có một số điểm được gán.
+Dù các thí sinh được chia theo đội,
+họ thi đấu với tư cách cá nhân.
 
-The IOI syllabus \cite{iois} regulates the topics
-that may appear in IOI tasks.
-Almost all the topics in the IOI syllabus
-are covered by this book.
+Đề cương IOI \cite{iois} quy định các chủ đề
+có thể xuất hiện trong bài IOI.
+Hầu như tất cả chủ đề trong đề cương IOI
+đều được cuốn sách này bao quát.
 
-Participants for the IOI are selected through
-national contests.
-Before the IOI, many regional contests are organized,
-such as the Baltic Olympiad in Informatics (BOI),
-the Central European Olympiad in Informatics (CEOI)
-and the Asia-Pacific Informatics Olympiad (APIO).
+Thí sinh dự IOI được chọn thông qua
+các cuộc thi quốc gia.
+Trước IOI, nhiều cuộc thi khu vực được tổ chức,
+như Baltic Olympiad in Informatics (BOI),
+Central European Olympiad in Informatics (CEOI)
+và Asia-Pacific Informatics Olympiad (APIO).
 
-Some countries organize online practice contests
-for future IOI participants,
-such as the Croatian Open Competition in Informatics \cite{coci}
-and the USA Computing Olympiad \cite{usaco}.
-In addition, a large collection of problems from Polish contests
-is available online \cite{main}.
+Một số quốc gia tổ chức các cuộc thi luyện tập trực tuyến
+cho thí sinh IOI tương lai,
+như Croatian Open Competition in Informatics \cite{coci}
+và USA Computing Olympiad \cite{usaco}.
+Ngoài ra, một bộ sưu tập lớn các bài toán từ các cuộc thi Ba Lan
+cũng có sẵn trực tuyến \cite{main}.
 
 \subsubsection{ICPC}
 
-The International Collegiate Programming Contest (ICPC)
-is an annual programming contest for university students.
-Each team in the contest consists of three students,
-and unlike in the IOI, the students work together;
-there is only one computer available for each team.
+International Collegiate Programming Contest (ICPC)
+là một cuộc thi lập trình hằng năm dành cho sinh viên đại học.
+Mỗi đội trong cuộc thi gồm ba sinh viên,
+và khác với IOI, các sinh viên làm việc cùng nhau;
+mỗi đội chỉ có một máy tính.
 
-The ICPC consists of several stages, and finally the
-best teams are invited to the World Finals.
-While there are tens of thousands of participants
-in the contest, there are only a small number\footnote{The exact number of final
-slots varies from year to year; in 2017, there were 133 final slots.} of final slots available,
-so even advancing to the finals
-is a great achievement in some regions.
+ICPC gồm nhiều vòng, và cuối cùng
+những đội tốt nhất được mời đến World Finals.
+Dù có hàng chục nghìn thí sinh
+trong cuộc thi, chỉ có một số lượng nhỏ\footnote{Số suất vào chung kết chính xác
+thay đổi theo từng năm; năm 2017 có 133 suất chung kết.} suất chung kết,
+vì vậy ngay cả việc lọt vào chung kết
+cũng là một thành tích lớn ở một số khu vực.
 
-In each ICPC contest, the teams have five hours of time to
-solve about ten algorithm problems.
-A solution to a problem is accepted only if it solves
-all test cases efficiently.
-During the contest, competitors may view the results of other teams,
-but for the last hour the scoreboard is frozen and it
-is not possible to see the results of the last submissions.
+Trong mỗi cuộc thi ICPC, các đội có năm giờ để
+giải khoảng mười bài toán thuật toán.
+Lời giải cho một bài toán chỉ được chấp nhận nếu nó giải
+tất cả bộ test một cách hiệu quả.
+Trong cuộc thi, thí sinh có thể xem kết quả của các đội khác,
+nhưng trong giờ cuối cùng bảng điểm bị đóng băng và
+không thể thấy kết quả của các lần nộp cuối.
 
-The topics that may appear at the ICPC are not so well
-specified as those at the IOI.
-In any case, it is clear that more knowledge is needed
-at the ICPC, especially more mathematical skills.
+Các chủ đề có thể xuất hiện ở ICPC không được
+quy định rõ như ở IOI.
+Dù thế nào, rõ ràng ICPC đòi hỏi nhiều kiến thức hơn,
+đặc biệt là nhiều kỹ năng toán học hơn.
 
-\subsubsection{Online contests}
+\subsubsection{Cuộc thi trực tuyến}
 
-There are also many online contests that are open for everybody.
-At the moment, the most active contest site is Codeforces,
-which organizes contests about weekly.
-In Codeforces, participants are divided into two divisions:
-beginners compete in Div2 and more experienced programmers in Div1.
-Other contest sites include AtCoder, CS Academy, HackerRank and Topcoder.
+Cũng có nhiều cuộc thi trực tuyến mở cho mọi người.
+Hiện nay, trang thi hoạt động sôi nổi nhất là Codeforces,
+tổ chức các cuộc thi gần như hằng tuần.
+Trong Codeforces, thí sinh được chia thành hai division:
+người mới thi ở Div2 và lập trình viên giàu kinh nghiệm hơn ở Div1.
+Các trang thi khác gồm AtCoder, CS Academy, HackerRank và Topcoder.
 
-Some companies organize online contests with onsite finals.
-Examples of such contests are Facebook Hacker Cup,
-Google Code Jam and Yandex.Algorithm.
-Of course, companies also use those contests for recruiting:
-performing well in a contest is a good way to prove one's skills.
+Một số công ty tổ chức các cuộc thi trực tuyến có vòng chung kết onsite.
+Ví dụ về các cuộc thi như vậy là Facebook Hacker Cup,
+Google Code Jam và Yandex.Algorithm.
+Tất nhiên, các công ty cũng dùng những cuộc thi đó để tuyển dụng:
+thi đấu tốt trong một cuộc thi là một cách hay để chứng minh kỹ năng.
 
-\subsubsection{Books}
+\subsubsection{Sách}
 
-There are already some books (besides this book) that
-focus on competitive programming and algorithmic problem solving:
+Đã có một số cuốn sách (ngoài cuốn sách này) tập trung vào
+lập trình thi đấu và giải quyết bài toán thuật toán:
 
 \begin{itemize}
 \item S. S. Skiena and M. A. Revilla:
@@ -973,12 +970,12 @@ focus on competitive programming and algorithmic problem solving:
 the University of Warsaw Programming Competitions} \cite{dik12}
 \end{itemize}
 
-The first two books are intended for beginners,
-whereas the last book contains advanced material.
+Hai cuốn đầu dành cho người mới bắt đầu,
+trong khi cuốn cuối chứa nội dung nâng cao.
 
-Of course, general algorithm books are also suitable for
-competitive programmers.
-Some popular books are:
+Tất nhiên, các sách thuật toán tổng quát cũng phù hợp với
+lập trình viên thi đấu.
+Một số cuốn sách phổ biến là:
 
 \begin{itemize}
 \item T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein:

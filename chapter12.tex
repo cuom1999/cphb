@@ -1,38 +1,34 @@
-\chapter{Graph traversal}
+\chapter{Duyệt đồ thị (Graph Traversal)}
 
-This chapter discusses two fundamental
-graph algorithms:
-depth-first search and breadth-first search.
-Both algorithms are given a starting
-node in the graph,
-and they visit all nodes that can be reached
-from the starting node.
-The difference in the algorithms is the order
-in which they visit the nodes.
+Chương này bàn về hai thuật toán đồ thị cơ bản:
+tìm kiếm theo chiều sâu và tìm kiếm theo chiều rộng.
+Cả hai thuật toán đều nhận một đỉnh xuất phát trong đồ thị
+và thăm tất cả các đỉnh có thể đi tới từ đỉnh đó.
+Điểm khác nhau giữa hai thuật toán là thứ tự
+mà chúng thăm các đỉnh.
 
-\section{Depth-first search}
+\section{Tìm kiếm theo chiều sâu}
 
 \index{depth-first search}
 
-\key{Depth-first search} (DFS)
-is a straightforward graph traversal technique.
-The algorithm begins at a starting node,
-and proceeds to all other nodes that are
-reachable from the starting node using
-the edges of the graph.
+\key{Tìm kiếm theo chiều sâu} (Depth-first search, DFS)
+là một kỹ thuật duyệt đồ thị đơn giản.
+Thuật toán bắt đầu từ một đỉnh xuất phát,
+rồi đi tới tất cả các đỉnh khác có thể
+đạt được từ đỉnh xuất phát bằng các cạnh của đồ thị.
 
-Depth-first search always follows a single
-path in the graph as long as it finds
-new nodes.
-After this, it returns to previous
-nodes and begins to explore other parts of the graph.
-The algorithm keeps track of visited nodes,
-so that it processes each node only once.
+Tìm kiếm theo chiều sâu luôn đi theo một
+đường đi duy nhất trong đồ thị chừng nào còn tìm thấy
+đỉnh mới.
+Sau đó, nó quay lại các đỉnh trước đó
+và bắt đầu khám phá những phần khác của đồ thị.
+Thuật toán ghi nhớ các đỉnh đã thăm,
+nhờ đó mỗi đỉnh chỉ được xử lý một lần.
 
-\subsubsection*{Example}
+\subsubsection*{Ví dụ}
 
-Let us consider how depth-first search processes
-the following graph:
+Hãy xét cách tìm kiếm theo chiều sâu xử lý
+đồ thị sau:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -48,10 +44,10 @@ the following graph:
 \path[draw,thick,-] (2) -- (5);
 \end{tikzpicture}
 \end{center}
-We may begin the search at any node of the graph;
-now we will begin the search at node 1.
+Ta có thể bắt đầu tìm kiếm ở bất kỳ đỉnh nào của đồ thị;
+ở đây ta bắt đầu từ đỉnh 1.
 
-The search first proceeds to node 2:
+Trước tiên, tìm kiếm đi tới đỉnh 2:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=lightgray] (1) at (1,5) {$1$};
@@ -69,7 +65,7 @@ The search first proceeds to node 2:
 \path[draw=red,thick,->,line width=2pt] (1) -- (2);
 \end{tikzpicture}
 \end{center}
-After this, nodes 3 and 5 will be visited:
+Sau đó, các đỉnh 3 và 5 sẽ được thăm:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=lightgray] (1) at (1,5) {$1$};
@@ -89,12 +85,11 @@ After this, nodes 3 and 5 will be visited:
 \path[draw=red,thick,->,line width=2pt] (3) -- (5);
 \end{tikzpicture}
 \end{center}
-The neighbors of node 5 are 2 and 3,
-but the search has already visited both of them,
-so it is time to return to the previous nodes.
-Also the neighbors of nodes 3 and 2
-have been visited, so we next move
-from node 1 to node 4:
+Các đỉnh kề của đỉnh 5 là 2 và 3,
+nhưng tìm kiếm đã thăm cả hai đỉnh này,
+vì vậy đã đến lúc quay lại các đỉnh trước đó.
+Các đỉnh kề của 3 và 2 cũng đã được thăm,
+nên tiếp theo ta đi từ đỉnh 1 tới đỉnh 4:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=lightgray] (1) at (1,5) {$1$};
@@ -112,34 +107,33 @@ from node 1 to node 4:
 \path[draw=red,thick,->,line width=2pt] (1) -- (4);
 \end{tikzpicture}
 \end{center}
-After this, the search terminates because it has visited
-all nodes.
+Sau bước này, tìm kiếm kết thúc vì nó đã thăm
+tất cả các đỉnh.
 
-The time complexity of depth-first search is $O(n+m)$
-where $n$ is the number of nodes and $m$ is the
-number of edges,
-because the algorithm processes each node and edge once.
+Độ phức tạp thời gian của tìm kiếm theo chiều sâu là $O(n+m)$,
+trong đó $n$ là số đỉnh và $m$ là số cạnh,
+vì thuật toán xử lý mỗi đỉnh và mỗi cạnh một lần.
 
-\subsubsection*{Implementation}
+\subsubsection*{Cài đặt}
 
-Depth-first search can be conveniently
-implemented using recursion.
-The following function \texttt{dfs} begins
-a depth-first search at a given node.
-The function assumes that the graph is
-stored as adjacency lists in an array
+Tìm kiếm theo chiều sâu có thể được cài đặt thuận tiện
+bằng đệ quy.
+Hàm \texttt{dfs} sau bắt đầu một lượt tìm kiếm theo chiều sâu
+từ một đỉnh cho trước.
+Hàm giả sử đồ thị được lưu dưới dạng danh sách kề
+trong một mảng
 \begin{lstlisting}
 vector<int> adj[N];
 \end{lstlisting}
-and also maintains an array
+và cũng duy trì một mảng
 \begin{lstlisting}
 bool visited[N];
 \end{lstlisting}
-that keeps track of the visited nodes.
-Initially, each array value is \texttt{false},
-and when the search arrives at node $s$,
-the value of \texttt{visited}[$s$] becomes \texttt{true}.
-The function can be implemented as follows:
+dùng để ghi nhớ các đỉnh đã thăm.
+Ban đầu, mỗi giá trị trong mảng là \texttt{false},
+và khi tìm kiếm tới đỉnh $s$,
+giá trị \texttt{visited}[$s$] trở thành \texttt{true}.
+Hàm có thể được cài đặt như sau:
 \begin{lstlisting}
 void dfs(int s) {
     if (visited[s]) return;
@@ -151,31 +145,31 @@ void dfs(int s) {
 }
 \end{lstlisting}
 
-\section{Breadth-first search}
+\section{Tìm kiếm theo chiều rộng}
 
 \index{breadth-first search}
 
-\key{Breadth-first search} (BFS) visits the nodes
-in increasing order of their distance
-from the starting node.
-Thus, we can calculate the distance
-from the starting node to all other
-nodes using breadth-first search.
-However, breadth-first search is more difficult
-to implement than depth-first search.
+\key{Tìm kiếm theo chiều rộng} (Breadth-first search, BFS)
+thăm các đỉnh theo thứ tự tăng dần của khoảng cách
+từ đỉnh xuất phát.
+Do đó, ta có thể dùng tìm kiếm theo chiều rộng
+để tính khoảng cách từ đỉnh xuất phát tới tất cả
+các đỉnh khác.
+Tuy nhiên, tìm kiếm theo chiều rộng khó cài đặt hơn
+tìm kiếm theo chiều sâu.
 
-Breadth-first search goes through the nodes
-one level after another.
-First the search explores the nodes whose
-distance from the starting node is 1,
-then the nodes whose distance is 2, and so on.
-This process continues until all nodes
-have been visited.
+Tìm kiếm theo chiều rộng đi qua các đỉnh
+từng mức một.
+Trước tiên, tìm kiếm khám phá các đỉnh có khoảng cách
+tới đỉnh xuất phát là 1,
+sau đó là các đỉnh có khoảng cách là 2, v.v.
+Quá trình này tiếp tục cho tới khi tất cả các đỉnh
+đã được thăm.
 
-\subsubsection*{Example}
+\subsubsection*{Ví dụ}
 
-Let us consider how breadth-first search processes
-the following graph:
+Hãy xét cách tìm kiếm theo chiều rộng xử lý
+đồ thị sau:
 
 \begin{center}
 \begin{tikzpicture}
@@ -194,9 +188,9 @@ the following graph:
 \path[draw,thick,-] (5) -- (6);
 \end{tikzpicture}
 \end{center}
-Suppose that the search begins at node 1.
-First, we process all nodes that can be reached
-from node 1 using a single edge:
+Giả sử tìm kiếm bắt đầu tại đỉnh 1.
+Trước tiên, ta xử lý tất cả các đỉnh có thể đi tới
+từ đỉnh 1 bằng đúng một cạnh:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=lightgray] (1) at (1,5) {$1$};
@@ -222,7 +216,7 @@ from node 1 using a single edge:
 \path[draw=red,thick,->,line width=2pt] (1) -- (4);
 \end{tikzpicture}
 \end{center}
-After this, we proceed to nodes 3 and 5:
+Sau đó, ta đi tiếp tới các đỉnh 3 và 5:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=lightgray] (1) at (1,5) {$1$};
@@ -248,7 +242,7 @@ After this, we proceed to nodes 3 and 5:
 \path[draw=red,thick,->,line width=2pt] (2) -- (5);
 \end{tikzpicture}
 \end{center}
-Finally, we visit node 6:
+Cuối cùng, ta thăm đỉnh 6:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=lightgray] (1) at (1,5) {$1$};
@@ -274,13 +268,13 @@ Finally, we visit node 6:
 \path[draw=red,thick,->,line width=2pt] (5) -- (6);
 \end{tikzpicture}
 \end{center}
-Now we have calculated the distances
-from the starting node to all nodes of the graph.
-The distances are as follows:
+Bây giờ ta đã tính được khoảng cách
+từ đỉnh xuất phát tới tất cả các đỉnh của đồ thị.
+Các khoảng cách như sau:
 
 \begin{tabular}{ll}
 \\
-node & distance \\
+đỉnh & khoảng cách \\
 \hline
 1 & 0 \\
 2 & 1 \\
@@ -291,44 +285,39 @@ node & distance \\
 \\
 \end{tabular}
 
-Like in depth-first search,
-the time complexity of breadth-first search
-is $O(n+m)$, where $n$ is the number of nodes
-and $m$ is the number of edges.
+Tương tự tìm kiếm theo chiều sâu,
+độ phức tạp thời gian của tìm kiếm theo chiều rộng
+là $O(n+m)$, trong đó $n$ là số đỉnh
+và $m$ là số cạnh.
 
-\subsubsection*{Implementation}
+\subsubsection*{Cài đặt}
 
-Breadth-first search is more difficult
-to implement than depth-first search,
-because the algorithm visits nodes
-in different parts of the graph.
-A typical implementation is based on
-a queue that contains nodes.
-At each step, the next node in the queue
-will be processed.
+Tìm kiếm theo chiều rộng khó cài đặt hơn
+tìm kiếm theo chiều sâu,
+vì thuật toán thăm các đỉnh ở nhiều phần khác nhau
+của đồ thị.
+Cách cài đặt điển hình dựa trên một hàng đợi chứa các đỉnh.
+Ở mỗi bước, đỉnh tiếp theo trong hàng đợi sẽ được xử lý.
 
-The following code assumes that the graph is stored
-as adjacency lists and maintains the following
-data structures:
+Đoạn mã sau giả sử đồ thị được lưu dưới dạng danh sách kề
+và duy trì các cấu trúc dữ liệu sau:
 \begin{lstlisting}
 queue<int> q;
 bool visited[N];
 int distance[N];
 \end{lstlisting}
 
-The queue \texttt{q}
-contains nodes to be processed
-in increasing order of their distance.
-New nodes are always added to the end
-of the queue, and the node at the beginning
-of the queue is the next node to be processed.
-The array \texttt{visited} indicates
-which nodes the search has already visited,
-and the array \texttt{distance} will contain the
-distances from the starting node to all nodes of the graph.
+Hàng đợi \texttt{q} chứa các đỉnh cần xử lý
+theo thứ tự tăng dần của khoảng cách.
+Các đỉnh mới luôn được thêm vào cuối hàng đợi,
+và đỉnh ở đầu hàng đợi là đỉnh tiếp theo được xử lý.
+Mảng \texttt{visited} cho biết những đỉnh nào
+đã được tìm kiếm thăm,
+còn mảng \texttt{distance} sẽ chứa khoảng cách
+từ đỉnh xuất phát tới tất cả các đỉnh của đồ thị.
 
-The search can be implemented as follows,
-starting at node $x$:
+Tìm kiếm có thể được cài đặt như sau,
+bắt đầu tại đỉnh $x$:
 \begin{lstlisting}
 visited[x] = true;
 distance[x] = 0;
@@ -345,29 +334,27 @@ while (!q.empty()) {
 }
 \end{lstlisting}
 
-\section{Applications}
+\section{Ứng dụng}
 
-Using the graph traversal algorithms,
-we can check many properties of graphs.
-Usually, both depth-first search and
-breadth-first search may be used,
-but in practice, depth-first search
-is a better choice, because it is
-easier to implement.
-In the following applications we will
-assume that the graph is undirected.
+Bằng các thuật toán duyệt đồ thị,
+ta có thể kiểm tra nhiều tính chất của đồ thị.
+Thông thường, cả tìm kiếm theo chiều sâu và
+tìm kiếm theo chiều rộng đều có thể dùng được,
+nhưng trong thực tế, tìm kiếm theo chiều sâu
+thường là lựa chọn tốt hơn vì dễ cài đặt hơn.
+Trong các ứng dụng sau, ta giả sử đồ thị là vô hướng.
 
-\subsubsection{Connectivity check}
+\subsubsection{Kiểm tra tính liên thông}
 
 \index{connected graph}
 
-A graph is connected if there is a path
-between any two nodes of the graph.
-Thus, we can check if a graph is connected
-by starting at an arbitrary node and
-finding out if we can reach all other nodes.
+Một đồ thị là liên thông nếu tồn tại một đường đi
+giữa mọi cặp đỉnh của đồ thị.
+Vì vậy, ta có thể kiểm tra đồ thị có liên thông hay không
+bằng cách bắt đầu từ một đỉnh bất kỳ
+và xem ta có thể đi tới tất cả các đỉnh còn lại hay không.
 
-For example, in the graph
+Ví dụ, trong đồ thị
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (2) at (7,5) {$2$};
@@ -382,8 +369,8 @@ For example, in the graph
 \path[draw,thick,-] (2) -- (5);
 \end{tikzpicture}
 \end{center}
-a depth-first search from node $1$ visits
-the following nodes:
+một lượt tìm kiếm theo chiều sâu từ đỉnh $1$ thăm
+các đỉnh sau:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (2) at (7,5) {$2$};
@@ -403,22 +390,21 @@ the following nodes:
 \end{tikzpicture}
 \end{center}
 
-Since the search did not visit all the nodes,
-we can conclude that the graph is not connected.
-In a similar way, we can also find all connected components
-of a graph by iterating through the nodes and always
-starting a new depth-first search if the current node
-does not belong to any component yet.
+Vì tìm kiếm không thăm tất cả các đỉnh,
+ta có thể kết luận rằng đồ thị không liên thông.
+Tương tự, ta cũng có thể tìm tất cả các thành phần liên thông
+của một đồ thị bằng cách duyệt qua các đỉnh và luôn
+bắt đầu một lượt tìm kiếm theo chiều sâu mới nếu đỉnh hiện tại
+chưa thuộc thành phần nào.
 
-\subsubsection{Finding cycles}
+\subsubsection{Tìm chu trình}
 
 \index{cycle}
 
-A graph contains a cycle if during a graph traversal,
-we find a node whose neighbor (other than the
-previous node in the current path) has already been
-visited.
-For example, the graph
+Một đồ thị chứa chu trình nếu trong khi duyệt đồ thị,
+ta tìm thấy một đỉnh có đỉnh kề (khác với đỉnh ngay trước đó
+trên đường đi hiện tại) đã được thăm.
+Ví dụ, đồ thị
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (2) at (7,5) {$2$};
@@ -435,8 +421,8 @@ For example, the graph
 \path[draw,thick,-] (3) -- (5);
 \end{tikzpicture}
 \end{center}
-contains two cycles and we can find one
-of them as follows:
+chứa hai chu trình và ta có thể tìm một trong số đó
+như sau:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=lightgray] (2) at (7,5) {$2$};
@@ -458,39 +444,38 @@ of them as follows:
 
 \end{tikzpicture}
 \end{center}
-After moving from node 2 to node 5 we notice that
-the neighbor 3 of node 5 has already been visited.
-Thus, the graph contains a cycle that goes through node 3,
-for example, $3 \rightarrow 2 \rightarrow 5 \rightarrow 3$.
+Sau khi đi từ đỉnh 2 tới đỉnh 5, ta nhận thấy
+đỉnh kề 3 của đỉnh 5 đã được thăm.
+Vì vậy, đồ thị chứa một chu trình đi qua đỉnh 3,
+chẳng hạn $3 \rightarrow 2 \rightarrow 5 \rightarrow 3$.
 
-Another way to find out whether a graph contains a cycle
-is to simply calculate the number of nodes and edges
-in every component.
-If a component contains $c$ nodes and no cycle,
-it must contain exactly $c-1$ edges
-(so it has to be a tree).
-If there are $c$ or more edges, the component
-surely contains a cycle.
+Một cách khác để kiểm tra đồ thị có chứa chu trình hay không
+là tính số đỉnh và số cạnh trong từng thành phần.
+Nếu một thành phần có $c$ đỉnh và không có chu trình,
+nó phải có đúng $c-1$ cạnh
+(tức là nó là một cây).
+Nếu có $c$ cạnh trở lên, thành phần đó chắc chắn
+chứa một chu trình.
 
-\subsubsection{Bipartiteness check}
+\subsubsection{Kiểm tra tính hai phía}
 
 \index{bipartite graph}
 
-A graph is bipartite if its nodes can be colored
-using two colors so that there are no adjacent
-nodes with the same color.
-It is surprisingly easy to check if a graph
-is bipartite using graph traversal algorithms.
+Một đồ thị là hai phía (bipartite) nếu các đỉnh của nó
+có thể được tô bằng hai màu sao cho không có hai đỉnh kề nhau
+cùng màu.
+Việc kiểm tra một đồ thị có hai phía hay không
+bằng các thuật toán duyệt đồ thị đơn giản một cách bất ngờ.
 
-The idea is to color the starting node blue,
-all its neighbors red, all their neighbors blue, and so on.
-If at some point of the search we notice that
-two adjacent nodes have the same color,
-this means that the graph is not bipartite.
-Otherwise the graph is bipartite and one coloring
-has been found.
+Ý tưởng là tô đỉnh xuất phát màu xanh,
+tất cả các đỉnh kề của nó màu đỏ,
+tất cả các đỉnh kề của chúng màu xanh, v.v.
+Nếu tại một thời điểm nào đó của quá trình tìm kiếm
+ta thấy hai đỉnh kề nhau có cùng màu,
+điều này nghĩa là đồ thị không hai phía.
+Ngược lại, đồ thị là hai phía và ta đã tìm được một cách tô màu.
 
-For example, the graph
+Ví dụ, đồ thị
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (2) at (5,5) {$2$};
@@ -507,8 +492,8 @@ For example, the graph
 \path[draw,thick,-] (5) -- (3);
 \end{tikzpicture}
 \end{center}
-is not bipartite, because a search from node 1
-proceeds as follows:
+không hai phía, vì một lượt tìm kiếm từ đỉnh 1
+diễn ra như sau:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=red!40] (2) at (5,5) {$2$};
@@ -530,20 +515,17 @@ proceeds as follows:
 \path[draw=red,thick,->,line width=2pt] (5) -- (2);
 \end{tikzpicture}
 \end{center}
-We notice that the color of both nodes 2 and 5
-is red, while they are adjacent nodes in the graph.
-Thus, the graph is not bipartite.
+Ta nhận thấy cả hai đỉnh 2 và 5 đều có màu đỏ,
+trong khi chúng là hai đỉnh kề nhau trong đồ thị.
+Vì vậy, đồ thị không hai phía.
 
-This algorithm always works, because when there
-are only two colors available,
-the color of the starting node in a component
-determines the colors of all other nodes in the component.
-It does not make any difference whether the
-starting node is red or blue.
+Thuật toán này luôn đúng, vì khi chỉ có hai màu,
+màu của đỉnh xuất phát trong một thành phần
+quyết định màu của tất cả các đỉnh khác trong thành phần đó.
+Việc đỉnh xuất phát là đỏ hay xanh không tạo ra khác biệt.
 
-Note that in the general case,
-it is difficult to find out if the nodes
-in a graph can be colored using $k$ colors
-so that no adjacent nodes have the same color.
-Even when $k=3$, no efficient algorithm is known
-but the problem is NP-hard.
+Lưu ý rằng trong trường hợp tổng quát,
+việc xác định các đỉnh của một đồ thị có thể được tô bằng $k$ màu
+sao cho không có hai đỉnh kề nhau cùng màu là khó.
+Ngay cả khi $k=3$, chưa có thuật toán hiệu quả nào được biết,
+và bài toán là NP-khó.

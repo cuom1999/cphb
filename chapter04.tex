@@ -1,39 +1,39 @@
-\chapter{Data structures}
+\chapter{Cấu trúc dữ liệu}
 
 \index{data structure}
 
-A \key{data structure} is a way to store
-data in the memory of a computer.
-It is important to choose an appropriate
-data structure for a problem,
-because each data structure has its own
-advantages and disadvantages.
-The crucial question is: which operations
-are efficient in the chosen data structure?
+Một \key{cấu trúc dữ liệu} (Data Structure) là một cách lưu trữ
+dữ liệu trong bộ nhớ của máy tính.
+Việc chọn một cấu trúc dữ liệu phù hợp
+cho một bài toán là rất quan trọng,
+vì mỗi cấu trúc dữ liệu có
+ưu điểm và nhược điểm riêng.
+Câu hỏi then chốt là: những thao tác nào
+hiệu quả trong cấu trúc dữ liệu đã chọn?
 
-This chapter introduces the most important
-data structures in the C++ standard library.
-It is a good idea to use the standard library
-whenever possible,
-because it will save a lot of time.
-Later in the book we will learn about more sophisticated
-data structures that are not available
-in the standard library.
+Chương này giới thiệu các
+cấu trúc dữ liệu quan trọng nhất trong thư viện chuẩn C++.
+Nên dùng thư viện chuẩn
+bất cứ khi nào có thể,
+vì điều đó sẽ tiết kiệm rất nhiều thời gian.
+Về sau trong sách, ta sẽ học các
+cấu trúc dữ liệu tinh vi hơn không có sẵn
+trong thư viện chuẩn.
 
-\section{Dynamic arrays}
+\section{Mảng động}
 
 \index{dynamic array}
 \index{vector}
 
-A \key{dynamic array} is an array whose
-size can be changed during the execution
-of the program.
-The most popular dynamic array in C++ is
-the \texttt{vector} structure,
-which can be used almost like an ordinary array.
+Một \key{mảng động} là một mảng mà
+kích thước có thể thay đổi trong quá trình
+chương trình thực thi.
+Mảng động phổ biến nhất trong C++ là
+cấu trúc \texttt{vector},
+có thể được dùng gần giống như một mảng thông thường.
 
-The following code creates an empty vector and
-adds three elements to it:
+Đoạn mã sau tạo một vector rỗng và
+thêm ba phần tử vào nó:
 
 \begin{lstlisting}
 vector<int> v;
@@ -42,7 +42,7 @@ v.push_back(2); // [3,2]
 v.push_back(5); // [3,2,5]
 \end{lstlisting}
 
-After this, the elements can be accessed like in an ordinary array:
+Sau đó, có thể truy cập các phần tử như trong một mảng thông thường:
 
 \begin{lstlisting}
 cout << v[0] << "\n"; // 3
@@ -50,9 +50,9 @@ cout << v[1] << "\n"; // 2
 cout << v[2] << "\n"; // 5
 \end{lstlisting}
 
-The function \texttt{size} returns the number of elements in the vector.
-The following code iterates through
-the vector and prints all elements in it:
+Hàm \texttt{size} trả về số phần tử trong vector.
+Đoạn mã sau duyệt qua
+vector và in tất cả phần tử trong đó:
 
 \begin{lstlisting}
 for (int i = 0; i < v.size(); i++) {
@@ -61,7 +61,7 @@ for (int i = 0; i < v.size(); i++) {
 \end{lstlisting}
 
 \begin{samepage}
-A shorter way to iterate through a vector is as follows:
+Một cách ngắn hơn để duyệt qua vector là như sau:
 
 \begin{lstlisting}
 for (auto x : v) {
@@ -70,9 +70,9 @@ for (auto x : v) {
 \end{lstlisting}
 \end{samepage}
 
-The function \texttt{back} returns the last element
-in the vector, and
-the function \texttt{pop\_back} removes the last element:
+Hàm \texttt{back} trả về phần tử cuối cùng
+trong vector, và
+hàm \texttt{pop\_back} xóa phần tử cuối cùng:
 
 \begin{lstlisting}
 vector<int> v;
@@ -83,14 +83,14 @@ v.pop_back();
 cout << v.back() << "\n"; // 5
 \end{lstlisting}
 
-The following code creates a vector with five elements:
+Đoạn mã sau tạo một vector có năm phần tử:
 
 \begin{lstlisting}
 vector<int> v = {2,4,2,5,1};
 \end{lstlisting}
 
-Another way to create a vector is to give the number
-of elements and the initial value for each element:
+Một cách khác để tạo vector là cung cấp số
+phần tử và giá trị ban đầu cho mỗi phần tử:
 
 \begin{lstlisting}
 // size 10, initial value 0
@@ -101,29 +101,29 @@ vector<int> v(10);
 vector<int> v(10, 5);
 \end{lstlisting}
 
-The internal implementation of a vector
-uses an ordinary array.
-If the size of the vector increases and
-the array becomes too small,
-a new array is allocated and all the
-elements are moved to the new array.
-However, this does not happen often and the
-average time complexity of
-\texttt{push\_back} is $O(1)$.
+Cài đặt bên trong của vector
+dùng một mảng thông thường.
+Nếu kích thước của vector tăng lên và
+mảng trở nên quá nhỏ,
+một mảng mới được cấp phát và tất cả
+phần tử được chuyển sang mảng mới.
+Tuy nhiên, điều này không xảy ra thường xuyên và
+độ phức tạp thời gian trung bình của
+\texttt{push\_back} là $O(1)$.
 
 \index{string}
 
-The \texttt{string} structure
-is also a dynamic array that can be used almost like a vector.
-In addition, there is special syntax for strings
-that is not available in other data structures.
-Strings can be combined using the \texttt{+} symbol.
-The function $\texttt{substr}(k,x)$ returns the substring
-that begins at position $k$ and has length $x$,
-and the function $\texttt{find}(\texttt{t})$ finds the position
-of the first occurrence of a substring \texttt{t}.
+Cấu trúc \texttt{string}
+cũng là một mảng động có thể được dùng gần giống như vector.
+Ngoài ra, có cú pháp đặc biệt cho xâu
+không có trong các cấu trúc dữ liệu khác.
+Các xâu có thể được nối bằng ký hiệu \texttt{+}.
+Hàm $\texttt{substr}(k,x)$ trả về xâu con
+bắt đầu tại vị trí $k$ và có độ dài $x$,
+và hàm $\texttt{find}(\texttt{t})$ tìm vị trí
+của lần xuất hiện đầu tiên của xâu con \texttt{t}.
 
-The following code presents some string operations:
+Đoạn mã sau trình bày một số thao tác với xâu:
 
 \begin{lstlisting}
 string a = "hatti";
@@ -135,38 +135,38 @@ string c = b.substr(3,4);
 cout << c << "\n"; // tiva
 \end{lstlisting}
 
-\section{Set structures}
+\section{Cấu trúc tập hợp}
 
 \index{set}
 
-A \key{set} is a data structure that
-maintains a collection of elements.
-The basic operations of sets are element
-insertion, search and removal.
+Một \key{tập hợp} là một cấu trúc dữ liệu
+duy trì một tập các phần tử.
+Các thao tác cơ bản của tập hợp là
+thêm phần tử, tìm kiếm và xóa.
 
-The C++ standard library contains two set
-implementations:
-The structure \texttt{set} is based on a balanced
-binary tree and its operations work in $O(\log n)$ time.
-The structure \texttt{unordered\_set} uses hashing,
-and its operations work in $O(1)$ time on average.
+Thư viện chuẩn C++ chứa hai cài đặt
+tập hợp:
+Cấu trúc \texttt{set} dựa trên một cây nhị phân
+cân bằng và các thao tác của nó chạy trong $O(\log n)$ thời gian.
+Cấu trúc \texttt{unordered\_set} dùng băm,
+và các thao tác của nó chạy trong $O(1)$ thời gian trung bình.
 
-The choice of which set implementation to use
-is often a matter of taste.
-The benefit of the \texttt{set} structure
-is that it maintains the order of the elements
-and provides functions that are not available
-in \texttt{unordered\_set}.
-On the other hand, \texttt{unordered\_set}
-can be more efficient.
+Việc chọn cài đặt tập hợp nào để dùng
+thường là vấn đề sở thích.
+Lợi ích của cấu trúc \texttt{set}
+là nó duy trì thứ tự của các phần tử
+và cung cấp các hàm không có trong
+\texttt{unordered\_set}.
+Mặt khác, \texttt{unordered\_set}
+có thể hiệu quả hơn.
 
-The following code creates a set
-that contains integers,
-and shows some of the operations.
-The function \texttt{insert} adds an element to the set,
-the function \texttt{count} returns the number of occurrences
-of an element in the set,
-and the function \texttt{erase} removes an element from the set.
+Đoạn mã sau tạo một tập hợp
+chứa các số nguyên,
+và minh họa một số thao tác.
+Hàm \texttt{insert} thêm một phần tử vào tập hợp,
+hàm \texttt{count} trả về số lần xuất hiện
+của một phần tử trong tập hợp,
+và hàm \texttt{erase} xóa một phần tử khỏi tập hợp.
 
 \begin{lstlisting}
 set<int> s;
@@ -181,12 +181,12 @@ cout << s.count(3) << "\n"; // 0
 cout << s.count(4) << "\n"; // 1
 \end{lstlisting}
 
-A set can be used mostly like a vector,
-but it is not possible to access
-the elements using the \texttt{[]} notation.
-The following code creates a set,
-prints the number of elements in it, and then
-iterates through all the elements:
+Một tập hợp có thể được dùng gần giống như vector,
+nhưng không thể truy cập
+các phần tử bằng ký hiệu \texttt{[]}.
+Đoạn mã sau tạo một tập hợp,
+in số phần tử trong đó, rồi
+duyệt qua tất cả phần tử:
 \begin{lstlisting}
 set<int> s = {2,5,6,8};
 cout << s.size() << "\n"; // 4
@@ -195,15 +195,15 @@ for (auto x : s) {
 }
 \end{lstlisting}
 
-An important property of sets is
-that all their elements are \emph{distinct}.
-Thus, the function \texttt{count} always returns
-either 0 (the element is not in the set)
-or 1 (the element is in the set),
-and the function \texttt{insert} never adds
-an element to the set if it is
-already there.
-The following code illustrates this:
+Một tính chất quan trọng của tập hợp là
+tất cả phần tử của chúng đều \emph{phân biệt}.
+Vì vậy, hàm \texttt{count} luôn trả về
+hoặc 0 (phần tử không có trong tập hợp)
+hoặc 1 (phần tử có trong tập hợp),
+và hàm \texttt{insert} không bao giờ thêm
+một phần tử vào tập hợp nếu phần tử đó
+đã có sẵn.
+Đoạn mã sau minh họa điều này:
 
 \begin{lstlisting}
 set<int> s;
@@ -213,13 +213,13 @@ s.insert(5);
 cout << s.count(5) << "\n"; // 1
 \end{lstlisting}
 
-C++ also contains the structures
-\texttt{multiset} and \texttt{unordered\_multiset}
-that otherwise work like \texttt{set}
-and \texttt{unordered\_set}
-but they can contain multiple instances of an element.
-For example, in the following code all three instances
-of the number 5 are added to a multiset:
+C++ cũng chứa các cấu trúc
+\texttt{multiset} và \texttt{unordered\_multiset},
+hoạt động giống \texttt{set}
+và \texttt{unordered\_set}
+nhưng có thể chứa nhiều bản sao của một phần tử.
+Ví dụ, trong đoạn mã sau, cả ba bản sao
+của số 5 đều được thêm vào một multiset:
 
 \begin{lstlisting}
 multiset<int> s;
@@ -228,44 +228,43 @@ s.insert(5);
 s.insert(5);
 cout << s.count(5) << "\n"; // 3
 \end{lstlisting}
-The function \texttt{erase} removes
-all instances of an element
-from a multiset:
+Hàm \texttt{erase} xóa
+tất cả bản sao của một phần tử
+khỏi multiset:
 \begin{lstlisting}
 s.erase(5);
 cout << s.count(5) << "\n"; // 0
 \end{lstlisting}
-Often, only one instance should be removed,
-which can be done as follows:
+Thông thường, chỉ nên xóa một bản sao,
+việc này có thể làm như sau:
 \begin{lstlisting}
 s.erase(s.find(5));
 cout << s.count(5) << "\n"; // 2
 \end{lstlisting}
 
-\section{Map structures}
+\section{Cấu trúc ánh xạ}
 
 \index{map}
 
-A \key{map} is a generalized array
-that consists of key-value-pairs.
-While the keys in an ordinary array are always
-the consecutive integers $0,1,\ldots,n-1$,
-where $n$ is the size of the array,
-the keys in a map can be of any data type and
-they do not have to be consecutive values.
+Một \key{map} là một mảng tổng quát hóa
+gồm các cặp khóa-giá trị.
+Trong khi khóa trong một mảng thông thường luôn là
+các số nguyên liên tiếp $0,1,\ldots,n-1$,
+trong đó $n$ là kích thước của mảng,
+khóa trong một map có thể thuộc bất kỳ kiểu dữ liệu nào và
+không cần là các giá trị liên tiếp.
 
-The C++ standard library contains two map
-implementations that correspond to the set
-implementations: the structure
-\texttt{map} is based on a balanced
-binary tree and accessing elements
-takes $O(\log n)$ time,
-while the structure
-\texttt{unordered\_map} uses hashing
-and accessing elements takes $O(1)$ time on average.
+Thư viện chuẩn C++ chứa hai cài đặt map
+tương ứng với các cài đặt set:
+cấu trúc \texttt{map} dựa trên một cây nhị phân
+cân bằng và truy cập phần tử
+mất $O(\log n)$ thời gian,
+trong khi cấu trúc
+\texttt{unordered\_map} dùng băm
+và truy cập phần tử mất $O(1)$ thời gian trung bình.
 
-The following code creates a map
-where the keys are strings and the values are integers:
+Đoạn mã sau tạo một map
+mà các khóa là xâu và các giá trị là số nguyên:
 
 \begin{lstlisting}
 map<string,int> m;
@@ -275,50 +274,50 @@ m["harpsichord"] = 9;
 cout << m["banana"] << "\n"; // 3
 \end{lstlisting}
 
-If the value of a key is requested
-but the map does not contain it,
-the key is automatically added to the map with
-a default value.
-For example, in the following code,
-the key ''aybabtu'' with value 0
-is added to the map.
+Nếu giá trị của một khóa được yêu cầu
+nhưng map không chứa khóa đó,
+khóa sẽ tự động được thêm vào map với
+một giá trị mặc định.
+Ví dụ, trong đoạn mã sau,
+khóa ``aybabtu'' với giá trị 0
+được thêm vào map.
 
 \begin{lstlisting}
 map<string,int> m;
 cout << m["aybabtu"] << "\n"; // 0
 \end{lstlisting}
-The function \texttt{count} checks
-if a key exists in a map:
+Hàm \texttt{count} kiểm tra
+một khóa có tồn tại trong map hay không:
 \begin{lstlisting}
 if (m.count("aybabtu")) {
     // key exists
 }
 \end{lstlisting}
-The following code prints all the keys and values
-in a map:
+Đoạn mã sau in tất cả khóa và giá trị
+trong một map:
 \begin{lstlisting}
 for (auto x : m) {
     cout << x.first << " " << x.second << "\n";
 }
 \end{lstlisting}
 
-\section{Iterators and ranges}
+\section{Iterator và đoạn}
 
 \index{iterator}
 
-Many functions in the C++ standard library
-operate with iterators.
-An \key{iterator} is a variable that points
-to an element in a data structure.
+Nhiều hàm trong thư viện chuẩn C++
+làm việc với iterator.
+Một \key{iterator} là một biến trỏ
+tới một phần tử trong cấu trúc dữ liệu.
 
-The often used iterators \texttt{begin}
-and \texttt{end} define a range that contains
-all elements in a data structure.
-The iterator \texttt{begin} points to
-the first element in the data structure,
-and the iterator \texttt{end} points to
-the position \emph{after} the last element.
-The situation looks as follows:
+Các iterator thường dùng \texttt{begin}
+và \texttt{end} định nghĩa một đoạn chứa
+tất cả phần tử trong một cấu trúc dữ liệu.
+Iterator \texttt{begin} trỏ tới
+phần tử đầu tiên trong cấu trúc dữ liệu,
+và iterator \texttt{end} trỏ tới
+vị trí \emph{sau} phần tử cuối cùng.
+Tình huống trông như sau:
 
 \begin{center}
 \begin{tabular}{llllllllll}
@@ -328,24 +327,24 @@ The situation looks as follows:
 \end{tabular}
 \end{center}
 
-Note the asymmetry in the iterators:
-\texttt{s.begin()} points to an element in the data structure,
-while \texttt{s.end()} points outside the data structure.
-Thus, the range defined by the iterators is \emph{half-open}.
+Lưu ý sự bất đối xứng của các iterator:
+\texttt{s.begin()} trỏ tới một phần tử trong cấu trúc dữ liệu,
+trong khi \texttt{s.end()} trỏ ra ngoài cấu trúc dữ liệu.
+Vì vậy, đoạn được định nghĩa bởi các iterator là \emph{nửa mở}.
 
-\subsubsection{Working with ranges}
+\subsubsection{Làm việc với đoạn}
 
-Iterators are used in C++ standard library functions
-that are given a range of elements in a data structure.
-Usually, we want to process all elements in a
-data structure, so the iterators
-\texttt{begin} and \texttt{end} are given for the function.
+Iterator được dùng trong các hàm thư viện chuẩn C++
+nhận một đoạn các phần tử trong một cấu trúc dữ liệu.
+Thông thường, ta muốn xử lý tất cả phần tử trong một
+cấu trúc dữ liệu, nên các iterator
+\texttt{begin} và \texttt{end} được truyền cho hàm.
 
-For example, the following code sorts a vector
-using the function \texttt{sort},
-then reverses the order of the elements using the function
-\texttt{reverse}, and finally shuffles the order of
-the elements using the function \texttt{random\_shuffle}.
+Ví dụ, đoạn mã sau sắp xếp một vector
+bằng hàm \texttt{sort},
+sau đó đảo ngược thứ tự các phần tử bằng hàm
+\texttt{reverse}, và cuối cùng xáo trộn thứ tự
+các phần tử bằng hàm \texttt{random\_shuffle}.
 
 \index{sort@\texttt{sort}}
 \index{reverse@\texttt{reverse}}
@@ -357,9 +356,9 @@ reverse(v.begin(), v.end());
 random_shuffle(v.begin(), v.end());
 \end{lstlisting}
 
-These functions can also be used with an ordinary array.
-In this case, the functions are given pointers to the array
-instead of iterators:
+Các hàm này cũng có thể được dùng với một mảng thông thường.
+Trong trường hợp này, các hàm nhận con trỏ tới mảng
+thay vì iterator:
 
 \newpage
 \begin{lstlisting}
@@ -368,51 +367,51 @@ reverse(a, a+n);
 random_shuffle(a, a+n);
 \end{lstlisting}
 
-\subsubsection{Set iterators}
+\subsubsection{Iterator của set}
 
-Iterators are often used to access
-elements of a set.
-The following code creates an iterator
-\texttt{it} that points to the smallest element in a set:
+Iterator thường được dùng để truy cập
+các phần tử của set.
+Đoạn mã sau tạo một iterator
+\texttt{it} trỏ tới phần tử nhỏ nhất trong một set:
 \begin{lstlisting}
 set<int>::iterator it = s.begin();
 \end{lstlisting}
-A shorter way to write the code is as follows:
+Một cách viết ngắn hơn là như sau:
 \begin{lstlisting}
 auto it = s.begin();
 \end{lstlisting}
-The element to which an iterator points
-can be accessed using the \texttt{*} symbol.
-For example, the following code prints
-the first element in the set:
+Phần tử mà iterator trỏ tới
+có thể được truy cập bằng ký hiệu \texttt{*}.
+Ví dụ, đoạn mã sau in
+phần tử đầu tiên trong set:
 
 \begin{lstlisting}
 auto it = s.begin();
 cout << *it << "\n";
 \end{lstlisting}
 
-Iterators can be moved using the operators
-\texttt{++} (forward) and \texttt{--} (backward),
-meaning that the iterator moves to the next
-or previous element in the set.
+Iterator có thể được di chuyển bằng các toán tử
+\texttt{++} (tiến) và \texttt{--} (lùi),
+nghĩa là iterator di chuyển tới phần tử kế tiếp
+hoặc phần tử trước đó trong set.
 
-The following code prints all the elements
-in increasing order:
+Đoạn mã sau in tất cả phần tử
+theo thứ tự tăng dần:
 \begin{lstlisting}
 for (auto it = s.begin(); it != s.end(); it++) {
     cout << *it << "\n";
 }
 \end{lstlisting}
-The following code prints the largest element in the set:
+Đoạn mã sau in phần tử lớn nhất trong set:
 \begin{lstlisting}
 auto it = s.end(); it--;
 cout << *it << "\n";
 \end{lstlisting}
 
-The function $\texttt{find}(x)$ returns an iterator
-that points to an element whose value is $x$.
-However, if the set does not contain $x$,
-the iterator will be \texttt{end}.
+Hàm $\texttt{find}(x)$ trả về một iterator
+trỏ tới một phần tử có giá trị $x$.
+Tuy nhiên, nếu set không chứa $x$,
+iterator sẽ là \texttt{end}.
 
 \begin{lstlisting}
 auto it = s.find(x);
@@ -421,21 +420,21 @@ if (it == s.end()) {
 }
 \end{lstlisting}
 
-The function $\texttt{lower\_bound}(x)$ returns
-an iterator to the smallest element in the set
-whose value is \emph{at least} $x$, and
-the function $\texttt{upper\_bound}(x)$
-returns an iterator to the smallest element in the set
-whose value is \emph{larger than} $x$.
-In both functions, if such an element does not exist,
-the return value is \texttt{end}.
-These functions are not supported by the
-\texttt{unordered\_set} structure which
-does not maintain the order of the elements.
+Hàm $\texttt{lower\_bound}(x)$ trả về
+một iterator tới phần tử nhỏ nhất trong set
+có giá trị \emph{ít nhất} là $x$, và
+hàm $\texttt{upper\_bound}(x)$
+trả về một iterator tới phần tử nhỏ nhất trong set
+có giá trị \emph{lớn hơn} $x$.
+Trong cả hai hàm, nếu phần tử như vậy không tồn tại,
+giá trị trả về là \texttt{end}.
+Các hàm này không được cấu trúc
+\texttt{unordered\_set} hỗ trợ, vì cấu trúc này
+không duy trì thứ tự của các phần tử.
 
 \begin{samepage}
-For example, the following code finds the element
-nearest to $x$:
+Ví dụ, đoạn mã sau tìm phần tử
+gần $x$ nhất:
 
 \begin{lstlisting}
 auto it = s.lower_bound(x);
@@ -452,30 +451,30 @@ if (it == s.begin()) {
 }
 \end{lstlisting}
 
-The code assumes that the set is not empty,
-and goes through all possible cases
-using an iterator \texttt{it}.
-First, the iterator points to the smallest
-element whose value is at least $x$.
-If \texttt{it} equals \texttt{begin},
-the corresponding element is nearest to $x$.
-If \texttt{it} equals \texttt{end},
-the largest element in the set is nearest to $x$.
-If none of the previous cases hold,
-the element nearest to $x$ is either the
-element that corresponds to \texttt{it} or the previous element.
+Đoạn mã giả sử rằng set không rỗng,
+và xét tất cả trường hợp có thể
+bằng iterator \texttt{it}.
+Đầu tiên, iterator trỏ tới phần tử nhỏ nhất
+có giá trị ít nhất là $x$.
+Nếu \texttt{it} bằng \texttt{begin},
+phần tử tương ứng là gần $x$ nhất.
+Nếu \texttt{it} bằng \texttt{end},
+phần tử lớn nhất trong set là gần $x$ nhất.
+Nếu không thuộc các trường hợp trên,
+phần tử gần $x$ nhất hoặc là
+phần tử tương ứng với \texttt{it}, hoặc là phần tử trước đó.
 \end{samepage}
 
-\section{Other structures}
+\section{Cấu trúc khác}
 
 \subsubsection{Bitset}
 
 \index{bitset}
 
-A \key{bitset} is an array
-whose each value is either 0 or 1.
-For example, the following code creates
-a bitset that contains 10 elements:
+Một \key{bitset} là một mảng
+mà mỗi giá trị là 0 hoặc 1.
+Ví dụ, đoạn mã sau tạo
+một bitset chứa 10 phần tử:
 \begin{lstlisting}
 bitset<10> s;
 s[1] = 1;
@@ -486,35 +485,35 @@ cout << s[4] << "\n"; // 1
 cout << s[5] << "\n"; // 0
 \end{lstlisting}
 
-The benefit of using bitsets is that
-they require less memory than ordinary arrays,
-because each element in a bitset only
-uses one bit of memory.
-For example, 
-if $n$ bits are stored in an \texttt{int} array,
-$32n$ bits of memory will be used,
-but a corresponding bitset only requires $n$ bits of memory.
-In addition, the values of a bitset
-can be efficiently manipulated using
-bit operators, which makes it possible to
-optimize algorithms using bit sets.
+Lợi ích của việc dùng bitset là
+chúng cần ít bộ nhớ hơn mảng thông thường,
+vì mỗi phần tử trong bitset chỉ
+dùng một bit bộ nhớ.
+Ví dụ,
+nếu $n$ bit được lưu trong một mảng \texttt{int},
+$32n$ bit bộ nhớ sẽ được dùng,
+nhưng một bitset tương ứng chỉ cần $n$ bit bộ nhớ.
+Ngoài ra, các giá trị của bitset
+có thể được thao tác hiệu quả bằng
+các toán tử bit, điều này cho phép
+tối ưu hóa thuật toán bằng bitset.
 
-The following code shows another way to create the above bitset:
+Đoạn mã sau cho thấy một cách khác để tạo bitset ở trên:
 \begin{lstlisting}
 bitset<10> s(string("0010011010")); // from right to left
 cout << s[4] << "\n"; // 1
 cout << s[5] << "\n"; // 0
 \end{lstlisting}
 
-The function \texttt{count} returns the number
-of ones in the bitset:
+Hàm \texttt{count} trả về số lượng
+bit 1 trong bitset:
 
 \begin{lstlisting}
 bitset<10> s(string("0010011010"));
 cout << s.count() << "\n"; // 4
 \end{lstlisting}
 
-The following code shows examples of using bit operations:
+Đoạn mã sau cho thấy các ví dụ dùng toán tử bit:
 \begin{lstlisting}
 bitset<10> a(string("0010110110"));
 bitset<10> b(string("1011011000"));
@@ -527,16 +526,16 @@ cout << (a^b) << "\n"; // 1001101110
 
 \index{deque}
 
-A \key{deque} is a dynamic array
-whose size can be efficiently
-changed at both ends of the array.
-Like a vector, a deque provides the functions
-\texttt{push\_back} and \texttt{pop\_back}, but
-it also includes the functions
-\texttt{push\_front} and \texttt{pop\_front}
-which are not available in a vector.
+Một \key{deque} là một mảng động
+mà kích thước có thể được thay đổi hiệu quả
+ở cả hai đầu của mảng.
+Giống như vector, deque cung cấp các hàm
+\texttt{push\_back} và \texttt{pop\_back}, nhưng
+nó cũng có các hàm
+\texttt{push\_front} và \texttt{pop\_front}
+không có trong vector.
 
-A deque can be used as follows:
+Deque có thể được dùng như sau:
 \begin{lstlisting}
 deque<int> d;
 d.push_back(5); // [5]
@@ -546,25 +545,25 @@ d.pop_back(); // [3,5]
 d.pop_front(); // [5]
 \end{lstlisting}
 
-The internal implementation of a deque
-is more complex than that of a vector,
-and for this reason, a deque is slower than a vector.
-Still, both adding and removing
-elements take $O(1)$ time on average at both ends.
+Cài đặt bên trong của deque
+phức tạp hơn của vector,
+và vì lý do này, deque chậm hơn vector.
+Dù vậy, cả thêm và xóa
+phần tử đều mất $O(1)$ thời gian trung bình ở cả hai đầu.
 
 \subsubsection{Stack}
 
 \index{stack}
 
-A \key{stack}
-is a data structure that provides two
-$O(1)$ time operations:
-adding an element to the top,
-and removing an element from the top.
-It is only possible to access the top
-element of a stack.
+Một \key{stack}
+là một cấu trúc dữ liệu cung cấp hai
+thao tác thời gian $O(1)$:
+thêm một phần tử vào đỉnh,
+và xóa một phần tử khỏi đỉnh.
+Chỉ có thể truy cập phần tử ở đỉnh
+của stack.
 
-The following code shows how a stack can be used:
+Đoạn mã sau cho thấy cách dùng stack:
 \begin{lstlisting}
 stack<int> s;
 s.push(3);
@@ -578,14 +577,14 @@ cout << s.top(); // 2
 
 \index{queue}
 
-A \key{queue} also
-provides two $O(1)$ time operations:
-adding an element to the end of the queue,
-and removing the first element in the queue.
-It is only possible to access the first
-and last element of a queue.
+Một \key{queue} cũng
+cung cấp hai thao tác thời gian $O(1)$:
+thêm một phần tử vào cuối hàng đợi,
+và xóa phần tử đầu tiên trong hàng đợi.
+Chỉ có thể truy cập phần tử đầu tiên
+và phần tử cuối cùng của queue.
 
-The following code shows how a queue can be used:
+Đoạn mã sau cho thấy cách dùng queue:
 \begin{lstlisting}
 queue<int> q;
 q.push(3);
@@ -601,29 +600,29 @@ cout << q.front(); // 2
 \index{priority queue}
 \index{heap}
 
-A \key{priority queue}
-maintains a set of elements.
-The supported operations are insertion and,
-depending on the type of the queue,
-retrieval and removal of
-either the minimum or maximum element.
-Insertion and removal take $O(\log n)$ time,
-and retrieval takes $O(1)$ time.
+Một \key{priority queue}
+duy trì một tập các phần tử.
+Các thao tác được hỗ trợ là thêm phần tử và,
+tùy theo loại hàng đợi,
+lấy và xóa
+phần tử nhỏ nhất hoặc lớn nhất.
+Thêm và xóa mất $O(\log n)$ thời gian,
+còn lấy phần tử mất $O(1)$ thời gian.
 
-While an ordered set efficiently supports
-all the operations of a priority queue,
-the benefit of using a priority queue is
-that it has smaller constant factors.
-A priority queue is usually implemented using
-a heap structure that is much simpler than a
-balanced binary tree used in an ordered set.
+Trong khi một set có thứ tự hỗ trợ hiệu quả
+tất cả thao tác của priority queue,
+lợi ích của việc dùng priority queue là
+nó có các hệ số hằng nhỏ hơn.
+Priority queue thường được cài đặt bằng
+cấu trúc heap, đơn giản hơn nhiều so với
+cây nhị phân cân bằng dùng trong set có thứ tự.
 
 \begin{samepage}
-By default, the elements in a C++
-priority queue are sorted in decreasing order,
-and it is possible to find and remove the
-largest element in the queue.
-The following code illustrates this:
+Theo mặc định, các phần tử trong một
+priority queue của C++ được sắp xếp theo thứ tự giảm dần,
+và có thể tìm và xóa
+phần tử lớn nhất trong hàng đợi.
+Đoạn mã sau minh họa điều này:
 
 \begin{lstlisting}
 priority_queue<int> q;
@@ -641,36 +640,36 @@ q.pop();
 \end{lstlisting}
 \end{samepage}
 
-If we want to create a priority queue
-that supports finding and removing
-the smallest element,
-we can do it as follows:
+Nếu ta muốn tạo một priority queue
+hỗ trợ tìm và xóa
+phần tử nhỏ nhất,
+ta có thể làm như sau:
 
 \begin{lstlisting}
 priority_queue<int,vector<int>,greater<int>> q;
 \end{lstlisting}
 
-\subsubsection{Policy-based data structures}
+\subsubsection{Cấu trúc dữ liệu policy-based}
 
-The \texttt{g++} compiler also supports
-some data structures that are not part
-of the C++ standard library.
-Such structures are called \emph{policy-based}
-data structures.
-To use these structures, the following lines
-must be added to the code:
+Trình biên dịch \texttt{g++} cũng hỗ trợ
+một số cấu trúc dữ liệu không thuộc
+thư viện chuẩn C++.
+Những cấu trúc như vậy được gọi là cấu trúc dữ liệu
+\emph{policy-based}.
+Để dùng các cấu trúc này, cần thêm các dòng sau
+vào mã:
 \begin{lstlisting}
 #include <ext/pb_ds/assoc_container.hpp>
 using namespace __gnu_pbds; 
 \end{lstlisting}
-After this, we can define a data structure \texttt{indexed\_set} that
-is like \texttt{set} but can be indexed like an array.
-The definition for \texttt{int} values is as follows:
+Sau đó, ta có thể định nghĩa một cấu trúc dữ liệu \texttt{indexed\_set}
+giống \texttt{set} nhưng có thể được đánh chỉ số như một mảng.
+Định nghĩa cho các giá trị \texttt{int} như sau:
 \begin{lstlisting}
 typedef tree<int,null_type,less<int>,rb_tree_tag,
              tree_order_statistics_node_update> indexed_set; 
 \end{lstlisting}
-Now we can create a set as follows:
+Bây giờ ta có thể tạo một set như sau:
 \begin{lstlisting}
 indexed_set s;
 s.insert(2);
@@ -678,92 +677,92 @@ s.insert(3);
 s.insert(7);
 s.insert(9);
 \end{lstlisting}
-The speciality of this set is that we have access to
-the indices that the elements would have in a sorted array.
-The function $\texttt{find\_by\_order}$ returns
-an iterator to the element at a given position:
+Điểm đặc biệt của set này là ta có quyền truy cập
+các chỉ số mà các phần tử sẽ có trong một mảng đã sắp xếp.
+Hàm $\texttt{find\_by\_order}$ trả về
+một iterator tới phần tử ở vị trí cho trước:
 \begin{lstlisting}
 auto x = s.find_by_order(2);
 cout << *x << "\n"; // 7
 \end{lstlisting}
-And the function $\texttt{order\_of\_key}$
-returns the position of a given element:
+Và hàm $\texttt{order\_of\_key}$
+trả về vị trí của một phần tử cho trước:
 \begin{lstlisting}
 cout << s.order_of_key(7) << "\n"; // 2
 \end{lstlisting}
-If the element does not appear in the set,
-we get the position that the element would have
-in the set:
+Nếu phần tử không xuất hiện trong set,
+ta nhận được vị trí mà phần tử đó sẽ có
+trong set:
 \begin{lstlisting}
 cout << s.order_of_key(6) << "\n"; // 2
 cout << s.order_of_key(8) << "\n"; // 3
 \end{lstlisting}
-Both the functions work in logarithmic time.
+Cả hai hàm đều chạy trong thời gian logarithmic.
 
-\section{Comparison to sorting}
+\section{So sánh với sắp xếp}
 
-It is often possible to solve a problem
-using either data structures or sorting.
-Sometimes there are remarkable differences
-in the actual efficiency of these approaches,
-which may be hidden in their time complexities.
+Thường có thể giải một bài toán
+bằng cấu trúc dữ liệu hoặc bằng sắp xếp.
+Đôi khi có những khác biệt đáng kể
+về hiệu quả thực tế giữa các cách tiếp cận này,
+có thể bị che khuất bởi độ phức tạp thời gian.
 
-Let us consider a problem where
-we are given two lists $A$ and $B$
-that both contain $n$ elements.
-Our task is to calculate the number of elements
-that belong to both of the lists.
-For example, for the lists
-\[A = [5,2,8,9] \hspace{10px} \textrm{and} \hspace{10px} B = [3,2,9,5],\]
-the answer is 3 because the numbers 2, 5
-and 9 belong to both of the lists.
+Hãy xét một bài toán mà
+ta được cho hai danh sách $A$ và $B$
+đều chứa $n$ phần tử.
+Nhiệm vụ của ta là tính số phần tử
+thuộc cả hai danh sách.
+Ví dụ, với các danh sách
+\[A = [5,2,8,9] \hspace{10px} \textrm{và} \hspace{10px} B = [3,2,9,5],\]
+đáp án là 3 vì các số 2, 5
+và 9 thuộc cả hai danh sách.
 
-A straightforward solution to the problem is
-to go through all pairs of elements in $O(n^2)$ time,
-but next we will focus on
-more efficient algorithms.
+Một lời giải trực tiếp cho bài toán là
+duyệt qua mọi cặp phần tử trong $O(n^2)$ thời gian,
+nhưng tiếp theo ta sẽ tập trung vào
+các thuật toán hiệu quả hơn.
 
-\subsubsection{Algorithm 1}
+\subsubsection{Thuật toán 1}
 
-We construct a set of the elements that appear in $A$,
-and after this, we iterate through the elements
-of $B$ and check for each elements if it
-also belongs to $A$.
-This is efficient because the elements of $A$
-are in a set.
-Using the \texttt{set} structure,
-the time complexity of the algorithm is $O(n \log n)$.
+Ta xây dựng một set gồm các phần tử xuất hiện trong $A$,
+và sau đó duyệt qua các phần tử
+của $B$ rồi kiểm tra với mỗi phần tử xem nó
+cũng thuộc $A$ hay không.
+Điều này hiệu quả vì các phần tử của $A$
+đang nằm trong một set.
+Dùng cấu trúc \texttt{set},
+độ phức tạp thời gian của thuật toán là $O(n \log n)$.
 
-\subsubsection{Algorithm 2}
+\subsubsection{Thuật toán 2}
 
-It is not necessary to maintain an ordered set,
-so instead of the \texttt{set} structure
-we can also use the \texttt{unordered\_set} structure.
-This is an easy way to make the algorithm
-more efficient, because we only have to change
-the underlying data structure.
-The time complexity of the new algorithm is $O(n)$.
+Không cần duy trì một set có thứ tự,
+nên thay vì cấu trúc \texttt{set}
+ta cũng có thể dùng cấu trúc \texttt{unordered\_set}.
+Đây là một cách dễ dàng để làm thuật toán
+hiệu quả hơn, vì ta chỉ cần thay đổi
+cấu trúc dữ liệu nền.
+Độ phức tạp thời gian của thuật toán mới là $O(n)$.
 
-\subsubsection{Algorithm 3}
+\subsubsection{Thuật toán 3}
 
-Instead of data structures, we can use sorting.
-First, we sort both lists $A$ and $B$.
-After this, we iterate through both the lists
-at the same time and find the common elements.
-The time complexity of sorting is $O(n \log n)$,
-and the rest of the algorithm works in $O(n)$ time,
-so the total time complexity is $O(n \log n)$.
+Thay vì cấu trúc dữ liệu, ta có thể dùng sắp xếp.
+Đầu tiên, ta sắp xếp cả hai danh sách $A$ và $B$.
+Sau đó, ta duyệt qua cả hai danh sách
+cùng lúc và tìm các phần tử chung.
+Độ phức tạp thời gian của sắp xếp là $O(n \log n)$,
+và phần còn lại của thuật toán chạy trong $O(n)$ thời gian,
+nên độ phức tạp thời gian tổng cộng là $O(n \log n)$.
 
-\subsubsection{Efficiency comparison}
+\subsubsection{So sánh hiệu quả}
 
-The following table shows how efficient
-the above algorithms are when $n$ varies and
-the elements of the lists are random
-integers between $1 \ldots 10^9$:
+Bảng sau cho thấy mức độ hiệu quả
+của các thuật toán trên khi $n$ thay đổi và
+các phần tử của danh sách là các số nguyên
+ngẫu nhiên trong khoảng $1 \ldots 10^9$:
 
 \begin{center}
 \begin{tabular}{rrrr}
-$n$ & Algorithm 1 & Algorithm 2 & Algorithm 3 \\
+$n$ & Thuật toán 1 & Thuật toán 2 & Thuật toán 3 \\
 \hline
 $10^6$ & $1.5$ s & $0.3$ s & $0.2$ s \\
 $2 \cdot 10^6$ & $3.7$ s & $0.8$ s & $0.3$ s \\
@@ -773,22 +772,22 @@ $5 \cdot 10^6$ & $10.0$ s & $2.3$ s & $0.9$ s \\
 \end{tabular}
 \end{center}
 
-Algorithms 1 and 2 are equal except that
-they use different set structures.
-In this problem, this choice has an important effect on
-the running time, because Algorithm 2
-is 4–5 times faster than Algorithm 1.
+Thuật toán 1 và 2 giống nhau ngoại trừ việc
+chúng dùng các cấu trúc set khác nhau.
+Trong bài toán này, lựa chọn này ảnh hưởng quan trọng đến
+thời gian chạy, vì Thuật toán 2
+nhanh hơn Thuật toán 1 khoảng 4-5 lần.
 
-However, the most efficient algorithm is Algorithm 3
-which uses sorting.
-It only uses half the time compared to Algorithm 2.
-Interestingly, the time complexity of both
-Algorithm 1 and Algorithm 3 is $O(n \log n)$,
-but despite this, Algorithm 3 is ten times faster.
-This can be explained by the fact that
-sorting is a simple procedure and it is done
-only once at the beginning of Algorithm 3,
-and the rest of the algorithm works in linear time.
-On the other hand,
-Algorithm 1 maintains a complex balanced binary tree
-during the whole algorithm.
+Tuy nhiên, thuật toán hiệu quả nhất là Thuật toán 3,
+dùng sắp xếp.
+Nó chỉ dùng một nửa thời gian so với Thuật toán 2.
+Điều thú vị là độ phức tạp thời gian của cả
+Thuật toán 1 và Thuật toán 3 đều là $O(n \log n)$,
+nhưng dù vậy, Thuật toán 3 nhanh hơn mười lần.
+Điều này có thể được giải thích bởi thực tế rằng
+sắp xếp là một thủ tục đơn giản và chỉ được thực hiện
+một lần ở đầu Thuật toán 3,
+và phần còn lại của thuật toán chạy trong thời gian tuyến tính.
+Mặt khác,
+Thuật toán 1 duy trì một cây nhị phân cân bằng phức tạp
+trong suốt toàn bộ thuật toán.

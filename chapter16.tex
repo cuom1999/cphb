@@ -1,29 +1,29 @@
-\chapter{Directed graphs}
+\chapter{Đồ thị có hướng}
 
-In this chapter, we focus on two classes of directed graphs:
+Trong chương này, ta tập trung vào hai lớp đồ thị có hướng:
 \begin{itemize}
-\item \key{Acyclic graphs}:
-There are no cycles in the graph,
-so there is no path from any node to itself\footnote{Directed acyclic
-graphs are sometimes called DAGs.}.
-\item \key{Successor graphs}:
-The outdegree of each node is 1,
-so each node has a unique successor.
+\item \key{Đồ thị không chu trình}:
+Trong đồ thị không có chu trình,
+vì vậy không có đường đi từ bất kỳ đỉnh nào về lại chính nó\footnote{Đồ thị có hướng không chu trình
+đôi khi được gọi là DAG.}.
+\item \key{Đồ thị kế tiếp}:
+Bậc ra của mỗi đỉnh là 1,
+vì vậy mỗi đỉnh có đúng một đỉnh kế tiếp.
 \end{itemize}
-It turns out that in both cases,
-we can design efficient algorithms that are based
-on the special properties of the graphs.
+Hóa ra trong cả hai trường hợp,
+ta có thể thiết kế các thuật toán hiệu quả dựa trên
+những tính chất đặc biệt của các đồ thị này.
 
-\section{Topological sorting}
+\section{Sắp xếp topo}
 
 \index{topological sorting}
 \index{cycle}
 
-A \key{topological sort} is an ordering
-of the nodes of a directed graph
-such that if there is a path from node $a$ to node $b$,
-then node $a$ appears before node $b$ in the ordering.
-For example, for the graph
+Một \key{thứ tự topo} (topological sort) là một cách sắp xếp
+các đỉnh của một đồ thị có hướng
+sao cho nếu có đường đi từ đỉnh $a$ đến đỉnh $b$,
+thì đỉnh $a$ xuất hiện trước đỉnh $b$ trong thứ tự đó.
+Ví dụ, với đồ thị
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -42,7 +42,7 @@ For example, for the graph
 \path[draw,thick,->,>=latex] (3) -- (6);
 \end{tikzpicture}
 \end{center}
-one topological sort is
+một thứ tự topo là
 $[4,1,5,2,3,6]$:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -63,48 +63,48 @@ $[4,1,5,2,3,6]$:
 \end{tikzpicture}
 \end{center}
 
-An acyclic graph always has a topological sort.
-However, if the graph contains a cycle,
-it is not possible to form a topological sort,
-because no node of the cycle can appear
-before the other nodes of the cycle in the ordering.
-It turns out that depth-first search can be used
-to both check if a directed graph contains a cycle
-and, if it does not contain a cycle, to construct a topological sort.
+Một đồ thị không chu trình luôn có thứ tự topo.
+Tuy nhiên, nếu đồ thị chứa một chu trình,
+ta không thể tạo một thứ tự topo,
+vì không có đỉnh nào của chu trình có thể xuất hiện
+trước các đỉnh khác của chu trình trong thứ tự đó.
+Hóa ra tìm kiếm theo chiều sâu có thể được dùng
+vừa để kiểm tra một đồ thị có hướng có chứa chu trình hay không,
+vừa để xây dựng thứ tự topo nếu đồ thị không chứa chu trình.
 
-\subsubsection{Algorithm}
+\subsubsection{Thuật toán}
 
-The idea is to go through the nodes of the graph
-and always begin a depth-first search at the current node
-if it has not been processed yet.
-During the searches, the nodes have three possible states:
+Ý tưởng là duyệt qua các đỉnh của đồ thị
+và luôn bắt đầu một tìm kiếm theo chiều sâu tại đỉnh hiện tại
+nếu nó chưa được xử lý.
+Trong quá trình tìm kiếm, các đỉnh có ba trạng thái có thể:
 
 \begin{itemize}
-\item state 0: the node has not been processed (white)
-\item state 1: the node is under processing (light gray)
-\item state 2: the node has been processed (dark gray)
+\item trạng thái 0: đỉnh chưa được xử lý (trắng)
+\item trạng thái 1: đỉnh đang được xử lý (xám nhạt)
+\item trạng thái 2: đỉnh đã được xử lý (xám đậm)
 \end{itemize}
 
-Initially, the state of each node is 0.
-When a search reaches a node for the first time,
-its state becomes 1.
-Finally, after all successors of the node have
-been processed, its state becomes 2.
+Ban đầu, trạng thái của mỗi đỉnh là 0.
+Khi một lần tìm kiếm chạm tới một đỉnh lần đầu tiên,
+trạng thái của nó trở thành 1.
+Cuối cùng, sau khi mọi đỉnh kế tiếp của đỉnh đó
+đã được xử lý, trạng thái của nó trở thành 2.
 
-If the graph contains a cycle, we will find this out
-during the search, because sooner or later
-we will arrive at a node whose state is 1.
-In this case, it is not possible to construct a topological sort.
+Nếu đồ thị chứa một chu trình, ta sẽ phát hiện điều này
+trong quá trình tìm kiếm, vì sớm hay muộn
+ta sẽ đi tới một đỉnh có trạng thái 1.
+Trong trường hợp này, không thể xây dựng thứ tự topo.
 
-If the graph does not contain a cycle, we can construct
-a topological sort by 
-adding each node to a list when the state of the node becomes 2.
-This list in reverse order is a topological sort.
+Nếu đồ thị không chứa chu trình, ta có thể xây dựng
+một thứ tự topo bằng cách
+thêm mỗi đỉnh vào một danh sách khi trạng thái của đỉnh đó trở thành 2.
+Danh sách này theo thứ tự ngược lại là một thứ tự topo.
 
-\subsubsection{Example 1}
+\subsubsection{Ví dụ 1}
 
-In the example graph, the search first proceeds
-from node 1 to node 6:
+Trong đồ thị ví dụ, lần tìm kiếm đầu tiên đi
+từ đỉnh 1 đến đỉnh 6:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -127,8 +127,8 @@ from node 1 to node 6:
 \end{tikzpicture}
 \end{center}
 
-Now node 6 has been processed, so it is added to the list.
-After this, also nodes 3, 2 and 1 are added to the list:
+Bây giờ đỉnh 6 đã được xử lý, nên nó được thêm vào danh sách.
+Sau đó, các đỉnh 3, 2 và 1 cũng được thêm vào danh sách:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -149,8 +149,8 @@ After this, also nodes 3, 2 and 1 are added to the list:
 \end{tikzpicture}
 \end{center}
 
-At this point, the list is $[6,3,2,1]$.
-The next search begins at node 4:
+Tại thời điểm này, danh sách là $[6,3,2,1]$.
+Lần tìm kiếm tiếp theo bắt đầu tại đỉnh 4:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -173,10 +173,10 @@ The next search begins at node 4:
 \end{tikzpicture}
 \end{center}
 
-Thus, the final list is $[6,3,2,1,5,4]$.
-We have processed all nodes, so a topological sort has
-been found.
-The topological sort is the reverse list
+Do đó, danh sách cuối cùng là $[6,3,2,1,5,4]$.
+Ta đã xử lý mọi đỉnh, nên đã tìm được
+một thứ tự topo.
+Thứ tự topo là danh sách đảo ngược
 $[4,5,1,2,3,6]$:
 
 \begin{center}
@@ -198,14 +198,14 @@ $[4,5,1,2,3,6]$:
 \end{tikzpicture}
 \end{center}
 
-Note that a topological sort is not unique,
-and there can be several topological sorts for a graph.
+Lưu ý rằng thứ tự topo không duy nhất,
+và một đồ thị có thể có nhiều thứ tự topo.
 
-\subsubsection{Example 2}
+\subsubsection{Ví dụ 2}
 
-Let us now consider a graph for which we
-cannot construct a topological sort,
-because the graph contains a cycle:
+Bây giờ hãy xét một đồ thị mà ta
+không thể xây dựng thứ tự topo,
+vì đồ thị chứa một chu trình:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -225,7 +225,7 @@ because the graph contains a cycle:
 \path[draw,thick,->,>=latex] (3) -- (6);
 \end{tikzpicture}
 \end{center}
-The search proceeds as follows:
+Lần tìm kiếm diễn ra như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle,fill=gray!20] (1) at (1,5) {$1$};
@@ -245,30 +245,30 @@ The search proceeds as follows:
 \path[draw=red,thick,->,line width=2pt] (5) -- (2);
 \end{tikzpicture}
 \end{center}
-The search reaches node 2 whose state is 1,
-which means that the graph contains a cycle.
-In this example, there is a cycle
+Lần tìm kiếm chạm tới đỉnh 2 có trạng thái 1,
+điều này có nghĩa là đồ thị chứa một chu trình.
+Trong ví dụ này, có chu trình
 $2 \rightarrow 3 \rightarrow 5 \rightarrow 2$.
 
-\section{Dynamic programming}
+\section{Quy hoạch động}
 
-If a directed graph is acyclic,
-dynamic programming can be applied to it.
-For example, we can efficiently solve the following
-problems concerning paths from a starting node
-to an ending node:
+Nếu một đồ thị có hướng không chu trình,
+ta có thể áp dụng quy hoạch động cho nó.
+Ví dụ, ta có thể giải hiệu quả các
+bài toán sau về đường đi từ một đỉnh bắt đầu
+đến một đỉnh kết thúc:
 
 \begin{itemize}
-\item how many different paths are there?
-\item what is the shortest/longest path?
-\item what is the minimum/maximum number of edges in a path?
-\item which nodes certainly appear in any path?
+\item có bao nhiêu đường đi khác nhau?
+\item đường đi ngắn nhất/dài nhất là gì?
+\item số cạnh nhỏ nhất/lớn nhất trong một đường đi là bao nhiêu?
+\item những đỉnh nào chắc chắn xuất hiện trong mọi đường đi?
 \end{itemize}
 
-\subsubsection{Counting the number of paths}
+\subsubsection{Đếm số đường đi}
 
-As an example, let us calculate the number of paths
-from node 1 to node 6 in the following graph:
+Ví dụ, hãy tính số đường đi
+từ đỉnh 1 đến đỉnh 6 trong đồ thị sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -288,24 +288,24 @@ from node 1 to node 6 in the following graph:
 \path[draw,thick,->,>=latex] (3) -- (6);
 \end{tikzpicture}
 \end{center}
-There are a total of three such paths:
+Có tổng cộng ba đường đi như vậy:
 \begin{itemize}
 \item $1 \rightarrow 2 \rightarrow 3 \rightarrow 6$
 \item $1 \rightarrow 4 \rightarrow 5 \rightarrow 2 \rightarrow 3 \rightarrow 6$
 \item $1 \rightarrow 4 \rightarrow 5 \rightarrow 3 \rightarrow 6$
 \end{itemize}
 
-Let $\texttt{paths}(x)$ denote the number of paths from
-node 1 to node $x$.
-As a base case, $\texttt{paths}(1)=1$.
-Then, to calculate other values of $\texttt{paths}(x)$,
-we may use the recursion
+Gọi $\texttt{paths}(x)$ là số đường đi từ
+đỉnh 1 đến đỉnh $x$.
+Trường hợp cơ sở là $\texttt{paths}(1)=1$.
+Sau đó, để tính các giá trị khác của $\texttt{paths}(x)$,
+ta có thể dùng công thức truy hồi
 \[\texttt{paths}(x) = \texttt{paths}(a_1)+\texttt{paths}(a_2)+\cdots+\texttt{paths}(a_k)\]
-where $a_1,a_2,\ldots,a_k$ are the nodes from which there
-is an edge to $x$.
-Since the graph is acyclic, the values of $\texttt{paths}(x)$
-can be calculated in the order of a topological sort.
-A topological sort for the above graph is as follows:
+trong đó $a_1,a_2,\ldots,a_k$ là các đỉnh có
+cạnh đi tới $x$.
+Vì đồ thị không chu trình, các giá trị $\texttt{paths}(x)$
+có thể được tính theo thứ tự topo.
+Một thứ tự topo cho đồ thị trên như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {$1$};
@@ -324,7 +324,7 @@ A topological sort for the above graph is as follows:
 \path[draw,thick,->,>=latex] (3) -- (6);
 \end{tikzpicture}
 \end{center}
-Hence, the numbers of paths are as follows:
+Do đó, số đường đi như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -351,22 +351,22 @@ Hence, the numbers of paths are as follows:
 \end{tikzpicture}
 \end{center}
 
-For example, to calculate the value of $\texttt{paths}(3)$,
-we can use the formula $\texttt{paths}(2)+\texttt{paths}(5)$,
-because there are edges from nodes 2 and 5
-to node 3.
-Since $\texttt{paths}(2)=2$ and $\texttt{paths}(5)=1$, we conclude that $\texttt{paths}(3)=3$.
+Ví dụ, để tính giá trị $\texttt{paths}(3)$,
+ta có thể dùng công thức $\texttt{paths}(2)+\texttt{paths}(5)$,
+vì có các cạnh từ đỉnh 2 và 5
+đến đỉnh 3.
+Vì $\texttt{paths}(2)=2$ và $\texttt{paths}(5)=1$, ta kết luận rằng $\texttt{paths}(3)=3$.
 
-\subsubsection{Extending Dijkstra's algorithm}
+\subsubsection{Mở rộng thuật toán Dijkstra}
 
 \index{Dijkstra's algorithm}
 
-A by-product of Dijkstra's algorithm is a directed, acyclic
-graph that indicates for each node of the original graph
-the possible ways to reach the node using a shortest path
-from the starting node.
-Dynamic programming can be applied to that graph.
-For example, in the graph
+Một sản phẩm phụ của thuật toán Dijkstra là một đồ thị có hướng
+không chu trình, cho biết với mỗi đỉnh của đồ thị ban đầu
+các cách có thể để đi tới đỉnh đó bằng một đường đi ngắn nhất
+từ đỉnh bắt đầu.
+Ta có thể áp dụng quy hoạch động lên đồ thị này.
+Ví dụ, trong đồ thị
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (0,0) {$1$};
@@ -384,7 +384,7 @@ For example, in the graph
 \path[draw,thick,-] (2) -- node[font=\small,label=above:2] {} (3);
 \end{tikzpicture}
 \end{center}
-the shortest paths from node 1 may use the following edges:
+các đường đi ngắn nhất từ đỉnh 1 có thể dùng các cạnh sau:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (0,0) {$1$};
@@ -402,9 +402,9 @@ the shortest paths from node 1 may use the following edges:
 \end{tikzpicture}
 \end{center}
 
-Now we can, for example, calculate the number of
-shortest paths from node 1 to node 5
-using dynamic programming:
+Bây giờ, chẳng hạn, ta có thể tính số
+đường đi ngắn nhất từ đỉnh 1 đến đỉnh 5
+bằng quy hoạch động:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (0,0) {$1$};
@@ -428,22 +428,22 @@ using dynamic programming:
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Representing problems as graphs}
+\subsubsection{Biểu diễn bài toán bằng đồ thị}
 
-Actually, any dynamic programming problem
-can be represented as a directed, acyclic graph.
-In such a graph, each node corresponds to a dynamic programming state
-and the edges indicate how the states depend on each other.
+Thực ra, mọi bài toán quy hoạch động
+đều có thể được biểu diễn dưới dạng một đồ thị có hướng không chu trình.
+Trong đồ thị như vậy, mỗi đỉnh tương ứng với một trạng thái quy hoạch động
+và các cạnh cho biết các trạng thái phụ thuộc vào nhau như thế nào.
 
-As an example, consider the problem
-of forming a sum of money $n$
-using coins
+Ví dụ, xét bài toán
+tạo ra tổng tiền $n$
+bằng các đồng xu
 $\{c_1,c_2,\ldots,c_k\}$.
-In this problem, we can construct a graph where
-each node corresponds to a sum of money,
-and the edges show how the coins can be chosen.
-For example, for coins $\{1,3,4\}$ and $n=6$,
-the graph is as follows:
+Trong bài toán này, ta có thể xây dựng một đồ thị trong đó
+mỗi đỉnh tương ứng với một tổng tiền,
+và các cạnh cho biết các đồng xu có thể được chọn như thế nào.
+Ví dụ, với các đồng xu $\{1,3,4\}$ và $n=6$,
+đồ thị như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (0) at (0,0) {$0$};
@@ -472,35 +472,35 @@ the graph is as follows:
 \end{tikzpicture}
 \end{center}
 
-Using this representation,
-the shortest path from node 0 to node $n$
-corresponds to a solution with the minimum number of coins,
-and the total number of paths from node 0 to node $n$
-equals the total number of solutions.
+Với biểu diễn này,
+đường đi ngắn nhất từ đỉnh 0 đến đỉnh $n$
+tương ứng với một lời giải dùng số đồng xu ít nhất,
+và tổng số đường đi từ đỉnh 0 đến đỉnh $n$
+bằng tổng số lời giải.
 
-\section{Successor paths}
+\section{Đường đi kế tiếp}
 
 \index{successor graph}
 \index{functional graph}
 
-For the rest of the chapter,
-we will focus on \key{successor graphs}.
-In those graphs,
-the outdegree of each node is 1, i.e.,
-exactly one edge starts at each node.
-A successor graph consists of one or more
-components, each of which contains
-one cycle and some paths that lead to it.
+Trong phần còn lại của chương,
+ta sẽ tập trung vào \key{đồ thị kế tiếp}.
+Trong các đồ thị này,
+bậc ra của mỗi đỉnh là 1, tức là
+có đúng một cạnh xuất phát từ mỗi đỉnh.
+Một đồ thị kế tiếp gồm một hoặc nhiều
+thành phần, mỗi thành phần chứa
+một chu trình và một số đường đi dẫn vào chu trình đó.
 
-Successor graphs are sometimes called
-\key{functional graphs}.
-The reason for this is that any successor graph
-corresponds to a function that defines
-the edges of the graph.
-The parameter for the function is a node of the graph,
-and the function gives the successor of that node.
+Đồ thị kế tiếp đôi khi được gọi là
+\key{đồ thị hàm} (functional graph).
+Lý do là mọi đồ thị kế tiếp
+tương ứng với một hàm định nghĩa
+các cạnh của đồ thị.
+Tham số của hàm là một đỉnh của đồ thị,
+và hàm trả về đỉnh kế tiếp của đỉnh đó.
 
-For example, the function
+Ví dụ, hàm
 \begin{center}
 \begin{tabular}{r|rrrrrrrrr}
 $x$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
@@ -508,7 +508,7 @@ $x$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
 $\texttt{succ}(x)$ & 3 & 5 & 7 & 6 & 2 & 2 & 1 & 6 & 3 \\
 \end{tabular}
 \end{center}
-defines the following graph:
+định nghĩa đồ thị sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {$1$};
@@ -533,12 +533,12 @@ defines the following graph:
 \end{tikzpicture}
 \end{center}
 
-Since each node of a successor graph has a
-unique successor, we can also define a function $\texttt{succ}(x,k)$
-that gives the node that we will reach if
-we begin at node $x$ and walk $k$ steps forward.
-For example, in the above graph $\texttt{succ}(4,6)=2$,
-because we will reach node 2 by walking 6 steps from node 4:
+Vì mỗi đỉnh của đồ thị kế tiếp có đúng một
+đỉnh kế tiếp, ta cũng có thể định nghĩa hàm $\texttt{succ}(x,k)$
+trả về đỉnh mà ta sẽ tới nếu
+bắt đầu ở đỉnh $x$ và đi $k$ bước về phía trước.
+Ví dụ, trong đồ thị trên $\texttt{succ}(4,6)=2$,
+vì ta sẽ tới đỉnh 2 sau khi đi 6 bước từ đỉnh 4:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -559,16 +559,16 @@ because we will reach node 2 by walking 6 steps from node 4:
 \end{tikzpicture}
 \end{center}
 
-A straightforward way to calculate a value of $\texttt{succ}(x,k)$
-is to start at node $x$ and walk $k$ steps forward, which takes $O(k)$ time.
-However, using preprocessing, any value of $\texttt{succ}(x,k)$
-can be calculated in only $O(\log k)$ time.
+Cách trực tiếp để tính một giá trị $\texttt{succ}(x,k)$
+là bắt đầu tại đỉnh $x$ và đi $k$ bước, mất thời gian $O(k)$.
+Tuy nhiên, bằng tiền xử lý, mọi giá trị $\texttt{succ}(x,k)$
+có thể được tính chỉ trong thời gian $O(\log k)$.
 
-The idea is to precalculate all values of $\texttt{succ}(x,k)$ where
-$k$ is a power of two and at most $u$, where $u$ is
-the maximum number of steps we will ever walk.
-This can be efficiently done, because
-we can use the following recursion:
+Ý tưởng là tính trước mọi giá trị $\texttt{succ}(x,k)$ trong đó
+$k$ là lũy thừa của hai và không vượt quá $u$, với $u$ là
+số bước lớn nhất mà ta sẽ từng đi.
+Điều này có thể thực hiện hiệu quả, vì
+ta có thể dùng công thức truy hồi sau:
 
 \begin{equation*}
     \texttt{succ}(x,k) = \begin{cases}
@@ -577,9 +577,9 @@ we can use the following recursion:
            \end{cases}
 \end{equation*}
 
-Precalculating the values takes $O(n \log u)$ time,
-because $O(\log u)$ values are calculated for each node.
-In the above graph, the first values are as follows:
+Việc tính trước các giá trị mất thời gian $O(n \log u)$,
+vì $O(\log u)$ giá trị được tính cho mỗi đỉnh.
+Trong đồ thị trên, các giá trị đầu tiên như sau:
 
 \begin{center}
 \begin{tabular}{r|rrrrrrrrr}
@@ -593,32 +593,32 @@ $\cdots$ \\
 \end{tabular}
 \end{center}
 
-After this, any value of $\texttt{succ}(x,k)$ can be calculated
-by presenting the number of steps $k$ as a sum of powers of two.
-For example, if we want to calculate the value of $\texttt{succ}(x,11)$,
-we first form the representation $11=8+2+1$.
-Using that,
+Sau đó, mọi giá trị $\texttt{succ}(x,k)$ có thể được tính
+bằng cách biểu diễn số bước $k$ thành tổng các lũy thừa của hai.
+Ví dụ, nếu ta muốn tính giá trị $\texttt{succ}(x,11)$,
+trước hết ta lập biểu diễn $11=8+2+1$.
+Dùng biểu diễn đó,
 \[\texttt{succ}(x,11)=\texttt{succ}(\texttt{succ}(\texttt{succ}(x,8),2),1).\]
-For example, in the previous graph
+Ví dụ, trong đồ thị trước đó
 \[\texttt{succ}(4,11)=\texttt{succ}(\texttt{succ}(\texttt{succ}(4,8),2),1)=5.\]
 
-Such a representation always consists of
-$O(\log k)$ parts, so calculating a value of $\texttt{succ}(x,k)$
-takes $O(\log k)$ time.
+Một biểu diễn như vậy luôn gồm
+$O(\log k)$ phần, nên việc tính một giá trị $\texttt{succ}(x,k)$
+mất thời gian $O(\log k)$.
 
-\section{Cycle detection}
+\section{Phát hiện chu trình}
 
 \index{cycle}
 \index{cycle detection}
 
-Consider a successor graph that only contains
-a path that ends in a cycle.
-We may ask the following questions:
-if we begin our walk at the starting node,
-what is the first node in the cycle
-and how many nodes does the cycle contain?
+Xét một đồ thị kế tiếp chỉ chứa
+một đường đi kết thúc bằng một chu trình.
+Ta có thể đặt các câu hỏi sau:
+nếu bắt đầu đi từ đỉnh đầu,
+đỉnh đầu tiên trong chu trình là đỉnh nào
+và chu trình chứa bao nhiêu đỉnh?
 
-For example, in the graph
+Ví dụ, trong đồ thị
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -637,40 +637,40 @@ For example, in the graph
 \path[draw,thick,->] (6) -- (4);
 \end{tikzpicture}
 \end{center}
-we begin our walk at node 1,
-the first node that belongs to the cycle is node 4, and the cycle consists
-of three nodes (4, 5 and 6).
+ta bắt đầu đi từ đỉnh 1,
+đỉnh đầu tiên thuộc chu trình là đỉnh 4, và chu trình gồm
+ba đỉnh (4, 5 và 6).
 
-A simple way to detect the cycle is to walk in the
-graph and keep track of
-all nodes that have been visited. Once a node is visited
-for the second time, we can conclude
-that the node is the first node in the cycle.
-This method works in $O(n)$ time and also uses
-$O(n)$ memory.
+Một cách đơn giản để phát hiện chu trình là đi trong
+đồ thị và theo dõi
+mọi đỉnh đã được thăm. Khi một đỉnh được thăm
+lần thứ hai, ta có thể kết luận
+rằng đỉnh đó là đỉnh đầu tiên trong chu trình.
+Phương pháp này chạy trong thời gian $O(n)$ và cũng dùng
+bộ nhớ $O(n)$.
 
-However, there are better algorithms for cycle detection.
-The time complexity of such algorithms is still $O(n)$,
-but they only use $O(1)$ memory.
-This is an important improvement if $n$ is large.
-Next we will discuss Floyd's algorithm that
-achieves these properties.
+Tuy nhiên, có các thuật toán tốt hơn để phát hiện chu trình.
+Độ phức tạp thời gian của các thuật toán như vậy vẫn là $O(n)$,
+nhưng chúng chỉ dùng bộ nhớ $O(1)$.
+Đây là cải tiến quan trọng nếu $n$ lớn.
+Tiếp theo ta sẽ thảo luận thuật toán Floyd,
+thuật toán đạt được các tính chất này.
 
-\subsubsection{Floyd's algorithm}
+\subsubsection{Thuật toán Floyd}
 
 \index{Floyd's algorithm}
 
-\key{Floyd's algorithm}\footnote{The idea of the algorithm is mentioned in \cite{knu982}
-and attributed to R. W. Floyd; however, it is not known if Floyd actually
-discovered the algorithm.} walks forward 
-in the graph using two pointers $a$ and $b$.
-Both pointers begin at a node $x$ that
-is the starting node of the graph.
-Then, on each turn, the pointer $a$ walks
-one step forward and the pointer $b$
-walks two steps forward.
-The process continues until
-the pointers meet each other:
+\key{Thuật toán Floyd} (Floyd's algorithm)\footnote{Ý tưởng của thuật toán được nhắc tới trong \cite{knu982}
+và được gán cho R. W. Floyd; tuy nhiên, không rõ Floyd có thực sự
+phát hiện ra thuật toán hay không.} đi về phía trước
+trong đồ thị bằng hai con trỏ $a$ và $b$.
+Cả hai con trỏ bắt đầu tại một đỉnh $x$,
+là đỉnh bắt đầu của đồ thị.
+Sau đó, ở mỗi lượt, con trỏ $a$ đi
+một bước, còn con trỏ $b$
+đi hai bước.
+Quá trình tiếp tục cho đến khi
+hai con trỏ gặp nhau:
 \begin{lstlisting}
 a = succ(x);
 b = succ(succ(x));
@@ -680,13 +680,13 @@ while (a != b) {
 }
 \end{lstlisting}
 
-At this point, the pointer $a$ has walked $k$ steps
-and the pointer $b$ has walked $2k$ steps,
-so the length of the cycle divides $k$.
-Thus, the first node that belongs to the cycle
-can be found by moving the pointer $a$ to node $x$
-and advancing the pointers
-step by step until they meet again.
+Tại thời điểm này, con trỏ $a$ đã đi $k$ bước
+và con trỏ $b$ đã đi $2k$ bước,
+vì vậy độ dài chu trình chia hết $k$.
+Do đó, đỉnh đầu tiên thuộc chu trình
+có thể được tìm bằng cách đưa con trỏ $a$ về đỉnh $x$
+và cho hai con trỏ tiến
+từng bước cho đến khi chúng gặp lại nhau.
 \begin{lstlisting}
 a = x;
 while (a != b) {
@@ -696,8 +696,8 @@ while (a != b) {
 first = a;
 \end{lstlisting}
 
-After this, the length of the cycle
-can be calculated as follows:
+Sau đó, độ dài của chu trình
+có thể được tính như sau:
 \begin{lstlisting}
 b = succ(a);
 length = 1;

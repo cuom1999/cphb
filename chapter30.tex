@@ -1,31 +1,31 @@
-\chapter{Sweep line algorithms}
+\chapter{Thuật toán đường quét (Sweep Line Algorithms)}
 
 \index{sweep line}
 
-Many geometric problems can be solved using
-\key{sweep line} algorithms.
-The idea in such algorithms is to represent
-an instance of the problem as a set of events that correspond
-to points in the plane.
-The events are processed in increasing order
-according to their x or y coordinates.
+Nhiều bài toán hình học có thể được giải bằng
+các thuật toán \key{đường quét (sweep line)}.
+Ý tưởng trong các thuật toán như vậy là biểu diễn
+một thể hiện của bài toán thành một tập sự kiện tương ứng
+với các điểm trên mặt phẳng.
+Các sự kiện được xử lý theo thứ tự tăng dần
+theo tọa độ x hoặc y.
 
-As an example, consider the following problem:
-There is a company that has $n$ employees,
-and we know for each employee their arrival and
-leaving times on a certain day.
-Our task is to calculate the maximum number of
-employees that were in the office at the same time.
+Ví dụ, xét bài toán sau:
+Có một công ty với $n$ nhân viên,
+và với mỗi nhân viên ta biết thời điểm đến và
+thời điểm rời đi trong một ngày nhất định.
+Nhiệm vụ là tính số lượng nhân viên lớn nhất
+cùng có mặt trong văn phòng tại một thời điểm.
 
-The problem can be solved by modeling the situation
-so that each employee is assigned two events that
-correspond to their arrival and leaving times.
-After sorting the events, we go through them
-and keep track of the number of people in the office.
-For example, the table
+Bài toán có thể được giải bằng cách mô hình hóa tình huống
+sao cho mỗi nhân viên được gán hai sự kiện tương ứng
+với thời điểm đến và rời đi của họ.
+Sau khi sắp xếp các sự kiện, ta duyệt qua chúng
+và theo dõi số người trong văn phòng.
+Ví dụ, bảng
 \begin{center}
 \begin{tabular}{ccc}
-person & arrival time & leaving time \\
+người & thời điểm đến & thời điểm đi \\
 \hline
 John & 10 & 15 \\
 Maria & 6 & 12 \\
@@ -33,7 +33,7 @@ Peter & 14 & 16 \\
 Lisa & 5 & 13 \\
 \end{tabular}
 \end{center}
-corresponds to the following events:
+tương ứng với các sự kiện sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.6]
 \draw (0,0) rectangle (17,-6.5);
@@ -57,16 +57,16 @@ corresponds to the following events:
 \node at (2,-5.5) {Lisa};
 \end{tikzpicture}
 \end{center}
-We go through the events from left to right
-and maintain a counter.
-Always when a person arrives, we increase
-the value of the counter by one,
-and when a person leaves,
-we decrease the value of the counter by one.
-The answer to the problem is the maximum
-value of the counter during the algorithm.
+Ta duyệt các sự kiện từ trái sang phải
+và duy trì một bộ đếm.
+Mỗi khi một người đến, ta tăng
+giá trị bộ đếm lên một,
+và khi một người rời đi,
+ta giảm giá trị bộ đếm đi một.
+Đáp án của bài toán là giá trị
+lớn nhất của bộ đếm trong thuật toán.
 
-In the example, the events are processed as follows:
+Trong ví dụ, các sự kiện được xử lý như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.6]
 \path[draw,thick,->] (0.5,0.5) -- (16.5,0.5);
@@ -118,24 +118,24 @@ In the example, the events are processed as follows:
 \node at (13,-8) {$1$};
 \end{tikzpicture}
 \end{center}
-The symbols $+$ and $-$ indicate whether the
-value of the counter increases or decreases,
-and the value of the counter is shown below.
-The maximum value of the counter is 3
-between John's arrival and Maria's leaving.
+Các ký hiệu $+$ và $-$ cho biết
+giá trị của bộ đếm tăng hay giảm,
+và giá trị của bộ đếm được hiển thị bên dưới.
+Giá trị lớn nhất của bộ đếm là 3
+giữa thời điểm John đến và Maria rời đi.
 
-The running time of the algorithm is $O(n \log n)$,
-because sorting the events takes $O(n \log n)$ time
-and the rest of the algorithm takes $O(n)$ time.
+Thời gian chạy của thuật toán là $O(n \log n)$,
+vì việc sắp xếp các sự kiện mất thời gian $O(n \log n)$
+và phần còn lại của thuật toán mất thời gian $O(n)$.
 
-\section{Intersection points}
+\section{Điểm giao}
 
 \index{intersection point}
 
-Given a set of $n$ line segments, each of them being either
-horizontal or vertical, consider the problem of
-counting the total number of intersection points.
-For example, when the line segments are
+Cho một tập gồm $n$ đoạn thẳng, mỗi đoạn hoặc
+nằm ngang hoặc thẳng đứng, xét bài toán
+đếm tổng số điểm giao.
+Ví dụ, khi các đoạn thẳng là
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
 \path[draw,thick,-] (0,2) -- (5,2);
@@ -145,7 +145,7 @@ For example, when the line segments are
 \path[draw,thick,-] (8,2) -- (8,5);
 \end{tikzpicture}
 \end{center}
-there are three intersection points:
+có ba điểm giao:
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
 \path[draw,thick,-] (0,2) -- (5,2);
@@ -161,23 +161,23 @@ there are three intersection points:
 \end{tikzpicture}
 \end{center}
 
-It is easy to solve the problem in $O(n^2)$ time,
-because we can go through all possible pairs of line segments
-and check if they intersect.
-However, we can solve the problem more efficiently
-in $O(n \log n)$ time using a sweep line algorithm
-and a range query data structure.
+Rất dễ giải bài toán trong thời gian $O(n^2)$,
+vì ta có thể duyệt qua mọi cặp đoạn thẳng có thể
+và kiểm tra chúng có cắt nhau hay không.
+Tuy nhiên, ta có thể giải bài toán hiệu quả hơn
+trong thời gian $O(n \log n)$ bằng thuật toán đường quét
+và một cấu trúc dữ liệu truy vấn đoạn.
 
-The idea is to process the endpoints of the line
-segments from left to right and 
-focus on three types of events:
+Ý tưởng là xử lý các đầu mút của các đoạn thẳng
+từ trái sang phải và
+tập trung vào ba loại sự kiện:
 \begin{enumerate}[noitemsep]
-\item[(1)] horizontal segment begins
-\item[(2)] horizontal segment ends
-\item[(3)] vertical segment
+\item[(1)] đoạn ngang bắt đầu
+\item[(2)] đoạn ngang kết thúc
+\item[(3)] đoạn dọc
 \end{enumerate}
 
-The following events correspond to the example:
+Các sự kiện sau tương ứng với ví dụ:
 \begin{center}
 \begin{tikzpicture}[scale=0.6]
 \path[draw,dashed] (0,2) -- (5,2);
@@ -198,34 +198,34 @@ The following events correspond to the example:
 \end{tikzpicture}
 \end{center}
 
-We go through the events from left to right
-and use a data structure that maintains a set of
-y coordinates where there is an active horizontal segment.
-At event 1, we add the y coordinate of the segment
-to the set, and at event 2, we remove the
-y coordinate from the set.
+Ta duyệt các sự kiện từ trái sang phải
+và dùng một cấu trúc dữ liệu duy trì tập các
+tọa độ y nơi có một đoạn ngang đang hoạt động.
+Ở sự kiện 1, ta thêm tọa độ y của đoạn
+vào tập, và ở sự kiện 2, ta xóa
+tọa độ y khỏi tập.
 
-Intersection points are calculated at event 3.
-When there is a vertical segment between points
-$y_1$ and $y_2$, we count the number of active
-horizontal segments whose y coordinate is between
-$y_1$ and $y_2$, and add this number to the total
-number of intersection points.
+Các điểm giao được tính ở sự kiện 3.
+Khi có một đoạn dọc giữa các điểm
+$y_1$ và $y_2$, ta đếm số đoạn ngang đang hoạt động
+có tọa độ y nằm giữa
+$y_1$ và $y_2$, rồi cộng số này vào tổng
+số điểm giao.
 
-To store y coordinates of horizontal segments,
-we can use a binary indexed or segment tree,
-possibly with index compression.
-When such structures are used, processing each event
-takes $O(\log n)$ time, so the total running
-time of the algorithm is $O(n \log n)$.
+Để lưu tọa độ y của các đoạn ngang,
+ta có thể dùng cây Fenwick hoặc cây phân đoạn,
+có thể kèm theo nén chỉ số.
+Khi dùng các cấu trúc như vậy, xử lý mỗi sự kiện
+mất thời gian $O(\log n)$, nên tổng thời gian chạy
+của thuật toán là $O(n \log n)$.
 
-\section{Closest pair problem}
+\section{Bài toán cặp gần nhất}
 
 \index{closest pair}
 
-Given a set of $n$ points, our next problem is
-to find two points whose Euclidean distance is minimum.
-For example, if the points are
+Cho một tập gồm $n$ điểm, bài toán tiếp theo là
+tìm hai điểm có khoảng cách Euclid nhỏ nhất.
+Ví dụ, nếu các điểm là
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0)--(12,0)--(12,4)--(0,4)--(0,0);
@@ -247,7 +247,7 @@ For example, if the points are
 \end{tikzpicture}
 \end{center}
 \begin{samepage}
-we should find the following points:
+ta cần tìm các điểm sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0)--(12,0)--(12,4)--(0,4)--(0,0);
@@ -270,35 +270,35 @@ we should find the following points:
 \end{center}
 \end{samepage}
 
-This is another example of a problem
-that can be solved in $O(n \log n)$ time
-using a sweep line algorithm\footnote{Besides this approach,
-there is also an
-$O(n \log n)$ time divide-and-conquer algorithm \cite{sha75}
-that divides the points into two sets and recursively
-solves the problem for both sets.}.
-We go through the points from left to right
-and maintain a value $d$: the minimum distance
-between two points seen so far.
-At each point, we find the nearest point to the left.
-If the distance is less than $d$, it is the
-new minimum distance and we update
-the value of $d$.
+Đây là một ví dụ khác về bài toán
+có thể được giải trong thời gian $O(n \log n)$
+bằng thuật toán đường quét\footnote{Ngoài cách tiếp cận này,
+cũng có một thuật toán chia để trị thời gian
+$O(n \log n)$ \cite{sha75}
+chia các điểm thành hai tập và giải đệ quy
+bài toán cho cả hai tập.}.
+Ta duyệt các điểm từ trái sang phải
+và duy trì một giá trị $d$: khoảng cách nhỏ nhất
+giữa hai điểm đã thấy cho đến hiện tại.
+Ở mỗi điểm, ta tìm điểm gần nhất ở bên trái.
+Nếu khoảng cách nhỏ hơn $d$, đó là
+khoảng cách nhỏ nhất mới và ta cập nhật
+giá trị của $d$.
 
-If the current point is $(x,y)$
-and there is a point to the left
-within a distance of less than $d$,
-the x coordinate of such a point must
-be between $[x-d,x]$ and the y coordinate
-must be between $[y-d,y+d]$.
-Thus, it suffices to only consider points
-that are located in those ranges,
-which makes the algorithm efficient.
+Nếu điểm hiện tại là $(x,y)$
+và có một điểm ở bên trái
+nằm trong khoảng cách nhỏ hơn $d$,
+tọa độ x của điểm đó phải
+nằm giữa $[x-d,x]$ và tọa độ y
+phải nằm giữa $[y-d,y+d]$.
+Do đó, chỉ cần xét các điểm
+nằm trong các khoảng này,
+nhờ vậy thuật toán hiệu quả.
 
-For example, in the following picture, the
-region marked with dashed lines contains
-the points that can be within a distance of $d$
-from the active point:
+Ví dụ, trong hình sau, vùng
+được đánh dấu bằng các đường đứt nét chứa
+các điểm có thể nằm trong khoảng cách $d$
+từ điểm đang hoạt động:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -331,29 +331,29 @@ from the active point:
 \end{tikzpicture}
 \end{center}
 
-The efficiency of the algorithm is based on the fact
-that the region always contains
-only $O(1)$ points.
-We can go through those points in $O(\log n)$ time
-by maintaining a set of points whose x coordinate
-is between $[x-d,x]$, in increasing order according
-to their y coordinates.
+Tính hiệu quả của thuật toán dựa trên sự thật
+rằng vùng này luôn chỉ chứa
+$O(1)$ điểm.
+Ta có thể duyệt các điểm đó trong thời gian $O(\log n)$
+bằng cách duy trì một tập các điểm có tọa độ x
+nằm giữa $[x-d,x]$, theo thứ tự tăng dần
+của tọa độ y.
 
-The time complexity of the algorithm is $O(n \log n)$,
-because we go through $n$ points and
-find for each point the nearest point to the left
-in $O(\log n)$ time.
+Độ phức tạp thời gian của thuật toán là $O(n \log n)$,
+vì ta duyệt qua $n$ điểm và
+với mỗi điểm tìm điểm gần nhất ở bên trái
+trong thời gian $O(\log n)$.
 
-\section{Convex hull problem}
+\section{Bài toán bao lồi}
 
-A \key{convex hull} is the smallest convex polygon
-that contains all points of a given set.
-Convexity means that a line segment between
-any two vertices of the polygon is completely
-inside the polygon.
+\key{Bao lồi (convex hull)} là đa giác lồi nhỏ nhất
+chứa tất cả các điểm của một tập cho trước.
+Tính lồi nghĩa là đoạn thẳng nối
+bất kỳ hai đỉnh nào của đa giác đều nằm hoàn toàn
+bên trong đa giác.
 
 \begin{samepage}
-For example, for the points
+Ví dụ, với các điểm
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) circle [radius=0.1];
@@ -373,7 +373,7 @@ For example, for the points
 \end{tikzpicture}
 \end{center}
 \end{samepage}
-the convex hull is as follows:
+bao lồi là như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0)--(4,-1)--(7,1)--(6,3)--(2,4)--(0,2)--(0,0);
@@ -397,29 +397,29 @@ the convex hull is as follows:
 
 \index{Andrew's algorithm}
 
-\key{Andrew's algorithm} \cite{and79} provides
-an easy way to
-construct the convex hull for a set of points
-in $O(n \log n)$ time.
-The algorithm first locates the leftmost
-and rightmost points, and then
-constructs the convex hull in two parts:
-first the upper hull and then the lower hull.
-Both parts are similar, so we can focus on
-constructing the upper hull.
+\key{Thuật toán Andrew (Andrew's algorithm)} \cite{and79} cung cấp
+một cách dễ để
+xây dựng bao lồi cho một tập điểm
+trong thời gian $O(n \log n)$.
+Thuật toán trước hết tìm điểm trái nhất
+và điểm phải nhất, rồi
+xây dựng bao lồi thành hai phần:
+trước hết là bao trên, sau đó là bao dưới.
+Hai phần này tương tự nhau, nên ta có thể tập trung vào
+việc xây dựng bao trên.
 
-First, we sort the points primarily according to
-x coordinates and secondarily according to y coordinates.
-After this, we go through the points and
-add each point to the hull.
-Always after adding a point to the hull,
-we make sure that the last line segment
-in the hull does not turn left.
-As long as it turns left, we repeatedly remove the
-second last point from the hull.
+Trước hết, ta sắp xếp các điểm chủ yếu theo
+tọa độ x và phụ theo tọa độ y.
+Sau đó, ta duyệt qua các điểm và
+thêm từng điểm vào bao.
+Mỗi khi thêm một điểm vào bao,
+ta bảo đảm rằng đoạn thẳng cuối cùng
+trong bao không rẽ trái.
+Chừng nào nó còn rẽ trái, ta liên tục xóa
+điểm áp chót khỏi bao.
 
-The following pictures show how
-Andrew's algorithm works:
+Các hình sau cho thấy
+thuật toán Andrew hoạt động như thế nào:
 \\
 \begin{tabular}{ccccccc}
 \\
@@ -841,7 +841,3 @@ Andrew's algorithm works:
 \\
 17 & & 18 & & 19 & & 20
 \end{tabular}
-
-
-
-

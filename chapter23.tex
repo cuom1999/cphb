@@ -1,10 +1,10 @@
-\chapter{Matrices}
+\chapter{Ma trận}
 
 \index{matrix}
 
-A \key{matrix} is a mathematical concept
-that corresponds to a two-dimensional array
-in programming. For example,
+\key{Ma trận} là một khái niệm toán học
+tương ứng với một mảng hai chiều
+trong lập trình. Ví dụ,
 \[
 A = 
  \begin{bmatrix}
@@ -13,19 +13,19 @@ A =
   9 & 5 & 4 & 18 \\
  \end{bmatrix}
 \]
-is a matrix of size $3 \times 4$, i.e.,
-it has 3 rows and 4 columns.
-The notation $[i,j]$ refers to
-the element in row $i$ and column $j$
-in a matrix.
-For example, in the above matrix,
-$A[2,3]=8$ and $A[3,1]=9$.
+là một ma trận kích thước $3 \times 4$, tức là
+nó có 3 hàng và 4 cột.
+Ký hiệu $[i,j]$ chỉ
+phần tử ở hàng $i$ và cột $j$
+trong một ma trận.
+Ví dụ, trong ma trận trên,
+$A[2,3]=8$ và $A[3,1]=9$.
 
 \index{vector}
 
-A special case of a matrix is a \key{vector}
-that is a one-dimensional matrix of size $n \times 1$.
-For example,
+Một trường hợp đặc biệt của ma trận là \key{vector},
+tức một ma trận một chiều kích thước $n \times 1$.
+Ví dụ,
 \[
 V =
 \begin{bmatrix}
@@ -34,13 +34,13 @@ V =
 5 \\
 \end{bmatrix}
 \]
-is a vector that contains three elements.
+là một vector chứa ba phần tử.
 
 \index{transpose}
 
-The \key{transpose} $A^T$ of a matrix $A$
-is obtained when the rows and columns of $A$
-are swapped, i.e., $A^T[i,j]=A[j,i]$:
+\key{Chuyển vị} $A^T$ của một ma trận $A$
+thu được khi hoán đổi các hàng và cột của $A$,
+tức là $A^T[i,j]=A[j,i]$:
 \[
 A^T = 
  \begin{bmatrix}
@@ -53,10 +53,10 @@ A^T =
 
 \index{square matrix}
 
-A matrix is a \key{square matrix} if it
-has the same number of rows and columns.
-For example, the following matrix is a
-square matrix:
+Một ma trận là \key{ma trận vuông} nếu nó
+có cùng số hàng và số cột.
+Ví dụ, ma trận sau là một
+ma trận vuông:
 
 \[
 S = 
@@ -67,15 +67,15 @@ S =
  \end{bmatrix}
 \]
 
-\section{Operations}
+\section{Phép toán}
 
-The sum $A+B$ of matrices $A$ and $B$
-is defined if the matrices are of the same size.
-The result is a matrix where each element
-is the sum of the corresponding elements
-in $A$ and $B$.
+Tổng $A+B$ của các ma trận $A$ và $B$
+được định nghĩa nếu hai ma trận có cùng kích thước.
+Kết quả là một ma trận trong đó mỗi phần tử
+là tổng của các phần tử tương ứng
+trong $A$ và $B$.
 
-For example,
+Ví dụ,
 \[
  \begin{bmatrix}
   6 & 1 & 4 \\
@@ -98,9 +98,9 @@ For example,
  \end{bmatrix}.
 \]
 
-Multiplying a matrix $A$ by a value $x$ means
-that each element of $A$ is multiplied by $x$.
-For example,
+Nhân một ma trận $A$ với một giá trị $x$ nghĩa là
+mỗi phần tử của $A$ được nhân với $x$.
+Ví dụ,
 \[
  2 \cdot \begin{bmatrix}
   6 & 1 & 4 \\
@@ -118,23 +118,23 @@ For example,
  \end{bmatrix}.
 \]
 
-\subsubsection{Matrix multiplication}
+\subsubsection{Nhân ma trận}
 
 \index{matrix multiplication}
 
-The product $AB$ of matrices $A$ and $B$
-is defined if $A$ is of size $a \times n$
-and $B$ is of size $n \times b$, i.e.,
-the width of $A$ equals the height of $B$.
-The result is a matrix of size $a \times b$
-whose elements are calculated using the formula
+Tích $AB$ của các ma trận $A$ và $B$
+được định nghĩa nếu $A$ có kích thước $a \times n$
+và $B$ có kích thước $n \times b$, tức là
+chiều rộng của $A$ bằng chiều cao của $B$.
+Kết quả là một ma trận kích thước $a \times b$
+có các phần tử được tính bằng công thức
 \[
 AB[i,j] = \sum_{k=1}^n A[i,k] \cdot B[k,j].
 \]
 
-The idea is that each element of $AB$
-is a sum of products of elements of $A$ and $B$
-according to the following picture:
+Ý tưởng là mỗi phần tử của $AB$
+là tổng các tích của phần tử trong $A$ và $B$
+theo hình sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
@@ -152,7 +152,7 @@ according to the following picture:
 \end{tikzpicture}
 \end{center}
 
-For example,
+Ví dụ,
 
 \[
  \begin{bmatrix}
@@ -179,18 +179,18 @@ For example,
  \end{bmatrix}.
 \]
 
-Matrix multiplication is associative,
-so $A(BC)=(AB)C$ holds,
-but it is not commutative,
-so $AB = BA$ does not usually hold.
+Phép nhân ma trận có tính kết hợp,
+nên $A(BC)=(AB)C$ đúng,
+nhưng không có tính giao hoán,
+nên $AB = BA$ thường không đúng.
 
 \index{identity matrix}
 
-An \key{identity matrix} is a square matrix
-where each element on the diagonal is 1
-and all other elements are 0.
-For example, the following matrix
-is the $3 \times 3$ identity matrix:
+\key{Ma trận đơn vị} là một ma trận vuông
+trong đó mỗi phần tử trên đường chéo bằng 1
+và mọi phần tử khác bằng 0.
+Ví dụ, ma trận sau
+là ma trận đơn vị $3 \times 3$:
 \[
  I = \begin{bmatrix}
   1 & 0 & 0 \\
@@ -200,8 +200,8 @@ is the $3 \times 3$ identity matrix:
 \]
 
 \begin{samepage}
-Multiplying a matrix by an identity matrix
-does not change it. For example,
+Nhân một ma trận với ma trận đơn vị
+không làm thay đổi ma trận đó. Ví dụ,
 \[
  \begin{bmatrix}
   1 & 0 & 0 \\
@@ -219,7 +219,7 @@ does not change it. For example,
   1 & 4 \\
   3 & 9 \\
   8 & 6 \\
- \end{bmatrix} \hspace{10px} \textrm{and} \hspace{10px}
+ \end{bmatrix} \hspace{10px} \textrm{và} \hspace{10px}
  \begin{bmatrix}
   1 & 4 \\
   3 & 9 \\
@@ -239,31 +239,31 @@ does not change it. For example,
 \]
 \end{samepage}
 
-Using a straightforward algorithm,
-we can calculate the product of
-two $n \times n$ matrices
-in $O(n^3)$ time.
-There are also more efficient algorithms
-for matrix multiplication\footnote{The first such
-algorithm was Strassen's algorithm,
-published in 1969 \cite{str69},
-whose time complexity is $O(n^{2.80735})$;
-the best current algorithm \cite{gal14}
-works in $O(n^{2.37286})$ time.},
-but they are mostly of theoretical interest
-and such algorithms are not necessary
-in competitive programming.
+Với một thuật toán trực tiếp,
+ta có thể tính tích của
+hai ma trận $n \times n$
+trong thời gian $O(n^3)$.
+Cũng có các thuật toán hiệu quả hơn
+cho phép nhân ma trận\footnote{Thuật toán đầu tiên như vậy
+là thuật toán Strassen,
+được công bố năm 1969 \cite{str69},
+có độ phức tạp thời gian $O(n^{2.80735})$;
+thuật toán tốt nhất hiện nay \cite{gal14}
+chạy trong thời gian $O(n^{2.37286})$.},
+nhưng chúng chủ yếu có ý nghĩa lý thuyết
+và không cần thiết
+trong lập trình thi đấu.
 
 
-\subsubsection{Matrix power}
+\subsubsection{Lũy thừa ma trận}
 
 \index{matrix power}
 
-The power $A^k$ of a matrix $A$ is defined
-if $A$ is a square matrix.
-The definition is based on matrix multiplication:
-\[ A^k = \underbrace{A \cdot A \cdot A \cdots A}_{\textrm{$k$ times}} \]
-For example,
+Lũy thừa $A^k$ của một ma trận $A$ được định nghĩa
+nếu $A$ là ma trận vuông.
+Định nghĩa dựa trên phép nhân ma trận:
+\[ A^k = \underbrace{A \cdot A \cdot A \cdots A}_{\textrm{$k$ lần}} \]
+Ví dụ,
 
 \[
  \begin{bmatrix}
@@ -287,7 +287,7 @@ For example,
   33 & 114 \\
  \end{bmatrix}.
 \]
-In addition, $A^0$ is an identity matrix. For example,
+Ngoài ra, $A^0$ là một ma trận đơn vị. Ví dụ,
 \[
  \begin{bmatrix}
   2 & 5 \\
@@ -299,9 +299,9 @@ In addition, $A^0$ is an identity matrix. For example,
  \end{bmatrix}.
 \]
 
-The matrix $A^k$ can be efficiently calculated
-in $O(n^3 \log k)$ time using the
-algorithm in Chapter 21.2. For example,
+Ma trận $A^k$ có thể được tính hiệu quả
+trong thời gian $O(n^3 \log k)$ bằng
+thuật toán ở Chương 21.2. Ví dụ,
 \[
  \begin{bmatrix}
   2 & 5 \\
@@ -317,27 +317,27 @@ algorithm in Chapter 21.2. For example,
  \end{bmatrix}^4.
 \]
 
-\subsubsection{Determinant}
+\subsubsection{Định thức}
 
 \index{determinant}
 
-The \key{determinant} $\det(A)$ of a matrix $A$
-is defined if $A$ is a square matrix.
-If $A$ is of size $1 \times 1$,
-then $\det(A)=A[1,1]$.
-The determinant of a larger matrix is
-calculated recursively using the formula \index{cofactor}
+\key{Định thức} $\det(A)$ của một ma trận $A$
+được định nghĩa nếu $A$ là ma trận vuông.
+Nếu $A$ có kích thước $1 \times 1$,
+thì $\det(A)=A[1,1]$.
+Định thức của một ma trận lớn hơn được
+tính đệ quy bằng công thức \index{cofactor}
 \[\det(A)=\sum_{j=1}^n A[1,j] C[1,j],\]
-where $C[i,j]$ is the \key{cofactor} of $A$
-at $[i,j]$.
-The cofactor is calculated using the formula
+trong đó $C[i,j]$ là \key{phần bù đại số} của $A$
+tại $[i,j]$.
+Phần bù đại số được tính bằng công thức
 \[C[i,j] = (-1)^{i+j} \det(M[i,j]),\]
-where $M[i,j]$ is obtained by removing
-row $i$ and column $j$ from $A$.
-Due to the coefficient $(-1)^{i+j}$ in the cofactor,
-every other determinant is positive
-and negative.
-For example,
+trong đó $M[i,j]$ thu được bằng cách xóa
+hàng $i$ và cột $j$ khỏi $A$.
+Do hệ số $(-1)^{i+j}$ trong phần bù đại số,
+các định thức luân phiên mang dấu dương
+và âm.
+Ví dụ,
 \[
 \det(
  \begin{bmatrix}
@@ -346,7 +346,7 @@ For example,
  \end{bmatrix}
 ) = 3 \cdot 6 - 4 \cdot 1 = 14 
 \]
-and
+và
 \[
 \det(
  \begin{bmatrix}
@@ -380,17 +380,17 @@ and
 
 \index{inverse matrix}
 
-The determinant of $A$ tells us
-whether there is an \key{inverse matrix}
-$A^{-1}$ such that $A \cdot A^{-1} = I$,
-where $I$ is an identity matrix.
-It turns out that $A^{-1}$ exists
-exactly when $\det(A) \neq 0$,
-and it can be calculated using the formula
+Định thức của $A$ cho ta biết
+có tồn tại một \key{ma trận nghịch đảo}
+$A^{-1}$ sao cho $A \cdot A^{-1} = I$ hay không,
+trong đó $I$ là ma trận đơn vị.
+Hóa ra $A^{-1}$ tồn tại
+khi và chỉ khi $\det(A) \neq 0$,
+và nó có thể được tính bằng công thức
 
 \[A^{-1}[i,j] = \frac{C[j,i]}{det(A)}.\]
 
-For example,
+Ví dụ,
 
 \[
 \underbrace{
@@ -419,32 +419,32 @@ For example,
 }_{I}.
 \]
 
-\section{Linear recurrences}
+\section{Truy hồi tuyến tính}
 
 \index{linear recurrence}
 
-A \key{linear recurrence}
-is a function $f(n)$
-whose initial values are
+Một \key{truy hồi tuyến tính}
+là một hàm $f(n)$
+có các giá trị ban đầu là
 $f(0),f(1),\ldots,f(k-1)$
-and larger values
-are calculated recursively using the formula
+và các giá trị lớn hơn
+được tính đệ quy bằng công thức
 \[f(n) = c_1 f(n-1) + c_2 f(n-2) + \ldots + c_k f (n-k),\]
-where $c_1,c_2,\ldots,c_k$ are constant coefficients.
+trong đó $c_1,c_2,\ldots,c_k$ là các hệ số hằng.
 
-Dynamic programming can be used to calculate
-any value of $f(n)$ in $O(kn)$ time by calculating
-all values of $f(0),f(1),\ldots,f(n)$ one after another.
-However, if $k$ is small, it is possible to calculate
-$f(n)$ much more efficiently in $O(k^3 \log n)$
-time using matrix operations.
+Quy hoạch động có thể được dùng để tính
+bất kỳ giá trị $f(n)$ nào trong thời gian $O(kn)$ bằng cách tính
+lần lượt mọi giá trị $f(0),f(1),\ldots,f(n)$.
+Tuy nhiên, nếu $k$ nhỏ, có thể tính
+$f(n)$ hiệu quả hơn nhiều trong thời gian $O(k^3 \log n)$
+bằng các phép toán ma trận.
 
-\subsubsection{Fibonacci numbers}
+\subsubsection{Số Fibonacci}
 
 \index{Fibonacci number}
 
-A simple example of a linear recurrence is the
-following function that defines the Fibonacci numbers:
+Một ví dụ đơn giản về truy hồi tuyến tính là
+hàm sau định nghĩa các số Fibonacci:
 \[
 \begin{array}{lcl}
 f(0) & = & 0 \\
@@ -452,14 +452,14 @@ f(1) & = & 1 \\
 f(n) & = & f(n-1)+f(n-2) \\
 \end{array}
 \]
-In this case, $k=2$ and $c_1=c_2=1$.
+Trong trường hợp này, $k=2$ và $c_1=c_2=1$.
 
 \begin{samepage}
-To efficiently calculate Fibonacci numbers,
-we represent the
-Fibonacci formula as a
-square matrix $X$ of size $2 \times 2$,
-for which the following holds:
+Để tính các số Fibonacci một cách hiệu quả,
+ta biểu diễn
+công thức Fibonacci dưới dạng một
+ma trận vuông $X$ kích thước $2 \times 2$,
+sao cho hệ thức sau đúng:
 \[ X \cdot
  \begin{bmatrix}
   f(i) \\
@@ -471,11 +471,11 @@ for which the following holds:
   f(i+2) \\
  \end{bmatrix}
  \]
-Thus, values $f(i)$ and $f(i+1)$ are given as
-''input'' for $X$,
-and $X$ calculates values $f(i+1)$ and $f(i+2)$
-from them.
-It turns out that such a matrix is
+Vì vậy, các giá trị $f(i)$ và $f(i+1)$ được đưa vào làm
+``đầu vào'' cho $X$,
+và $X$ tính các giá trị $f(i+1)$ và $f(i+2)$
+từ chúng.
+Hóa ra một ma trận như vậy là
 
 \[ X = 
  \begin{bmatrix}
@@ -485,7 +485,7 @@ It turns out that such a matrix is
 \]
 \end{samepage}
 \noindent
-For example,
+Ví dụ,
 \[
  \begin{bmatrix}
   0 & 1 \\
@@ -517,7 +517,7 @@ For example,
   f(7) \\
  \end{bmatrix}.
 \]
-Thus, we can calculate $f(n)$ using the formula
+Vì vậy, ta có thể tính $f(n)$ bằng công thức
 \[
  \begin{bmatrix}
   f(n) \\
@@ -540,17 +540,17 @@ X^n \cdot
   1 \\
  \end{bmatrix}.
 \]
-The value of $X^n$ can be calculated in
-$O(\log n)$ time,
-so the value of $f(n)$ can also be calculated
-in $O(\log n)$ time.
+Giá trị của $X^n$ có thể được tính trong
+thời gian $O(\log n)$,
+nên giá trị của $f(n)$ cũng có thể được tính
+trong thời gian $O(\log n)$.
 
-\subsubsection{General case}
+\subsubsection{Trường hợp tổng quát}
 
-Let us now consider the general case where
-$f(n)$ is any linear recurrence.
-Again, our goal is to construct a matrix $X$
-for which
+Bây giờ hãy xét trường hợp tổng quát, trong đó
+$f(n)$ là một truy hồi tuyến tính bất kỳ.
+Một lần nữa, mục tiêu của ta là xây dựng một ma trận $X$
+sao cho
 
 \[ X \cdot
  \begin{bmatrix}
@@ -567,7 +567,7 @@ for which
   f(i+k) \\
  \end{bmatrix}.
 \]
-Such a matrix is
+Một ma trận như vậy là
 \[
 X =
  \begin{bmatrix}
@@ -579,16 +579,16 @@ X =
   c_k & c_{k-1} & c_{k-2} & c_{k-3} & \cdots & c_1 \\
  \end{bmatrix}.
 \]
-In the first $k-1$ rows, each element is 0
-except that one element is 1.
-These rows replace $f(i)$ with $f(i+1)$,
-$f(i+1)$ with $f(i+2)$, and so on.
-The last row contains the coefficients of the recurrence
-to calculate the new value $f(i+k)$.
+Trong $k-1$ hàng đầu tiên, mọi phần tử đều bằng 0
+trừ một phần tử bằng 1.
+Các hàng này thay $f(i)$ bằng $f(i+1)$,
+$f(i+1)$ bằng $f(i+2)$, v.v.
+Hàng cuối chứa các hệ số của truy hồi
+để tính giá trị mới $f(i+k)$.
 
 \begin{samepage}
-Now, $f(n)$ can be calculated in
-$O(k^3 \log n)$ time using the formula
+Bây giờ, $f(n)$ có thể được tính trong
+thời gian $O(k^3 \log n)$ bằng công thức
 \[
  \begin{bmatrix}
   f(n) \\
@@ -607,17 +607,17 @@ X^n \cdot
 \]
 \end{samepage}
 
-\section{Graphs and matrices}
+\section{Đồ thị và ma trận}
 
-\subsubsection{Counting paths}
+\subsubsection{Đếm đường đi}
 
-The powers of an adjacency matrix of a graph
-have an interesting property.
-When $V$ is an adjacency matrix of an unweighted graph,
-the matrix $V^n$ contains the numbers of paths of
-$n$ edges between the nodes in the graph.
+Các lũy thừa của ma trận kề của một đồ thị
+có một tính chất thú vị.
+Khi $V$ là ma trận kề của một đồ thị không trọng số,
+ma trận $V^n$ chứa số lượng đường đi gồm
+$n$ cạnh giữa các đỉnh trong đồ thị.
 
-For example, for the graph
+Ví dụ, với đồ thị
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,3) {$1$};
@@ -637,7 +637,7 @@ For example, for the graph
 \path[draw,thick,->,>=latex] (6) -- (5);
 \end{tikzpicture}
 \end{center}
-the adjacency matrix is
+ma trận kề là
 \[
 V= \begin{bmatrix}
   0 & 0 & 0 & 1 & 0 & 0 \\
@@ -648,7 +648,7 @@ V= \begin{bmatrix}
   0 & 0 & 1 & 0 & 1 & 0 \\
  \end{bmatrix}.
 \]
-Now, for example, the matrix
+Bây giờ, ví dụ, ma trận
 \[
 V^4= \begin{bmatrix}
   0 & 0 & 1 & 1 & 1 & 0 \\
@@ -659,27 +659,27 @@ V^4= \begin{bmatrix}
   0 & 0 & 1 & 1 & 1 & 0 \\
  \end{bmatrix}
 \]
-contains the numbers of paths of 4 edges
-between the nodes.
-For example, $V^4[2,5]=2$,
-because there are two paths of 4 edges
-from node 2 to node 5:
+chứa số lượng đường đi gồm 4 cạnh
+giữa các đỉnh.
+Ví dụ, $V^4[2,5]=2$,
+vì có hai đường đi gồm 4 cạnh
+từ đỉnh 2 đến đỉnh 5:
 $2 \rightarrow 1 \rightarrow 4 \rightarrow 2 \rightarrow 5$
-and 
+và
 $2 \rightarrow 6 \rightarrow 3 \rightarrow 2 \rightarrow 5$.
 
-\subsubsection{Shortest paths}
+\subsubsection{Đường đi ngắn nhất}
 
-Using a similar idea in a weighted graph,
-we can calculate for each pair of nodes the minimum
-length of a path
-between them that contains exactly $n$ edges.
-To calculate this, we have to define matrix multiplication
-in a new way, so that we do not calculate the numbers
-of paths but minimize the lengths of paths.
+Dùng ý tưởng tương tự trong một đồ thị có trọng số,
+ta có thể tính cho mỗi cặp đỉnh độ dài nhỏ nhất
+của một đường đi
+giữa chúng chứa đúng $n$ cạnh.
+Để tính điều này, ta phải định nghĩa phép nhân ma trận
+theo một cách mới, sao cho ta không tính số lượng
+đường đi mà tối thiểu hóa độ dài đường đi.
 
 \begin{samepage}
-As an example, consider the following graph:
+Làm ví dụ, xét đồ thị sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,3) {$1$};
@@ -701,10 +701,10 @@ As an example, consider the following graph:
 \end{center}
 \end{samepage}
 
-Let us construct an adjacency matrix where
-$\infty$ means that an edge does not exist,
-and other values correspond to edge weights.
-The matrix is
+Hãy xây dựng một ma trận kề trong đó
+$\infty$ nghĩa là cạnh không tồn tại,
+và các giá trị khác tương ứng với trọng số cạnh.
+Ma trận là
 \[
 V= \begin{bmatrix}
   \infty & \infty & \infty & 4 & \infty & \infty \\
@@ -716,22 +716,22 @@ V= \begin{bmatrix}
  \end{bmatrix}.
 \]
 
-Instead of the formula
+Thay vì công thức
 \[
 AB[i,j] = \sum_{k=1}^n A[i,k] \cdot B[k,j]
 \]
-we now use the formula
+bây giờ ta dùng công thức
 \[
 AB[i,j] = \min_{k=1}^n A[i,k] + B[k,j]
 \]
-for matrix multiplication, so we calculate
-a minimum instead of a sum,
-and a sum of elements instead of a product.
-After this modification,
-matrix powers correspond to
-shortest paths in the graph.
+cho phép nhân ma trận, nên ta tính
+một giá trị nhỏ nhất thay vì một tổng,
+và một tổng các phần tử thay vì một tích.
+Sau sửa đổi này,
+các lũy thừa ma trận tương ứng với
+đường đi ngắn nhất trong đồ thị.
 
-For example, as
+Ví dụ, vì
 \[
 V^4= \begin{bmatrix}
   \infty & \infty & 10 & 11 & 9 & \infty \\
@@ -742,23 +742,23 @@ V^4= \begin{bmatrix}
   \infty & \infty & 12 & 13 & 11 & \infty \\
  \end{bmatrix},
 \]
-we can conclude that the minimum length of a path
-of 4 edges
-from node 2 to node 5 is 8.
-Such a path is
+ta có thể kết luận rằng độ dài nhỏ nhất của một đường đi
+gồm 4 cạnh
+từ đỉnh 2 đến đỉnh 5 là 8.
+Một đường đi như vậy là
 $2 \rightarrow 1 \rightarrow 4 \rightarrow 2 \rightarrow 5$.
 
-\subsubsection{Kirchhoff's theorem}
+\subsubsection{Định lý Kirchhoff}
 
 \index{Kirchhoff's theorem}
 \index{spanning tree}
 
-\key{Kirchhoff's theorem}
+\key{Định lý Kirchhoff}
 %\footnote{G. R. Kirchhoff (1824--1887) was a German physicist.}
-provides a way
-to calculate the number of spanning trees
-of a graph as a determinant of a special matrix.
-For example, the graph
+cung cấp một cách
+tính số lượng cây khung
+của một đồ thị dưới dạng định thức của một ma trận đặc biệt.
+Ví dụ, đồ thị
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,3) {$1$};
@@ -772,7 +772,7 @@ For example, the graph
 \path[draw,thick,-] (1) -- (4);
 \end{tikzpicture}
 \end{center}
-has three spanning trees:
+có ba cây khung:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1a) at (1,3) {$1$};
@@ -807,12 +807,12 @@ has three spanning trees:
 \end{tikzpicture}
 \end{center}
 \index{Laplacean matrix}
-To calculate the number of spanning trees,
-we construct a \key{Laplacean matrix} $L$,
-where $L[i,i]$ is the degree of node $i$
-and $L[i,j]=-1$ if there is an edge between
-nodes $i$ and $j$, and otherwise $L[i,j]=0$.
-The Laplacean matrix for the above graph is as follows:
+Để tính số lượng cây khung,
+ta xây dựng một \key{ma trận Laplace} $L$,
+trong đó $L[i,i]$ là bậc của đỉnh $i$
+và $L[i,j]=-1$ nếu có cạnh giữa
+các đỉnh $i$ và $j$, ngược lại $L[i,j]=0$.
+Ma trận Laplace của đồ thị trên như sau:
 \[
 L= \begin{bmatrix}
   3 & -1 & -1 & -1 \\
@@ -822,12 +822,12 @@ L= \begin{bmatrix}
  \end{bmatrix}
 \]
 
-It can be shown that
-the number of spanning trees equals
-the determinant of a matrix that is obtained
-when we remove any row and any column from $L$.
-For example, if we remove the first row
-and column, the result is
+Có thể chứng minh rằng
+số lượng cây khung bằng
+định thức của một ma trận thu được
+khi ta xóa một hàng bất kỳ và một cột bất kỳ khỏi $L$.
+Ví dụ, nếu ta xóa hàng đầu tiên
+và cột đầu tiên, kết quả là
 
 \[ \det(
 \begin{bmatrix}
@@ -836,12 +836,12 @@ and column, the result is
   0 & -1 & 2 \\
  \end{bmatrix}
 ) =3.\]
-The determinant is always the same,
-regardless of which row and column we remove from $L$.
+Định thức luôn giống nhau,
+bất kể ta xóa hàng và cột nào khỏi $L$.
 
-Note that Cayley's formula in Chapter 22.5 is
-a special case of Kirchhoff's theorem,
-because in a complete graph of $n$ nodes
+Lưu ý rằng công thức Cayley trong Chương 22.5 là
+một trường hợp đặc biệt của định lý Kirchhoff,
+vì trong một đồ thị đầy đủ gồm $n$ đỉnh
 
 \[ \det(
 \begin{bmatrix}
@@ -851,6 +851,3 @@ because in a complete graph of $n$ nodes
   -1 & -1 & \cdots & n-1 \\
  \end{bmatrix}
 ) =n^{n-2}.\]
-
-
-

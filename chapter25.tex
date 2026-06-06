@@ -1,79 +1,79 @@
-\chapter{Game theory}
+\chapter{Lý thuyết trò chơi}
 
-In this chapter, we will focus on two-player
-games that do not contain random elements.
-Our goal is to find a strategy that we can
-follow to win the game
-no matter what the opponent does,
-if such a strategy exists.
+Trong chương này, ta sẽ tập trung vào các trò chơi
+hai người không chứa yếu tố ngẫu nhiên.
+Mục tiêu của ta là tìm một chiến lược mà ta có thể
+theo để thắng trò chơi
+bất kể đối thủ làm gì,
+nếu một chiến lược như vậy tồn tại.
 
-It turns out that there is a general strategy
-for such games,
-and we can analyze the games using the \key{nim theory}.
-First, we will analyze simple games where
-players remove sticks from heaps,
-and after this, we will generalize the strategy
-used in those games to other games.
+Hóa ra có một chiến lược tổng quát
+cho các trò chơi như vậy,
+và ta có thể phân tích chúng bằng \key{lý thuyết nim} (nim theory).
+Trước hết, ta sẽ phân tích các trò chơi đơn giản trong đó
+người chơi lấy que khỏi các đống,
+rồi sau đó tổng quát hóa chiến lược
+dùng trong các trò chơi đó sang những trò chơi khác.
 
-\section{Game states}
+\section{Trạng thái trò chơi}
 
-Let us consider a game where there is initially
-a heap of $n$ sticks.
-Players $A$ and $B$ move alternately,
-and player $A$ begins.
-On each move, the player has to remove
-1, 2 or 3 sticks from the heap,
-and the player who removes the last stick wins the game.
+Hãy xét một trò chơi ban đầu có
+một đống gồm $n$ que.
+Hai người chơi $A$ và $B$ đi luân phiên,
+và người chơi $A$ bắt đầu.
+Ở mỗi lượt, người chơi phải lấy
+1, 2 hoặc 3 que khỏi đống,
+và người chơi lấy que cuối cùng sẽ thắng trò chơi.
 
-For example, if $n=10$, the game may proceed as follows:
+Ví dụ, nếu $n=10$, trò chơi có thể diễn ra như sau:
 \begin{itemize}[noitemsep]
-\item Player $A$ removes 2 sticks (8 sticks left).
-\item Player $B$ removes 3 sticks (5 sticks left).
-\item Player $A$ removes 1 stick (4 sticks left).
-\item Player $B$ removes 2 sticks (2 sticks left).
-\item Player $A$ removes 2 sticks and wins.
+\item Người chơi $A$ lấy 2 que (còn 8 que).
+\item Người chơi $B$ lấy 3 que (còn 5 que).
+\item Người chơi $A$ lấy 1 que (còn 4 que).
+\item Người chơi $B$ lấy 2 que (còn 2 que).
+\item Người chơi $A$ lấy 2 que và thắng.
 \end{itemize}
 
-This game consists of states $0,1,2,\ldots,n$,
-where the number of the state corresponds to
-the number of sticks left.
+Trò chơi này gồm các trạng thái $0,1,2,\ldots,n$,
+trong đó số của trạng thái tương ứng với
+số que còn lại.
 
-\subsubsection{Winning and losing states}
+\subsubsection{Trạng thái thắng và thua}
 
 \index{winning state}
 \index{losing state}
 
-A \key{winning state} is a state where
-the player will win the game if they
-play optimally,
-and a \key{losing state} is a state
-where the player will lose the game if the
-opponent plays optimally.
-It turns out that we can classify all states
-of a game so that each state is either
-a winning state or a losing state.
+Một \key{trạng thái thắng} là trạng thái mà
+người chơi sẽ thắng trò chơi nếu họ
+chơi tối ưu,
+và một \key{trạng thái thua} là trạng thái
+mà người chơi sẽ thua nếu
+đối thủ chơi tối ưu.
+Hóa ra ta có thể phân loại mọi trạng thái
+của một trò chơi sao cho mỗi trạng thái hoặc là
+trạng thái thắng, hoặc là trạng thái thua.
 
-In the above game, state 0 is clearly a
-losing state, because the player cannot make
-any moves.
-States 1, 2 and 3 are winning states,
-because we can remove 1, 2 or 3 sticks
-and win the game.
-State 4, in turn, is a losing state,
-because any move leads to a state that
-is a winning state for the opponent.
+Trong trò chơi trên, trạng thái 0 rõ ràng là
+trạng thái thua, vì người chơi không thể
+đi nước nào.
+Các trạng thái 1, 2 và 3 là trạng thái thắng,
+vì ta có thể lấy 1, 2 hoặc 3 que
+và thắng trò chơi.
+Ngược lại, trạng thái 4 là trạng thái thua,
+vì mọi nước đi đều dẫn đến một trạng thái
+thắng cho đối thủ.
 
-More generally, if there is a move that leads
-from the current state to a losing state,
-the current state is a winning state,
-and otherwise the current state is a losing state.
-Using this observation, we can classify all states
-of a game starting with losing states where
-there are no possible moves.
+Tổng quát hơn, nếu có một nước đi dẫn
+từ trạng thái hiện tại đến một trạng thái thua,
+thì trạng thái hiện tại là trạng thái thắng,
+ngược lại trạng thái hiện tại là trạng thái thua.
+Dựa trên nhận xét này, ta có thể phân loại mọi trạng thái
+của một trò chơi, bắt đầu từ các trạng thái thua nơi
+không có nước đi hợp lệ.
 
-The states $0 \ldots 15$ of the above game
-can be classified as follows
-($W$ denotes a winning state and $L$ denotes a losing state):
+Các trạng thái $0 \ldots 15$ của trò chơi trên
+có thể được phân loại như sau
+($W$ ký hiệu trạng thái thắng và $L$ ký hiệu trạng thái thua):
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (16,1);
@@ -115,37 +115,37 @@ can be classified as follows
 \end{tikzpicture}
 \end{center}
 
-It is easy to analyze this game:
-a state $k$ is a losing state if $k$ is
-divisible by 4, and otherwise it
-is a winning state.
-An optimal way to play the game is
-to always choose a move after which
-the number of sticks in the heap
-is divisible by 4.
-Finally, there are no sticks left and
-the opponent has lost.
+Trò chơi này dễ phân tích:
+một trạng thái $k$ là trạng thái thua nếu $k$
+chia hết cho 4, và ngược lại nó
+là trạng thái thắng.
+Cách chơi tối ưu là
+luôn chọn một nước đi sao cho sau đó
+số que trong đống
+chia hết cho 4.
+Cuối cùng, không còn que nào và
+đối thủ đã thua.
 
-Of course, this strategy requires that
-the number of sticks is \emph{not} divisible by 4
-when it is our move.
-If it is, there is nothing we can do,
-and the opponent will win the game if
-they play optimally.
+Dĩ nhiên, chiến lược này đòi hỏi rằng
+số que \emph{không} chia hết cho 4
+khi đến lượt ta.
+Nếu nó chia hết cho 4, ta không thể làm gì,
+và đối thủ sẽ thắng trò chơi nếu
+họ chơi tối ưu.
 
-\subsubsection{State graph}
+\subsubsection{Đồ thị trạng thái}
 
-Let us now consider another stick game,
-where in each state $k$, it is allowed to remove
-any number $x$ of sticks such that $x$
-is smaller than $k$ and divides $k$.
-For example, in state 8 we may remove
-1, 2 or 4 sticks, but in state 7 the only
-allowed move is to remove 1 stick.
+Bây giờ hãy xét một trò chơi que khác,
+trong đó ở mỗi trạng thái $k$, ta được phép lấy
+bất kỳ số que $x$ nào sao cho $x$
+nhỏ hơn $k$ và chia hết $k$.
+Ví dụ, ở trạng thái 8 ta có thể lấy
+1, 2 hoặc 4 que, nhưng ở trạng thái 7 nước đi
+duy nhất được phép là lấy 1 que.
 
-The following picture shows the states
-$1 \ldots 9$ of the game as a \key{state graph},
-whose nodes are the states and edges are the moves between them:
+Hình sau biểu diễn các trạng thái
+$1 \ldots 9$ của trò chơi dưới dạng một \key{đồ thị trạng thái},
+trong đó các nút là trạng thái và các cạnh là nước đi giữa chúng:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -176,11 +176,11 @@ whose nodes are the states and edges are the moves between them:
 \end{tikzpicture}
 \end{center}
 
-The final state in this game is always state 1,
-which is a losing state, because there are no
-valid moves.
-The classification of states $1 \ldots 9$
-is as follows:
+Trạng thái cuối cùng trong trò chơi này luôn là trạng thái 1,
+đây là trạng thái thua, vì không có
+nước đi hợp lệ.
+Việc phân loại các trạng thái $1 \ldots 9$
+như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -209,83 +209,83 @@ is as follows:
 \end{tikzpicture}
 \end{center}
 
-Surprisingly, in this game,
-all even-numbered states are winning states,
-and all odd-numbered states are losing states.
+Điều đáng ngạc nhiên là trong trò chơi này,
+mọi trạng thái mang số chẵn đều là trạng thái thắng,
+và mọi trạng thái mang số lẻ đều là trạng thái thua.
 
-\section{Nim game}
+\section{Trò chơi nim}
 
 \index{nim game}
 
-The \key{nim game} is a simple game that
-has an important role in game theory,
-because many other games can be played using
-the same strategy.
-First, we focus on nim,
-and then we generalize the strategy
-to other games.
+ \key{Trò chơi nim} là một trò chơi đơn giản
+có vai trò quan trọng trong lý thuyết trò chơi,
+vì nhiều trò chơi khác có thể được chơi bằng
+cùng một chiến lược.
+Trước hết, ta tập trung vào nim,
+rồi sau đó tổng quát hóa chiến lược
+sang các trò chơi khác.
 
-There are $n$ heaps in nim,
-and each heap contains some number of sticks.
-The players move alternately,
-and on each turn, the player chooses
-a heap that still contains sticks
-and removes any number of sticks from it.
-The winner is the player who removes the last stick.
+Trong nim có $n$ đống,
+và mỗi đống chứa một số que.
+Người chơi đi luân phiên,
+và ở mỗi lượt, người chơi chọn
+một đống vẫn còn que
+rồi lấy đi bất kỳ số que nào khỏi đống đó.
+Người thắng là người lấy que cuối cùng.
 
-The states in nim are of the form
+Các trạng thái trong nim có dạng
 $[x_1,x_2,\ldots,x_n]$,
-where $x_k$ denotes the number of sticks in heap $k$.
-For example, $[10,12,5]$ is a game where
-there are three heaps with 10, 12 and 5 sticks.
-The state $[0,0,\ldots,0]$ is a losing state,
-because it is not possible to remove any sticks,
-and this is always the final state.
+trong đó $x_k$ biểu thị số que trong đống $k$.
+Ví dụ, $[10,12,5]$ là một trò chơi có
+ba đống lần lượt gồm 10, 12 và 5 que.
+Trạng thái $[0,0,\ldots,0]$ là trạng thái thua,
+vì không thể lấy thêm que nào,
+và đây luôn là trạng thái cuối cùng.
 
-\subsubsection{Analysis}
+\subsubsection{Phân tích}
 \index{nim sum}
 
-It turns out that we can easily classify
-any nim state by calculating
-the \key{nim sum} $s = x_1 \oplus x_2 \oplus \cdots \oplus x_n$,
-where $\oplus$ is the xor operation\footnote{The optimal strategy
-for nim was published in 1901 by C. L. Bouton \cite{bou01}.}.
-The states whose nim sum is 0 are losing states,
-and all other states are winning states.
-For example, the nim sum of
-$[10,12,5]$ is $10 \oplus 12 \oplus 5 = 3$,
-so the state is a winning state.
+Hóa ra ta có thể dễ dàng phân loại
+bất kỳ trạng thái nim nào bằng cách tính
+\key{tổng nim} (nim sum) $s = x_1 \oplus x_2 \oplus \cdots \oplus x_n$,
+trong đó $\oplus$ là phép xor\footnote{Chiến lược tối ưu
+cho nim được C. L. Bouton công bố năm 1901 \cite{bou01}.}.
+Các trạng thái có tổng nim bằng 0 là trạng thái thua,
+và mọi trạng thái còn lại là trạng thái thắng.
+Ví dụ, tổng nim của
+$[10,12,5]$ là $10 \oplus 12 \oplus 5 = 3$,
+nên trạng thái này là trạng thái thắng.
 
-But how is the nim sum related to the nim game?
-We can explain this by looking at how the nim
-sum changes when the nim state changes.
+Nhưng tổng nim liên quan thế nào đến trò chơi nim?
+Ta có thể giải thích điều này bằng cách xem tổng nim
+thay đổi ra sao khi trạng thái nim thay đổi.
 
-\textit{Losing states:}
-The final state $[0,0,\ldots,0]$ is a losing state,
-and its nim sum is 0, as expected.
-In other losing states, any move leads to
-a winning state, because when a single value $x_k$ changes,
-the nim sum also changes, so the nim sum
-is different from 0 after the move.
+\textit{Trạng thái thua:}
+Trạng thái cuối cùng $[0,0,\ldots,0]$ là trạng thái thua,
+và tổng nim của nó bằng 0, đúng như mong đợi.
+Ở các trạng thái thua khác, mọi nước đi đều dẫn đến
+một trạng thái thắng, vì khi một giá trị $x_k$ thay đổi,
+tổng nim cũng thay đổi, nên tổng nim
+sẽ khác 0 sau nước đi.
 
-\textit{Winning states:}
-We can move to a losing state if
-there is any heap $k$ for which $x_k \oplus s < x_k$.
-In this case, we can remove sticks from
-heap $k$ so that it will contain $x_k \oplus s$ sticks,
-which will lead to a losing state.
-There is always such a heap, where $x_k$
-has a one bit at the position of the leftmost
-one bit of $s$.
+\textit{Trạng thái thắng:}
+Ta có thể đi đến một trạng thái thua nếu
+có một đống $k$ sao cho $x_k \oplus s < x_k$.
+Trong trường hợp này, ta có thể lấy que khỏi
+đống $k$ để nó còn $x_k \oplus s$ que,
+và điều đó sẽ dẫn đến một trạng thái thua.
+Luôn tồn tại một đống như vậy, trong đó $x_k$
+có bit 1 ở vị trí của
+bit 1 ngoài cùng bên trái của $s$.
 
-As an example, consider the state $[10,12,5]$.
-This state is a winning state,
-because its nim sum is 3.
-Thus, there has to be a move which
-leads to a losing state.
-Next we will find out such a move.
+Làm ví dụ, xét trạng thái $[10,12,5]$.
+Trạng thái này là trạng thái thắng,
+vì tổng nim của nó là 3.
+Do đó phải tồn tại một nước đi
+dẫn đến trạng thái thua.
+Tiếp theo ta sẽ tìm nước đi đó.
 
-The nim sum of the state is as follows:
+Tổng nim của trạng thái là:
 
 \begin{center}
 \begin{tabular}{r|r}
@@ -297,10 +297,10 @@ The nim sum of the state is as follows:
 \end{tabular}
 \end{center}
 
-In this case, the heap with 10 sticks
-is the only heap that has a one bit
-at the position of the leftmost
-one bit of the nim sum:
+Trong trường hợp này, đống có 10 que
+là đống duy nhất có bit 1
+ở vị trí của bit 1
+ngoài cùng bên trái của tổng nim:
 
 \begin{center}
 \begin{tabular}{r|r}
@@ -312,11 +312,11 @@ one bit of the nim sum:
 \end{tabular}
 \end{center}
 
-The new size of the heap has to be
+Kích thước mới của đống phải là
 $10 \oplus 3 = 9$,
-so we will remove just one stick.
-After this, the state will be $[9,12,5]$,
-which is a losing state:
+nên ta chỉ lấy một que.
+Sau đó, trạng thái sẽ là $[9,12,5]$,
+đây là một trạng thái thua:
 
 \begin{center}
 \begin{tabular}{r|r}
@@ -328,76 +328,76 @@ which is a losing state:
 \end{tabular}
 \end{center}
 
-\subsubsection{Misère game}
+\subsubsection{Trò chơi misère}
 
 \index{misère game}
 
-In a \key{misère game}, the goal of the game
-is opposite,
-so the player who removes the last stick
-loses the game.
-It turns out that the misère nim game can be
-optimally played almost like the standard nim game.
+Trong một \key{trò chơi misère}, mục tiêu của trò chơi
+bị đảo ngược,
+nên người chơi lấy que cuối cùng
+sẽ thua trò chơi.
+Hóa ra trò chơi misère nim có thể được chơi tối ưu
+gần giống như trò chơi nim chuẩn.
 
-The idea is to first play the misère game
-like the standard game, but change the strategy
-at the end of the game.
-The new strategy will be introduced in a situation
-where each heap would contain at most one stick
-after the next move.
+Ý tưởng là ban đầu chơi misère
+như trò chơi chuẩn, nhưng đổi chiến lược
+ở cuối trò chơi.
+Chiến lược mới sẽ được áp dụng trong tình huống
+mà sau nước đi tiếp theo, mỗi đống sẽ chứa
+nhiều nhất một que.
 
-In the standard game, we should choose a move
-after which there is an even number of heaps with one stick.
-However, in the misère game, we choose a move so that
-there is an odd number of heaps with one stick.
+Trong trò chơi chuẩn, ta nên chọn một nước đi
+sao cho sau đó có số chẵn đống gồm một que.
+Tuy nhiên, trong trò chơi misère, ta chọn một nước đi sao cho
+có số lẻ đống gồm một que.
 
-This strategy works because a state where the
-strategy changes always appears in the game,
-and this state is a winning state, because
-it contains exactly one heap that has more than one stick
-so the nim sum is not 0.
+Chiến lược này đúng vì trạng thái mà
+chiến lược thay đổi luôn xuất hiện trong trò chơi,
+và trạng thái này là trạng thái thắng, vì
+nó chứa đúng một đống có nhiều hơn một que
+nên tổng nim khác 0.
 
-\section{Sprague–Grundy theorem}
+\section{Định lý Sprague--Grundy}
 
 \index{Sprague–Grundy theorem}
 
-The \key{Sprague–Grundy theorem}\footnote{The theorem was
-independently discovered by R. Sprague \cite{spr35} and P. M. Grundy \cite{gru39}.} generalizes the
-strategy used in nim to all games that fulfil
-the following requirements:
+\key{Định lý Sprague--Grundy}\footnote{Định lý này được
+R. Sprague \cite{spr35} và P. M. Grundy \cite{gru39} phát hiện độc lập.} tổng quát hóa
+chiến lược dùng trong nim cho mọi trò chơi thỏa mãn
+các yêu cầu sau:
 
 \begin{itemize}[noitemsep]
-\item There are two players who move alternately.
-\item The game consists of states, and the possible moves
-in a state do not depend on whose turn it is.
-\item The game ends when a player cannot make a move.
-\item The game surely ends sooner or later.
-\item The players have complete information about
-the states and allowed moves, and there is no randomness in the game.
+\item Có hai người chơi đi luân phiên.
+\item Trò chơi gồm các trạng thái, và các nước đi có thể
+trong một trạng thái không phụ thuộc vào việc đến lượt ai.
+\item Trò chơi kết thúc khi một người chơi không thể đi nước nào.
+\item Trò chơi chắc chắn sẽ kết thúc sau một số hữu hạn bước.
+\item Người chơi có đầy đủ thông tin về
+các trạng thái và nước đi được phép, và trò chơi không có ngẫu nhiên.
 \end{itemize}
-The idea is to calculate for each game state
-a Grundy number that corresponds to the number of
-sticks in a nim heap.
-When we know the Grundy numbers of all states,
-we can play the game like the nim game.
+Ý tưởng là tính cho mỗi trạng thái trò chơi
+một số Grundy tương ứng với số
+que trong một đống nim.
+Khi biết số Grundy của mọi trạng thái,
+ta có thể chơi trò chơi như trò chơi nim.
 
-\subsubsection{Grundy numbers}
+\subsubsection{Số Grundy}
 
 \index{Grundy number}
 \index{mex function}
 
-The \key{Grundy number} of a game state is
+\key{Số Grundy} của một trạng thái trò chơi là
 \[\textrm{mex}(\{g_1,g_2,\ldots,g_n\}),\]
-where $g_1,g_2,\ldots,g_n$ are the Grundy numbers of the
-states to which we can move,
-and the mex function gives the smallest
-nonnegative number that is not in the set.
-For example, $\textrm{mex}(\{0,1,3\})=2$.
-If there are no possible moves in a state,
-its Grundy number is 0, because
+trong đó $g_1,g_2,\ldots,g_n$ là các số Grundy của
+những trạng thái mà ta có thể đi đến,
+và hàm mex cho số không âm nhỏ nhất
+không nằm trong tập.
+Ví dụ, $\textrm{mex}(\{0,1,3\})=2$.
+Nếu không có nước đi nào trong một trạng thái,
+số Grundy của nó là 0, vì
 $\textrm{mex}(\emptyset)=0$.
 
-For example, in the state graph
+Ví dụ, trong đồ thị trạng thái
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {\phantom{0}};
@@ -417,7 +417,7 @@ For example, in the state graph
 \path[draw,thick,->,>=latex] (6) -- (2);
 \end{tikzpicture}
 \end{center}
-the Grundy numbers are as follows:
+các số Grundy như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {0};
@@ -437,30 +437,30 @@ the Grundy numbers are as follows:
 \path[draw,thick,->,>=latex] (6) -- (2);
 \end{tikzpicture}
 \end{center}
-The Grundy number of a losing state is 0,
-and the Grundy number of a winning state is
-a positive number.
+Số Grundy của một trạng thái thua là 0,
+và số Grundy của một trạng thái thắng là
+một số dương.
 
-The Grundy number of a state corresponds to
-the number of sticks in a nim heap.
-If the Grundy number is 0, we can only move to
-states whose Grundy numbers are positive,
-and if the Grundy number is $x>0$, we can move
-to states whose Grundy numbers include all numbers
+Số Grundy của một trạng thái tương ứng với
+số que trong một đống nim.
+Nếu số Grundy bằng 0, ta chỉ có thể đi đến
+các trạng thái có số Grundy dương,
+và nếu số Grundy là $x>0$, ta có thể đi
+đến các trạng thái có số Grundy chứa mọi số
 $0,1,\ldots,x-1$.
 
-As an example, consider a game where
-the players move a figure in a maze.
-Each square in the maze is either floor or wall.
-On each turn, the player has to move
-the figure some number
-of steps left or up.
-The winner of the game is the player who
-makes the last move.
+Làm ví dụ, xét một trò chơi trong đó
+người chơi di chuyển một quân trong mê cung.
+Mỗi ô trong mê cung hoặc là ô trống hoặc là tường.
+Ở mỗi lượt, người chơi phải di chuyển
+quân đó một số bước
+sang trái hoặc lên trên.
+Người thắng là người chơi
+đi nước cuối cùng.
 
-The following picture shows a possible initial state
-of the game, where @ denotes the figure and *
-denotes a square where it can move.
+Hình sau cho thấy một trạng thái ban đầu có thể có
+của trò chơi, trong đó @ ký hiệu quân và *
+ký hiệu một ô mà quân có thể đi đến.
 
 \begin{center}
 \begin{tikzpicture}[scale=.65]
@@ -485,10 +485,10 @@ denotes a square where it can move.
 \end{tikzpicture}
 \end{center}
 
-The states of the game are all floor squares
-of the maze.
-In the above maze, the Grundy numbers
-are as follows:
+Các trạng thái của trò chơi là mọi ô trống
+trong mê cung.
+Trong mê cung trên, các số Grundy
+như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=.65]
@@ -534,42 +534,42 @@ are as follows:
 \end{tikzpicture}
 \end{center}
 
-Thus, each state of the maze game
-corresponds to a heap in the nim game.
-For example, the Grundy number for
-the lower-right square is 2,
-so it is a winning state.
-We can reach a losing state and
-win the game by moving
-either four steps left or
-two steps up.
+Do đó, mỗi trạng thái của trò chơi mê cung
+tương ứng với một đống trong trò chơi nim.
+Ví dụ, số Grundy của
+ô dưới bên phải là 2,
+nên đó là một trạng thái thắng.
+Ta có thể đi đến một trạng thái thua và
+thắng trò chơi bằng cách di chuyển
+bốn bước sang trái hoặc
+hai bước lên trên.
 
-Note that unlike in the original nim game,
-it may be possible to move to a state whose
-Grundy number is larger than the Grundy number
-of the current state.
-However, the opponent can always choose a move
-that cancels such a move, so it is not possible
-to escape from a losing state.
+Lưu ý rằng khác với trò chơi nim gốc,
+có thể đi đến một trạng thái có
+số Grundy lớn hơn số Grundy
+của trạng thái hiện tại.
+Tuy nhiên, đối thủ luôn có thể chọn một nước đi
+triệt tiêu nước đi đó, nên không thể
+thoát khỏi một trạng thái thua.
 
-\subsubsection{Subgames}
+\subsubsection{Trò chơi con}
 
-Next we will assume that our game consists
-of subgames, and on each turn, the player
-first chooses a subgame and then a move in the subgame.
-The game ends when it is not possible to make any move
-in any subgame.
+Tiếp theo, ta giả sử trò chơi gồm
+các trò chơi con, và ở mỗi lượt, người chơi
+trước tiên chọn một trò chơi con rồi đi một nước trong trò chơi con đó.
+Trò chơi kết thúc khi không thể đi nước nào
+trong bất kỳ trò chơi con nào.
 
-In this case, the Grundy number of a game
-is the nim sum of the Grundy numbers of the subgames.
-The game can be played like a nim game by calculating
-all Grundy numbers for subgames and then their nim sum.
+Trong trường hợp này, số Grundy của trò chơi
+là tổng nim của các số Grundy của các trò chơi con.
+Trò chơi có thể được chơi như một trò chơi nim bằng cách tính
+tất cả số Grundy của các trò chơi con rồi tính tổng nim của chúng.
 
-As an example, consider a game that consists
-of three mazes.
-In this game, on each turn, the player chooses one
-of the mazes and then moves the figure in the maze.
-Assume that the initial state of the game is as follows:
+Làm ví dụ, xét một trò chơi gồm
+ba mê cung.
+Trong trò chơi này, ở mỗi lượt, người chơi chọn một
+trong các mê cung rồi di chuyển quân trong mê cung đó.
+Giả sử trạng thái ban đầu của trò chơi như sau:
 
 \begin{center}
 \begin{tabular}{ccc}
@@ -613,7 +613,7 @@ Assume that the initial state of the game is as follows:
 \end{tabular}
 \end{center}
 
-The Grundy numbers for the mazes are as follows:
+Các số Grundy của các mê cung như sau:
 
 \begin{center}
 \begin{tabular}{ccc}
@@ -739,49 +739,49 @@ The Grundy numbers for the mazes are as follows:
 \end{tabular}
 \end{center}
 
-In the initial state, the nim sum of the Grundy numbers
-is $2 \oplus 3 \oplus 3 = 2$, so
-the first player can win the game.
-One optimal move is to move two steps up
-in the first maze, which produces the nim sum
+Trong trạng thái ban đầu, tổng nim của các số Grundy
+là $2 \oplus 3 \oplus 3 = 2$, nên
+người chơi đầu tiên có thể thắng trò chơi.
+Một nước đi tối ưu là di chuyển hai bước lên trên
+trong mê cung thứ nhất, tạo ra tổng nim
 $0 \oplus 3 \oplus 3 = 0$.
 
-\subsubsection{Grundy's game}
+\subsubsection{Trò chơi Grundy}
 
-Sometimes a move in a game divides the game
-into subgames that are independent of each other.
-In this case, the Grundy number of the game is
+Đôi khi một nước đi trong trò chơi chia trò chơi
+thành các trò chơi con độc lập với nhau.
+Trong trường hợp này, số Grundy của trò chơi là
 
 \[\textrm{mex}(\{g_1, g_2, \ldots, g_n \}),\]
-where $n$ is the number of possible moves and
+trong đó $n$ là số nước đi có thể và
 \[g_k = a_{k,1} \oplus a_{k,2} \oplus \ldots \oplus a_{k,m},\]
-where move $k$ generates subgames with
-Grundy numbers $a_{k,1},a_{k,2},\ldots,a_{k,m}$.
+trong đó nước đi $k$ sinh ra các trò chơi con có
+số Grundy $a_{k,1},a_{k,2},\ldots,a_{k,m}$.
 
 \index{Grundy's game}
 
-An example of such a game is \key{Grundy's game}.
-Initially, there is a single heap that contains $n$ sticks.
-On each turn, the player chooses a heap and divides
-it into two nonempty heaps such that the heaps
-are of different size.
-The player who makes the last move wins the game.
+Một ví dụ của dạng trò chơi này là \key{Grundy's game}.
+Ban đầu có một đống duy nhất chứa $n$ que.
+Ở mỗi lượt, người chơi chọn một đống và chia
+nó thành hai đống không rỗng sao cho hai đống
+có kích thước khác nhau.
+Người chơi đi nước cuối cùng sẽ thắng trò chơi.
 
-Let $f(n)$ be the Grundy number of a heap
-that contains $n$ sticks.
-The Grundy number can be calculated by going
-through all ways to divide the heap into
-two heaps.
-For example, when $n=8$, the possibilities
-are $1+7$, $2+6$ and $3+5$, so
+Gọi $f(n)$ là số Grundy của một đống
+chứa $n$ que.
+Số Grundy có thể được tính bằng cách duyệt
+mọi cách chia đống thành
+hai đống.
+Ví dụ, khi $n=8$, các khả năng
+là $1+7$, $2+6$ và $3+5$, nên
 \[f(8)=\textrm{mex}(\{f(1) \oplus f(7), f(2) \oplus f(6), f(3) \oplus f(5)\}).\]
 
-In this game, the value of $f(n)$ is based on the values
-of $f(1),\ldots,f(n-1)$.
-The base cases are $f(1)=f(2)=0$,
-because it is not possible to divide the heaps
-of 1 and 2 sticks.
-The first Grundy numbers are:
+Trong trò chơi này, giá trị của $f(n)$ dựa trên các giá trị
+của $f(1),\ldots,f(n-1)$.
+Các trường hợp cơ sở là $f(1)=f(2)=0$,
+vì không thể chia các đống
+có 1 và 2 que.
+Các số Grundy đầu tiên là:
 \[
 \begin{array}{lcl}
 f(1) & = & 0 \\
@@ -794,8 +794,7 @@ f(7) & = & 0 \\
 f(8) & = & 2 \\
 \end{array}
 \]
-The Grundy number for $n=8$ is 2,
-so it is possible to win the game.
-The winning move is to create heaps
-$1+7$, because $f(1) \oplus f(7) = 0$.
-
+Số Grundy với $n=8$ là 2,
+nên có thể thắng trò chơi.
+Nước đi thắng là tạo ra các đống
+$1+7$, vì $f(1) \oplus f(7) = 0$.

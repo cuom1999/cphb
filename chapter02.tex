@@ -1,54 +1,54 @@
-\chapter{Time complexity}
+\chapter{Độ phức tạp thời gian}
 
 \index{time complexity}
 
-The efficiency of algorithms is important in competitive programming.
-Usually, it is easy to design an algorithm
-that solves the problem slowly,
-but the real challenge is to invent a
-fast algorithm.
-If the algorithm is too slow, it will get only
-partial points or no points at all.
+Hiệu quả của thuật toán rất quan trọng trong lập trình thi đấu.
+Thông thường, thiết kế một thuật toán giải được bài toán một cách
+chậm chạp là việc khá dễ,
+nhưng thử thách thật sự là nghĩ ra một
+thuật toán nhanh.
+Nếu thuật toán quá chậm, nó sẽ chỉ nhận được
+một phần điểm hoặc không có điểm nào.
 
-The \key{time complexity} of an algorithm
-estimates how much time the algorithm will use
-for some input.
-The idea is to represent the efficiency
-as a function whose parameter is the size of the input.
-By calculating the time complexity,
-we can find out whether the algorithm is fast enough
-without implementing it.
+\key{Độ phức tạp thời gian} (Time Complexity) của một thuật toán
+ước lượng thuật toán sẽ dùng bao nhiêu thời gian
+cho một đầu vào nào đó.
+Ý tưởng là biểu diễn hiệu quả
+bằng một hàm mà tham số là kích thước đầu vào.
+Bằng cách tính độ phức tạp thời gian,
+ta có thể biết thuật toán có đủ nhanh hay không
+mà chưa cần cài đặt nó.
 
-\section{Calculation rules}
+\section{Quy tắc tính toán}
 
-The time complexity of an algorithm
-is denoted $O(\cdots)$
-where the three dots represent some
-function.
-Usually, the variable $n$ denotes
-the input size.
-For example, if the input is an array of numbers,
-$n$ will be the size of the array,
-and if the input is a string,
-$n$ will be the length of the string.
+Độ phức tạp thời gian của một thuật toán
+được ký hiệu là $O(\cdots)$,
+trong đó ba dấu chấm biểu diễn một
+hàm nào đó.
+Thông thường, biến $n$ biểu diễn
+kích thước đầu vào.
+Ví dụ, nếu đầu vào là một mảng các số,
+$n$ sẽ là kích thước của mảng,
+còn nếu đầu vào là một xâu,
+$n$ sẽ là độ dài của xâu.
 
-\subsubsection*{Loops}
+\subsubsection*{Vòng lặp}
 
-A common reason why an algorithm is slow is
-that it contains many loops that go through the input.
-The more nested loops the algorithm contains,
-the slower it is.
-If there are $k$ nested loops,
-the time complexity is $O(n^k)$.
+Một lý do phổ biến khiến thuật toán chậm là
+nó chứa nhiều vòng lặp duyệt qua đầu vào.
+Thuật toán càng có nhiều vòng lặp lồng nhau
+thì càng chậm.
+Nếu có $k$ vòng lặp lồng nhau,
+độ phức tạp thời gian là $O(n^k)$.
 
-For example, the time complexity of the following code is $O(n)$:
+Ví dụ, độ phức tạp thời gian của đoạn mã sau là $O(n)$:
 \begin{lstlisting}
 for (int i = 1; i <= n; i++) {
     // code
 }
 \end{lstlisting}
 
-And the time complexity of the following code is $O(n^2)$:
+Còn độ phức tạp thời gian của đoạn mã sau là $O(n^2)$:
 \begin{lstlisting}
 for (int i = 1; i <= n; i++) {
     for (int j = 1; j <= n; j++) {
@@ -57,14 +57,14 @@ for (int i = 1; i <= n; i++) {
 }
 \end{lstlisting}
 
-\subsubsection*{Order of magnitude}
+\subsubsection*{Bậc độ lớn}
 
-A time complexity does not tell us the exact number
-of times the code inside a loop is executed,
-but it only shows the order of magnitude.
-In the following examples, the code inside the loop
-is executed $3n$, $n+5$ and $\lceil n/2 \rceil$ times,
-but the time complexity of each code is $O(n)$.
+Độ phức tạp thời gian không cho ta biết chính xác
+đoạn mã bên trong vòng lặp được thực thi bao nhiêu lần,
+mà chỉ cho biết bậc độ lớn.
+Trong các ví dụ sau, đoạn mã bên trong vòng lặp
+được thực thi $3n$, $n+5$ và $\lceil n/2 \rceil$ lần,
+nhưng độ phức tạp thời gian của mỗi đoạn mã đều là $O(n)$.
 
 \begin{lstlisting}
 for (int i = 1; i <= 3*n; i++) {
@@ -84,8 +84,8 @@ for (int i = 1; i <= n; i += 2) {
 }
 \end{lstlisting}
 
-As another example,
-the time complexity of the following code is $O(n^2)$:
+Một ví dụ khác,
+độ phức tạp thời gian của đoạn mã sau là $O(n^2)$:
 
 \begin{lstlisting}
 for (int i = 1; i <= n; i++) {
@@ -95,18 +95,17 @@ for (int i = 1; i <= n; i++) {
 }
 \end{lstlisting}
 
-\subsubsection*{Phases}
+\subsubsection*{Các pha}
 
-If the algorithm consists of consecutive phases,
-the total time complexity is the largest
-time complexity of a single phase.
-The reason for this is that the slowest
-phase is usually the bottleneck of the code.
+Nếu thuật toán gồm nhiều pha liên tiếp,
+độ phức tạp thời gian tổng thể là độ phức tạp
+lớn nhất của một pha.
+Lý do là pha chậm nhất thường là nút thắt
+của chương trình.
 
-For example, the following code consists
-of three phases with time complexities
-$O(n)$, $O(n^2)$ and $O(n)$.
-Thus, the total time complexity is $O(n^2)$.
+Ví dụ, đoạn mã sau gồm ba pha có độ phức tạp thời gian
+$O(n)$, $O(n^2)$ và $O(n)$.
+Vì vậy, độ phức tạp thời gian tổng thể là $O(n^2)$.
 
 \begin{lstlisting}
 for (int i = 1; i <= n; i++) {
@@ -122,15 +121,14 @@ for (int i = 1; i <= n; i++) {
 }
 \end{lstlisting}
 
-\subsubsection*{Several variables}
+\subsubsection*{Nhiều biến}
 
-Sometimes the time complexity depends on
-several factors.
-In this case, the time complexity formula
-contains several variables.
+Đôi khi độ phức tạp thời gian phụ thuộc vào
+nhiều yếu tố.
+Trong trường hợp này, công thức độ phức tạp thời gian
+chứa nhiều biến.
 
-For example, the time complexity of the
-following code is $O(nm)$:
+Ví dụ, độ phức tạp thời gian của đoạn mã sau là $O(nm)$:
 
 \begin{lstlisting}
 for (int i = 1; i <= n; i++) {
@@ -140,26 +138,26 @@ for (int i = 1; i <= n; i++) {
 }
 \end{lstlisting}
 
-\subsubsection*{Recursion}
+\subsubsection*{Đệ quy}
 
-The time complexity of a recursive function
-depends on the number of times the function is called
-and the time complexity of a single call.
-The total time complexity is the product of
-these values.
+Độ phức tạp thời gian của một hàm đệ quy
+phụ thuộc vào số lần hàm được gọi
+và độ phức tạp thời gian của một lần gọi.
+Độ phức tạp thời gian tổng cộng là tích của
+hai giá trị này.
 
-For example, consider the following function:
+Ví dụ, xét hàm sau:
 \begin{lstlisting}
 void f(int n) {
     if (n == 1) return;
     f(n-1);
 }
 \end{lstlisting}
-The call $\texttt{f}(n)$ causes $n$ function calls,
-and the time complexity of each call is $O(1)$.
-Thus, the total time complexity is $O(n)$.
+Lời gọi $\texttt{f}(n)$ gây ra $n$ lời gọi hàm,
+và độ phức tạp thời gian của mỗi lời gọi là $O(1)$.
+Vì vậy, độ phức tạp thời gian tổng cộng là $O(n)$.
 
-As another example, consider the following function:
+Một ví dụ khác, xét hàm sau:
 \begin{lstlisting}
 void g(int n) {
     if (n == 1) return;
@@ -167,15 +165,15 @@ void g(int n) {
     g(n-1);
 }
 \end{lstlisting}
-In this case each function call generates two other
-calls, except for $n=1$.
-Let us see what happens when $g$ is called
-with parameter $n$.
-The following table shows the function calls
-produced by this single call:
+Trong trường hợp này, mỗi lời gọi hàm sinh ra hai
+lời gọi khác, trừ khi $n=1$.
+Hãy xem điều gì xảy ra khi $g$ được gọi
+với tham số $n$.
+Bảng sau cho thấy các lời gọi hàm
+được tạo ra bởi một lời gọi duy nhất này:
 \begin{center}
 \begin{tabular}{rr}
-function call & number of calls \\
+lời gọi hàm & số lời gọi \\
 \hline
 $g(n)$ & 1 \\
 $g(n-1)$ & 2 \\
@@ -184,190 +182,188 @@ $\cdots$ & $\cdots$ \\
 $g(1)$ & $2^{n-1}$ \\
 \end{tabular}
 \end{center}
-Based on this, the time complexity is
+Dựa trên điều này, độ phức tạp thời gian là
 \[1+2+4+\cdots+2^{n-1} = 2^n-1 = O(2^n).\]
 
-\section{Complexity classes}
+\section{Lớp độ phức tạp}
 
 \index{complexity classes}
 
-The following list contains common time complexities
-of algorithms:
+Danh sách sau chứa các độ phức tạp thời gian phổ biến
+của thuật toán:
 
 \begin{description}
 \item[$O(1)$]
 \index{constant-time algorithm}
-The running time of a \key{constant-time} algorithm
-does not depend on the input size.
-A typical constant-time algorithm is a direct
-formula that calculates the answer.
+Thời gian chạy của một thuật toán \key{hằng số}
+không phụ thuộc vào kích thước đầu vào.
+Một thuật toán thời gian hằng số điển hình là một
+công thức trực tiếp tính ra đáp án.
 
 \item[$O(\log n)$]
 \index{logarithmic algorithm}
-A \key{logarithmic} algorithm often halves
-the input size at each step.
-The running time of such an algorithm
-is logarithmic, because
-$\log_2 n$ equals the number of times
-$n$ must be divided by 2 to get 1.
+Một thuật toán \key{logarithmic} thường chia đôi
+kích thước đầu vào ở mỗi bước.
+Thời gian chạy của thuật toán như vậy
+có dạng logarithmic, vì
+$\log_2 n$ bằng số lần cần chia
+$n$ cho 2 để nhận được 1.
 
 \item[$O(\sqrt n)$]
-A \key{square root algorithm} is slower than
-$O(\log n)$ but faster than $O(n)$.
-A special property of square roots is that
-$\sqrt n = n/\sqrt n$, so the square root $\sqrt n$ lies,
-in some sense, in the middle of the input.
+Một \key{thuật toán căn bậc hai} chậm hơn
+$O(\log n)$ nhưng nhanh hơn $O(n)$.
+Một tính chất đặc biệt của căn bậc hai là
+$\sqrt n = n/\sqrt n$, nên căn bậc hai $\sqrt n$ nằm,
+theo một nghĩa nào đó, ở giữa đầu vào.
 
 \item[$O(n)$]
 \index{linear algorithm}
-A \key{linear} algorithm goes through the input
-a constant number of times.
-This is often the best possible time complexity,
-because it is usually necessary to access each
-input element at least once before
-reporting the answer.
+Một thuật toán \key{tuyến tính}
+duyệt qua đầu vào một số lần hằng số.
+Đây thường là độ phức tạp thời gian tốt nhất có thể,
+vì thường cần truy cập mỗi phần tử đầu vào
+ít nhất một lần trước khi
+đưa ra đáp án.
 
 \item[$O(n \log n)$]
-This time complexity often indicates that the
-algorithm sorts the input,
-because the time complexity of efficient
-sorting algorithms is $O(n \log n)$.
-Another possibility is that the algorithm
-uses a data structure where each operation
-takes $O(\log n)$ time.
+Độ phức tạp thời gian này thường cho thấy
+thuật toán sắp xếp đầu vào,
+vì độ phức tạp thời gian của các thuật toán
+sắp xếp hiệu quả là $O(n \log n)$.
+Một khả năng khác là thuật toán
+dùng một cấu trúc dữ liệu mà mỗi thao tác
+mất $O(\log n)$ thời gian.
 
 \item[$O(n^2)$]
 \index{quadratic algorithm}
-A \key{quadratic} algorithm often contains
-two nested loops.
-It is possible to go through all pairs of
-the input elements in $O(n^2)$ time.
+Một thuật toán \key{bậc hai} thường chứa
+hai vòng lặp lồng nhau.
+Ta có thể duyệt qua mọi cặp phần tử
+của đầu vào trong $O(n^2)$ thời gian.
 
 \item[$O(n^3)$]
 \index{cubic algorithm}
-A \key{cubic} algorithm often contains
-three nested loops.
-It is possible to go through all triplets of
-the input elements in $O(n^3)$ time.
+Một thuật toán \key{bậc ba} thường chứa
+ba vòng lặp lồng nhau.
+Ta có thể duyệt qua mọi bộ ba phần tử
+của đầu vào trong $O(n^3)$ thời gian.
 
 \item[$O(2^n)$]
-This time complexity often indicates that
-the algorithm iterates through all
-subsets of the input elements.
-For example, the subsets of $\{1,2,3\}$ are
+Độ phức tạp thời gian này thường cho thấy
+thuật toán duyệt qua tất cả
+tập con của các phần tử đầu vào.
+Ví dụ, các tập con của $\{1,2,3\}$ là
 $\emptyset$, $\{1\}$, $\{2\}$, $\{3\}$, $\{1,2\}$,
-$\{1,3\}$, $\{2,3\}$ and $\{1,2,3\}$.
+$\{1,3\}$, $\{2,3\}$ và $\{1,2,3\}$.
 
 \item[$O(n!)$]
-This time complexity often indicates that
-the algorithm iterates through all
-permutations of the input elements.
-For example, the permutations of $\{1,2,3\}$ are
+Độ phức tạp thời gian này thường cho thấy
+thuật toán duyệt qua tất cả
+hoán vị của các phần tử đầu vào.
+Ví dụ, các hoán vị của $\{1,2,3\}$ là
 $(1,2,3)$, $(1,3,2)$, $(2,1,3)$, $(2,3,1)$,
-$(3,1,2)$ and $(3,2,1)$.
+$(3,1,2)$ và $(3,2,1)$.
 
 \end{description}
 
 \index{polynomial algorithm}
-An algorithm is \key{polynomial}
-if its time complexity is at most $O(n^k)$
-where $k$ is a constant.
-All the above time complexities except
-$O(2^n)$ and $O(n!)$ are polynomial.
-In practice, the constant $k$ is usually small,
-and therefore a polynomial time complexity
-roughly means that the algorithm is \emph{efficient}.
+Một thuật toán là \key{đa thức}
+nếu độ phức tạp thời gian của nó nhiều nhất là $O(n^k)$,
+trong đó $k$ là một hằng số.
+Tất cả các độ phức tạp thời gian ở trên, ngoại trừ
+$O(2^n)$ và $O(n!)$, đều là đa thức.
+Trong thực tế, hằng số $k$ thường nhỏ,
+và vì thế độ phức tạp thời gian đa thức
+thường có nghĩa là thuật toán \emph{hiệu quả}.
 
 \index{NP-hard problem}
 
-Most algorithms in this book are polynomial.
-Still, there are many important problems for which
-no polynomial algorithm is known, i.e.,
-nobody knows how to solve them efficiently.
-\key{NP-hard} problems are an important set
-of problems, for which no polynomial algorithm
-is known\footnote{A classic book on the topic is
-M. R. Garey's and D. S. Johnson's
+Phần lớn thuật toán trong sách này là đa thức.
+Dù vậy, có nhiều bài toán quan trọng mà hiện chưa biết
+thuật toán đa thức nào, tức là
+chưa ai biết cách giải chúng hiệu quả.
+Các bài toán \key{NP-hard} là một tập quan trọng
+các bài toán mà chưa biết thuật toán đa thức nào\footnote{Một cuốn sách kinh điển về chủ đề này là
 \emph{Computers and Intractability: A Guide to the Theory
-of NP-Completeness} \cite{gar79}.}.
+of NP-Completeness} của M. R. Garey và D. S. Johnson \cite{gar79}.}.
 
-\section{Estimating efficiency}
+\section{Ước lượng hiệu quả}
 
-By calculating the time complexity of an algorithm,
-it is possible to check, before
-implementing the algorithm, that it is
-efficient enough for the problem.
-The starting point for estimations is the fact that
-a modern computer can perform some hundreds of
-millions of operations in a second.
+Bằng cách tính độ phức tạp thời gian của một thuật toán,
+ta có thể kiểm tra, trước khi
+cài đặt thuật toán, rằng nó có
+đủ hiệu quả cho bài toán hay không.
+Điểm xuất phát cho các ước lượng là thực tế rằng
+một máy tính hiện đại có thể thực hiện vài trăm
+triệu phép toán trong một giây.
 
-For example, assume that the time limit for
-a problem is one second and the input size is $n=10^5$.
-If the time complexity is $O(n^2)$,
-the algorithm will perform about $(10^5)^2=10^{10}$ operations.
-This should take at least some tens of seconds,
-so the algorithm seems to be too slow for solving the problem.
+Ví dụ, giả sử giới hạn thời gian của
+một bài toán là một giây và kích thước đầu vào là $n=10^5$.
+Nếu độ phức tạp thời gian là $O(n^2)$,
+thuật toán sẽ thực hiện khoảng $(10^5)^2=10^{10}$ phép toán.
+Việc này sẽ mất ít nhất vài chục giây,
+nên thuật toán có vẻ quá chậm để giải bài toán.
 
-On the other hand, given the input size,
-we can try to \emph{guess}
-the required time complexity of the algorithm
-that solves the problem.
-The following table contains some useful estimates
-assuming a time limit of one second.
+Mặt khác, dựa trên kích thước đầu vào,
+ta có thể thử \emph{đoán}
+độ phức tạp thời gian cần có của thuật toán
+giải bài toán.
+Bảng sau chứa một vài ước lượng hữu ích
+khi giả sử giới hạn thời gian là một giây.
 
 \begin{center}
 \begin{tabular}{ll}
-input size & required time complexity \\
+kích thước đầu vào & độ phức tạp thời gian cần có \\
 \hline
 $n \le 10$ & $O(n!)$ \\
 $n \le 20$ & $O(2^n)$ \\
 $n \le 500$ & $O(n^3)$ \\
 $n \le 5000$ & $O(n^2)$ \\
-$n \le 10^6$ & $O(n \log n)$ or $O(n)$ \\
-$n$ is large & $O(1)$ or $O(\log n)$ \\
+$n \le 10^6$ & $O(n \log n)$ hoặc $O(n)$ \\
+$n$ lớn & $O(1)$ hoặc $O(\log n)$ \\
 \end{tabular}
 \end{center}
 
-For example, if the input size is $n=10^5$,
-it is probably expected that the time
-complexity of the algorithm is $O(n)$ or $O(n \log n)$.
-This information makes it easier to design the algorithm,
-because it rules out approaches that would yield
-an algorithm with a worse time complexity.
+Ví dụ, nếu kích thước đầu vào là $n=10^5$,
+có lẽ người ra đề kỳ vọng độ phức tạp thời gian
+của thuật toán là $O(n)$ hoặc $O(n \log n)$.
+Thông tin này giúp việc thiết kế thuật toán dễ hơn,
+vì nó loại bỏ những hướng tiếp cận dẫn tới
+thuật toán có độ phức tạp thời gian tệ hơn.
 
 \index{constant factor}
 
-Still, it is important to remember that a
-time complexity is only an estimate of efficiency,
-because it hides the \emph{constant factors}.
-For example, an algorithm that runs in $O(n)$ time
-may perform $n/2$ or $5n$ operations.
-This has an important effect on the actual
-running time of the algorithm.
+Dù vậy, cần nhớ rằng
+độ phức tạp thời gian chỉ là một ước lượng về hiệu quả,
+vì nó ẩn đi các \emph{hệ số hằng}.
+Ví dụ, một thuật toán chạy trong $O(n)$ thời gian
+có thể thực hiện $n/2$ hoặc $5n$ phép toán.
+Điều này ảnh hưởng đáng kể đến
+thời gian chạy thực tế của thuật toán.
 
-\section{Maximum subarray sum}
+\section{Tổng đoạn con lớn nhất}
 
 \index{maximum subarray sum}
 
-There are often several possible algorithms
-for solving a problem such that their
-time complexities are different.
-This section discusses a classic problem that
-has a straightforward $O(n^3)$ solution.
-However, by designing a better algorithm, it
-is possible to solve the problem in $O(n^2)$
-time and even in $O(n)$ time.
+Thường có nhiều thuật toán khả dĩ
+để giải một bài toán, và độ phức tạp thời gian
+của chúng khác nhau.
+Mục này thảo luận một bài toán kinh điển
+có lời giải trực tiếp $O(n^3)$.
+Tuy nhiên, bằng cách thiết kế một thuật toán tốt hơn,
+ta có thể giải bài toán trong $O(n^2)$
+thời gian và thậm chí trong $O(n)$ thời gian.
 
-Given an array of $n$ numbers,
-our task is to calculate the
-\key{maximum subarray sum}, i.e.,
-the largest possible sum of 
-a sequence of consecutive values
-in the array\footnote{J. Bentley's
-book \emph{Programming Pearls} \cite{ben86} made the problem popular.}.
-The problem is interesting when there may be
-negative values in the array.
-For example, in the array
+Cho một mảng gồm $n$ số,
+nhiệm vụ của ta là tính
+\key{tổng đoạn con lớn nhất} (Maximum Subarray Sum), tức là
+tổng lớn nhất có thể của
+một dãy các giá trị liên tiếp
+trong mảng\footnote{Cuốn sách \emph{Programming Pearls} của J. Bentley \cite{ben86}
+đã làm bài toán này trở nên nổi tiếng.}.
+Bài toán thú vị khi mảng có thể chứa
+các giá trị âm.
+Ví dụ, trong mảng
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -383,7 +379,7 @@ For example, in the array
 \end{tikzpicture}
 \end{center}
 \begin{samepage}
-the following subarray produces the maximum sum $10$:
+đoạn con sau tạo ra tổng lớn nhất $10$:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (1,0) rectangle (6,1);
@@ -401,16 +397,16 @@ the following subarray produces the maximum sum $10$:
 \end{center}
 \end{samepage}
 
-We assume that an empty subarray is allowed,
-so the maximum subarray sum is always at least $0$.
+Ta giả sử rằng đoạn con rỗng được cho phép,
+nên tổng đoạn con lớn nhất luôn ít nhất là $0$.
 
-\subsubsection{Algorithm 1}
+\subsubsection{Thuật toán 1}
 
-A straightforward way to solve the problem
-is to go through all possible subarrays,
-calculate the sum of values in each subarray and maintain
-the maximum sum.
-The following code implements this algorithm:
+Một cách trực tiếp để giải bài toán
+là duyệt qua mọi đoạn con có thể,
+tính tổng các giá trị trong mỗi đoạn con và duy trì
+tổng lớn nhất.
+Đoạn mã sau cài đặt thuật toán này:
 
 \begin{lstlisting}
 int best = 0;
@@ -426,22 +422,22 @@ for (int a = 0; a < n; a++) {
 cout << best << "\n";
 \end{lstlisting}
 
-The variables \texttt{a} and \texttt{b} fix the first and
-last index of the subarray,
-and the sum of values is calculated to the variable \texttt{sum}.
-The variable \texttt{best} contains the maximum sum found during the search.
+Các biến \texttt{a} và \texttt{b} cố định chỉ số đầu và
+chỉ số cuối của đoạn con,
+và tổng các giá trị được tính vào biến \texttt{sum}.
+Biến \texttt{best} chứa tổng lớn nhất tìm được trong quá trình tìm kiếm.
 
-The time complexity of the algorithm is $O(n^3)$,
-because it consists of three nested loops 
-that go through the input.
+Độ phức tạp thời gian của thuật toán là $O(n^3)$,
+vì nó gồm ba vòng lặp lồng nhau
+duyệt qua đầu vào.
 
-\subsubsection{Algorithm 2}
+\subsubsection{Thuật toán 2}
 
-It is easy to make Algorithm 1 more efficient
-by removing one loop from it.
-This is possible by calculating the sum at the same
-time when the right end of the subarray moves.
-The result is the following code:
+Dễ dàng làm Thuật toán 1 hiệu quả hơn
+bằng cách loại bỏ một vòng lặp.
+Điều này có thể thực hiện bằng cách tính tổng đồng thời
+khi đầu phải của đoạn con di chuyển.
+Kết quả là đoạn mã sau:
 
 \begin{lstlisting}
 int best = 0;
@@ -454,38 +450,38 @@ for (int a = 0; a < n; a++) {
 }
 cout << best << "\n";
 \end{lstlisting}
-After this change, the time complexity is $O(n^2)$.
+Sau thay đổi này, độ phức tạp thời gian là $O(n^2)$.
 
-\subsubsection{Algorithm 3}
+\subsubsection{Thuật toán 3}
 
-Surprisingly, it is possible to solve the problem
-in $O(n)$ time\footnote{In \cite{ben86}, this linear-time algorithm
-is attributed to J. B. Kadane, and the algorithm is sometimes
-called \index{Kadane's algorithm} \key{Kadane's algorithm}.}, which means
-that just one loop is enough.
-The idea is to calculate, for each array position,
-the maximum sum of a subarray that ends at that position.
-After this, the answer for the problem is the
-maximum of those sums.
+Đáng ngạc nhiên là có thể giải bài toán
+trong $O(n)$ thời gian\footnote{Trong \cite{ben86}, thuật toán tuyến tính này
+được ghi nhận cho J. B. Kadane, và thuật toán đôi khi
+được gọi là \index{Kadane's algorithm} \key{thuật toán Kadane}.}, nghĩa là
+chỉ cần một vòng lặp.
+Ý tưởng là tính, với mỗi vị trí trong mảng,
+tổng lớn nhất của một đoạn con kết thúc tại vị trí đó.
+Sau đó, đáp án của bài toán là
+giá trị lớn nhất trong các tổng đó.
 
-Consider the subproblem of finding the maximum-sum subarray
-that ends at position $k$.
-There are two possibilities:
+Xét bài toán con tìm đoạn con có tổng lớn nhất
+kết thúc tại vị trí $k$.
+Có hai khả năng:
 \begin{enumerate}
-\item The subarray only contains the element at position $k$.
-\item The subarray consists of a subarray that ends
-at position $k-1$, followed by the element at position $k$.
+\item Đoạn con chỉ chứa phần tử ở vị trí $k$.
+\item Đoạn con gồm một đoạn con kết thúc
+tại vị trí $k-1$, theo sau là phần tử ở vị trí $k$.
 \end{enumerate}
 
-In the latter case, since we want to
-find a subarray with maximum sum,
-the subarray that ends at position $k-1$
-should also have the maximum sum.
-Thus, we can solve the problem efficiently
-by calculating the maximum subarray sum
-for each ending position from left to right.
+Trong trường hợp sau, vì ta muốn
+tìm một đoạn con có tổng lớn nhất,
+đoạn con kết thúc tại vị trí $k-1$
+cũng phải có tổng lớn nhất.
+Vì vậy, ta có thể giải bài toán hiệu quả
+bằng cách tính tổng đoạn con lớn nhất
+cho từng vị trí kết thúc từ trái sang phải.
 
-The following code implements the algorithm:
+Đoạn mã sau cài đặt thuật toán:
 \begin{lstlisting}
 int best = 0, sum = 0;
 for (int k = 0; k < n; k++) {
@@ -495,28 +491,28 @@ for (int k = 0; k < n; k++) {
 cout << best << "\n";
 \end{lstlisting}
 
-The algorithm only contains one loop
-that goes through the input,
-so the time complexity is $O(n)$.
-This is also the best possible time complexity,
-because any algorithm for the problem
-has to examine all array elements at least once.
+Thuật toán chỉ chứa một vòng lặp
+duyệt qua đầu vào,
+nên độ phức tạp thời gian là $O(n)$.
+Đây cũng là độ phức tạp thời gian tốt nhất có thể,
+vì mọi thuật toán cho bài toán này
+đều phải xét tất cả phần tử của mảng ít nhất một lần.
 
-\subsubsection{Efficiency comparison}
+\subsubsection{So sánh hiệu quả}
 
-It is interesting to study how efficient 
-algorithms are in practice.
-The following table shows the running times
-of the above algorithms for different
-values of $n$ on a modern computer.
+Việc nghiên cứu hiệu quả thực tế
+của các thuật toán là điều thú vị.
+Bảng sau cho thấy thời gian chạy
+của các thuật toán trên với những
+giá trị $n$ khác nhau trên một máy tính hiện đại.
 
-In each test, the input was generated randomly.
-The time needed for reading the input was not
-measured.
+Trong mỗi phép thử, đầu vào được sinh ngẫu nhiên.
+Thời gian cần để đọc đầu vào không được
+đo.
 
 \begin{center}
 \begin{tabular}{rrrr}
-array size $n$ & Algorithm 1 & Algorithm 2 & Algorithm 3 \\
+kích thước mảng $n$ & Thuật toán 1 & Thuật toán 2 & Thuật toán 3 \\
 \hline
 $10^2$ & $0.0$ s & $0.0$ s & $0.0$ s \\
 $10^3$ & $0.1$ s & $0.0$ s & $0.0$ s \\
@@ -527,12 +523,12 @@ $10^7$ & > $10.0$ s & > $10.0$ s & $0.0$ s \\
 \end{tabular}
 \end{center}
 
-The comparison shows that all algorithms
-are efficient when the input size is small,
-but larger inputs bring out remarkable
-differences in the running times of the algorithms.
-Algorithm 1 becomes slow
-when $n=10^4$, and Algorithm 2
-becomes slow when $n=10^5$.
-Only Algorithm 3 is able to process
-even the largest inputs instantly.
+So sánh cho thấy mọi thuật toán
+đều hiệu quả khi kích thước đầu vào nhỏ,
+nhưng đầu vào lớn hơn làm lộ ra những
+khác biệt đáng kể trong thời gian chạy của các thuật toán.
+Thuật toán 1 trở nên chậm
+khi $n=10^4$, và Thuật toán 2
+trở nên chậm khi $n=10^5$.
+Chỉ Thuật toán 3 có thể xử lý
+cả những đầu vào lớn nhất gần như tức thì.

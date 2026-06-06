@@ -1,16 +1,15 @@
-\chapter{Spanning trees}
+\chapter{Cây khung}
 
 \index{spanning tree}
 
-A \key{spanning tree} of a graph consists of
-all nodes of the graph and some of the
-edges of the graph so that there is a path
-between any two nodes.
-Like trees in general, spanning trees are
-connected and acyclic.
-Usually there are several ways to construct a spanning tree.
+Một \key{cây khung} (spanning tree) của một đồ thị gồm
+tất cả các đỉnh của đồ thị và một số cạnh của đồ thị
+sao cho có đường đi giữa mọi cặp đỉnh.
+Giống như cây nói chung, cây khung là liên thông
+và không có chu trình.
+Thông thường có nhiều cách để xây dựng một cây khung.
 
-For example, consider the following graph:
+Ví dụ, hãy xét đồ thị sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1.5,2) {$1$};
@@ -29,7 +28,7 @@ For example, consider the following graph:
 \path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
 \end{tikzpicture}
 \end{center}
-One spanning tree for the graph is as follows:
+Một cây khung của đồ thị là:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1.5,2) {$1$};
@@ -46,16 +45,16 @@ One spanning tree for the graph is as follows:
 \end{tikzpicture}
 \end{center}
 
-The weight of a spanning tree is the sum of its edge weights.
-For example, the weight of the above spanning tree is
+Trọng số của một cây khung là tổng trọng số các cạnh của nó.
+Ví dụ, trọng số của cây khung trên là
 $3+5+9+3+2=22$.
 
 \index{minimum spanning tree}
 
-A \key{minimum spanning tree}
-is a spanning tree whose weight is as small as possible.
-The weight of a minimum spanning tree for the example graph
-is 20, and such a tree can be constructed as follows:
+Một \key{cây khung nhỏ nhất} (minimum spanning tree)
+là cây khung có trọng số nhỏ nhất có thể.
+Trọng số của một cây khung nhỏ nhất trong đồ thị ví dụ
+là 20, và một cây như vậy có thể được xây dựng như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -76,10 +75,10 @@ is 20, and such a tree can be constructed as follows:
 
 \index{maximum spanning tree}
 
-In a similar way, a \key{maximum spanning tree}
-is a spanning tree whose weight is as large as possible.
-The weight of a maximum spanning tree for the
-example graph is 32:
+Tương tự, một \key{cây khung lớn nhất}
+là cây khung có trọng số lớn nhất có thể.
+Trọng số của một cây khung lớn nhất trong
+đồ thị ví dụ là 32:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -97,46 +96,43 @@ example graph is 32:
 \end{tikzpicture}
 \end{center}
 
-Note that a graph may have several
-minimum and maximum spanning trees,
-so the trees are not unique.
+Lưu ý rằng một đồ thị có thể có nhiều
+cây khung nhỏ nhất và lớn nhất,
+nên các cây này không nhất thiết là duy nhất.
 
-It turns out that several greedy methods
-can be used to construct minimum and maximum
-spanning trees.
-In this chapter, we discuss two algorithms
-that process
-the edges of the graph ordered by their weights.
-We focus on finding minimum spanning trees,
-but the same algorithms can find
-maximum spanning trees by processing the edges in reverse order.
+Hóa ra có thể dùng một số phương pháp tham lam
+để xây dựng cây khung nhỏ nhất và cây khung lớn nhất.
+Trong chương này, ta thảo luận hai thuật toán
+xử lý các cạnh của đồ thị theo thứ tự trọng số.
+Ta tập trung vào việc tìm cây khung nhỏ nhất,
+nhưng các thuật toán tương tự có thể tìm
+cây khung lớn nhất bằng cách xử lý các cạnh theo thứ tự ngược lại.
 
-\section{Kruskal's algorithm}
+\section{Thuật toán Kruskal}
 
 \index{Kruskal's algorithm}
 
-In \key{Kruskal's algorithm}\footnote{The algorithm was published in 1956
-by J. B. Kruskal \cite{kru56}.}, the initial spanning tree
-only contains the nodes of the graph
-and does not contain any edges.
-Then the algorithm goes through the edges
-ordered by their weights, and always adds an edge
-to the tree if it does not create a cycle.
+Trong \key{thuật toán Kruskal}\footnote{Thuật toán được J. B. Kruskal
+công bố vào năm 1956 \cite{kru56}.}, cây khung ban đầu
+chỉ chứa các đỉnh của đồ thị
+và chưa chứa cạnh nào.
+Sau đó thuật toán duyệt qua các cạnh
+theo thứ tự trọng số, và luôn thêm một cạnh
+vào cây nếu cạnh đó không tạo ra chu trình.
 
-The algorithm maintains the components
-of the tree.
-Initially, each node of the graph
-belongs to a separate component.
-Always when an edge is added to the tree,
-two components are joined.
-Finally, all nodes belong to the same component,
-and a minimum spanning tree has been found.
+Thuật toán duy trì các thành phần của cây.
+Ban đầu, mỗi đỉnh của đồ thị
+thuộc một thành phần riêng.
+Mỗi khi một cạnh được thêm vào cây,
+hai thành phần được hợp nhất.
+Cuối cùng, tất cả các đỉnh thuộc cùng một thành phần,
+và ta đã tìm được một cây khung nhỏ nhất.
 
-\subsubsection{Example}
+\subsubsection{Ví dụ}
 
 \begin{samepage}
-Let us consider how Kruskal's algorithm processes the
-following graph:
+Hãy xét cách thuật toán Kruskal xử lý
+đồ thị sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1.5,2) {$1$};
@@ -158,13 +154,13 @@ following graph:
 \end{samepage}
 
 \begin{samepage}
-The first step of the algorithm is to sort the
-edges in increasing order of their weights.
-The result is the following list:
+Bước đầu tiên của thuật toán là sắp xếp các cạnh
+theo thứ tự tăng dần của trọng số.
+Kết quả là danh sách sau:
 
 \begin{tabular}{ll}
 \\
-edge & weight \\
+cạnh & trọng số \\
 \hline
 5--6 & 2 \\
 1--2 & 3 \\
@@ -178,11 +174,11 @@ edge & weight \\
 \end{tabular}
 \end{samepage}
 
-After this, the algorithm goes through the list
-and adds each edge to the tree if it joins
-two separate components.
+Sau đó, thuật toán duyệt qua danh sách
+và thêm mỗi cạnh vào cây nếu nó nối
+hai thành phần riêng biệt.
 
-Initially, each node is in its own component:
+Ban đầu, mỗi đỉnh nằm trong thành phần riêng của nó:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -202,9 +198,9 @@ Initially, each node is in its own component:
 %\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
 \end{tikzpicture}
 \end{center}
-The first edge to be added to the tree is
-the edge 5--6 that creates a component $\{5,6\}$
-by joining the components $\{5\}$ and $\{6\}$:
+Cạnh đầu tiên được thêm vào cây là
+cạnh 5--6, tạo thành phần $\{5,6\}$
+bằng cách hợp nhất hai thành phần $\{5\}$ và $\{6\}$:
 
 \begin{center}
 \begin{tikzpicture}
@@ -225,7 +221,7 @@ by joining the components $\{5\}$ and $\{6\}$:
 %\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
 \end{tikzpicture}
 \end{center}
-After this, the edges 1--2, 3--6 and 1--5 are added in a similar way:
+Sau đó, các cạnh 1--2, 3--6 và 1--5 được thêm vào theo cách tương tự:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -247,17 +243,17 @@ After this, the edges 1--2, 3--6 and 1--5 are added in a similar way:
 \end{tikzpicture}
 \end{center}
 
-After those steps, most components have been joined
-and there are two components in the tree:
-$\{1,2,3,5,6\}$ and $\{4\}$.
+Sau các bước đó, hầu hết các thành phần đã được hợp nhất
+và trong cây còn hai thành phần:
+$\{1,2,3,5,6\}$ và $\{4\}$.
 
-The next edge in the list is the edge 2--3,
-but it will not be included in the tree, because
-nodes 2 and 3 are already in the same component.
-For the same reason, the edge 2--5 will not be included in the tree.
+Cạnh tiếp theo trong danh sách là cạnh 2--3,
+nhưng nó sẽ không được đưa vào cây, vì
+các đỉnh 2 và 3 đã nằm trong cùng một thành phần.
+Vì lý do tương tự, cạnh 2--5 cũng sẽ không được đưa vào cây.
 
 \begin{samepage}
-Finally, the edge 4--6 will be included in the tree:
+Cuối cùng, cạnh 4--6 sẽ được đưa vào cây:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -280,26 +276,24 @@ Finally, the edge 4--6 will be included in the tree:
 \end{center}
 \end{samepage}
 
-After this, the algorithm will not add any
-new edges, because the graph is connected
-and there is a path between any two nodes.
-The resulting graph is a minimum spanning tree
-with weight $2+3+3+5+7=20$.
+Sau bước này, thuật toán sẽ không thêm cạnh mới nào nữa,
+vì đồ thị đã liên thông và có đường đi giữa mọi cặp đỉnh.
+Đồ thị thu được là một cây khung nhỏ nhất
+có trọng số $2+3+3+5+7=20$.
 
-\subsubsection{Why does this work?}
+\subsubsection{Vì sao thuật toán đúng?}
 
-It is a good question why Kruskal's algorithm works.
-Why does the greedy strategy guarantee that we
-will find a minimum spanning tree?
+Một câu hỏi tự nhiên là vì sao thuật toán Kruskal đúng.
+Vì sao chiến lược tham lam bảo đảm rằng ta
+sẽ tìm được một cây khung nhỏ nhất?
 
-Let us see what happens if the minimum weight edge of
-the graph is \emph{not} included in the spanning tree.
-For example, suppose that a spanning tree
-for the previous graph would not contain the
-minimum weight edge 5--6.
-We do not know the exact structure of such a spanning tree,
-but in any case it has to contain some edges.
-Assume that the tree would be as follows:
+Hãy xem điều gì xảy ra nếu cạnh có trọng số nhỏ nhất
+của đồ thị \emph{không} nằm trong cây khung.
+Ví dụ, giả sử một cây khung
+của đồ thị trước không chứa cạnh trọng số nhỏ nhất 5--6.
+Ta không biết cấu trúc chính xác của cây khung như vậy,
+nhưng trong mọi trường hợp nó phải chứa một số cạnh.
+Giả sử cây đó như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -318,12 +312,12 @@ Assume that the tree would be as follows:
 \end{tikzpicture}
 \end{center}
 
-However, it is not possible that the above tree
-would be a minimum spanning tree for the graph.
-The reason for this is that we can remove an edge
-from the tree and replace it with the minimum weight edge 5--6.
-This produces a spanning tree whose weight is
-\emph{smaller}:
+Tuy nhiên, cây trên không thể là cây khung nhỏ nhất
+của đồ thị.
+Lý do là ta có thể xóa một cạnh khỏi cây
+và thay bằng cạnh có trọng số nhỏ nhất 5--6.
+Việc này tạo ra một cây khung có trọng số
+\emph{nhỏ hơn}:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -342,24 +336,22 @@ This produces a spanning tree whose weight is
 \end{tikzpicture}
 \end{center}
 
-For this reason, it is always optimal
-to include the minimum weight edge
-in the tree to produce a minimum spanning tree.
-Using a similar argument, we can show that it
-is also optimal to add the next edge in weight order
-to the tree, and so on.
-Hence, Kruskal's algorithm works correctly and
-always produces a minimum spanning tree.
+Vì lý do này, việc đưa cạnh có trọng số nhỏ nhất
+vào cây luôn là tối ưu để tạo ra một cây khung nhỏ nhất.
+Dùng lập luận tương tự, ta có thể chứng minh rằng
+việc thêm cạnh tiếp theo theo thứ tự trọng số vào cây
+cũng là tối ưu, và cứ tiếp tục như vậy.
+Do đó, thuật toán Kruskal hoạt động đúng
+và luôn tạo ra một cây khung nhỏ nhất.
 
-\subsubsection{Implementation}
+\subsubsection{Cài đặt}
 
-When implementing Kruskal's algorithm,
-it is convenient to use
-the edge list representation of the graph.
-The first phase of the algorithm sorts the
-edges in the list in $O(m \log m)$ time.
-After this, the second phase of the algorithm
-builds the minimum spanning tree as follows:
+Khi cài đặt thuật toán Kruskal,
+việc dùng biểu diễn đồ thị bằng danh sách cạnh là thuận tiện.
+Giai đoạn đầu tiên của thuật toán sắp xếp
+các cạnh trong danh sách trong thời gian $O(m \log m)$.
+Sau đó, giai đoạn thứ hai của thuật toán
+xây dựng cây khung nhỏ nhất như sau:
 
 \begin{lstlisting}
 for (...) {
@@ -367,55 +359,56 @@ for (...) {
 }
 \end{lstlisting}
 
-The loop goes through the edges in the list
-and always processes an edge $a$--$b$
-where $a$ and $b$ are two nodes.
-Two functions are needed:
-the function \texttt{same} determines
-if $a$ and $b$ are in the same component,
-and the function \texttt{unite}
-joins the components that contain $a$ and $b$.
+Vòng lặp duyệt qua các cạnh trong danh sách
+và luôn xử lý một cạnh $a$--$b$,
+trong đó $a$ và $b$ là hai đỉnh.
+Cần hai hàm:
+hàm \texttt{same} xác định
+$a$ và $b$ có nằm trong cùng một thành phần hay không,
+và hàm \texttt{unite}
+hợp nhất các thành phần chứa $a$ và $b$.
 
-The problem is how to efficiently implement
-the functions \texttt{same} and \texttt{unite}.
-One possibility is to implement the function
-\texttt{same} as a graph traversal and check if
-we can get from node $a$ to node $b$.
-However, the time complexity of such a function
-would be $O(n+m)$
-and the resulting algorithm would be slow,
-because the function \texttt{same} will be called for each edge in the graph.
+Bài toán là cài đặt hiệu quả
+hai hàm \texttt{same} và \texttt{unite}.
+Một khả năng là cài đặt hàm
+\texttt{same} như một lượt duyệt đồ thị và kiểm tra xem
+ta có thể đi từ đỉnh $a$ tới đỉnh $b$ hay không.
+Tuy nhiên, độ phức tạp thời gian của hàm như vậy
+sẽ là $O(n+m)$
+và thuật toán thu được sẽ chậm,
+vì hàm \texttt{same} sẽ được gọi cho mỗi cạnh trong đồ thị.
 
-We will solve the problem using a union-find structure
-that implements both functions in $O(\log n)$ time.
-Thus, the time complexity of Kruskal's algorithm
-will be $O(m \log n)$ after sorting the edge list.
+Ta sẽ giải quyết bài toán bằng cấu trúc union-find,
+cài đặt cả hai hàm trong thời gian $O(\log n)$.
+Do đó, sau khi sắp xếp danh sách cạnh,
+độ phức tạp thời gian của thuật toán Kruskal
+sẽ là $O(m \log n)$.
 
-\section{Union-find structure}
+\section{Cấu trúc union-find}
 
 \index{union-find structure}
 
-A \key{union-find structure} maintains
-a collection of sets.
-The sets are disjoint, so no element
-belongs to more than one set.
-Two $O(\log n)$ time operations are supported:
-the \texttt{unite} operation joins two sets,
-and the \texttt{find} operation finds the representative
-of the set that contains a given element\footnote{The structure presented here
-was introduced in 1971 by J. D. Hopcroft and J. D. Ullman \cite{hop71}.
-Later, in 1975, R. E. Tarjan studied a more sophisticated variant
-of the structure \cite{tar75} that is discussed in many algorithm
-textbooks nowadays.}.
+Một \key{cấu trúc union-find} duy trì
+một tập hợp các tập.
+Các tập này rời nhau, nên không phần tử nào
+thuộc nhiều hơn một tập.
+Cấu trúc hỗ trợ hai thao tác thời gian $O(\log n)$:
+thao tác \texttt{unite} hợp nhất hai tập,
+và thao tác \texttt{find} tìm đại diện
+của tập chứa một phần tử cho trước\footnote{Cấu trúc được trình bày ở đây
+được J. D. Hopcroft và J. D. Ullman giới thiệu vào năm 1971 \cite{hop71}.
+Sau đó, vào năm 1975, R. E. Tarjan nghiên cứu một biến thể tinh vi hơn
+của cấu trúc này \cite{tar75}, hiện được bàn trong nhiều sách giáo khoa
+thuật toán.}.
 
-\subsubsection{Structure}
+\subsubsection{Cấu trúc}
 
-In a union-find structure, one element in each set
-is the representative of the set,
-and there is a chain from any other element of the
-set to the representative.
-For example, assume that the sets are
-$\{1,4,7\}$, $\{5\}$ and $\{2,3,6,8\}$:
+Trong cấu trúc union-find, một phần tử trong mỗi tập
+là đại diện của tập đó,
+và có một chuỗi từ mọi phần tử khác của tập
+tới đại diện.
+Ví dụ, giả sử các tập là
+$\{1,4,7\}$, $\{5\}$ và $\{2,3,6,8\}$:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (0,-1) {$1$};
@@ -436,22 +429,21 @@ $\{1,4,7\}$, $\{5\}$ and $\{2,3,6,8\}$:
 
 \end{tikzpicture}
 \end{center}
-In this case the representatives
-of the sets are 4, 5 and 2.
-We can find the representative of any element
-by following the chain that begins at the element.
-For example, the element 2 is the representative
-for the element 6, because
-we follow the chain $6 \rightarrow 3 \rightarrow 2$.
-Two elements belong to the same set exactly when
-their representatives are the same.
+Trong trường hợp này, các đại diện
+của các tập là 4, 5 và 2.
+Ta có thể tìm đại diện của bất kỳ phần tử nào
+bằng cách đi theo chuỗi bắt đầu từ phần tử đó.
+Ví dụ, phần tử 2 là đại diện
+cho phần tử 6, vì ta đi theo chuỗi
+$6 \rightarrow 3 \rightarrow 2$.
+Hai phần tử thuộc cùng một tập khi và chỉ khi
+đại diện của chúng giống nhau.
 
-Two sets can be joined by connecting the
-representative of one set to the
-representative of the other set.
-For example, the sets
-$\{1,4,7\}$ and $\{2,3,6,8\}$
-can be joined as follows:
+Hai tập có thể được hợp nhất bằng cách nối
+đại diện của một tập tới đại diện của tập kia.
+Ví dụ, các tập
+$\{1,4,7\}$ và $\{2,3,6,8\}$
+có thể được hợp nhất như sau:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (2,-1) {$1$};
@@ -473,46 +465,45 @@ can be joined as follows:
 \end{tikzpicture}
 \end{center}
 
-The resulting set contains the elements
+Tập thu được chứa các phần tử
 $\{1,2,3,4,6,7,8\}$.
-From this on, the element 2 is the representative
-for the entire set and the old representative 4
-points to the element 2.
+Từ đây, phần tử 2 là đại diện
+cho toàn bộ tập và đại diện cũ 4
+trỏ tới phần tử 2.
 
-The efficiency of the union-find structure depends on
-how the sets are joined.
-It turns out that we can follow a simple strategy:
-always connect the representative of the
-\emph{smaller} set to the representative of the \emph{larger} set
-(or if the sets are of equal size,
-we can make an arbitrary choice).
-Using this strategy, the length of any chain
-will be $O(\log n)$, so we can
-find the representative of any element
-efficiently by following the corresponding chain.
+Hiệu quả của cấu trúc union-find phụ thuộc vào
+cách các tập được hợp nhất.
+Hóa ra ta có thể theo một chiến lược đơn giản:
+luôn nối đại diện của tập \emph{nhỏ hơn}
+tới đại diện của tập \emph{lớn hơn}
+(hoặc nếu hai tập có cùng kích thước,
+ta có thể chọn tùy ý).
+Dùng chiến lược này, độ dài của mọi chuỗi
+sẽ là $O(\log n)$, nên ta có thể
+tìm đại diện của bất kỳ phần tử nào
+một cách hiệu quả bằng cách đi theo chuỗi tương ứng.
 
-\subsubsection{Implementation}
+\subsubsection{Cài đặt}
 
-The union-find structure can be implemented
-using arrays.
-In the following implementation,
-the array \texttt{link} contains for each element
-the next element
-in the chain or the element itself if it is
-a representative,
-and the array \texttt{size} indicates for each representative
-the size of the corresponding set.
+Cấu trúc union-find có thể được cài đặt
+bằng các mảng.
+Trong cài đặt sau,
+mảng \texttt{link} chứa với mỗi phần tử
+phần tử tiếp theo trong chuỗi,
+hoặc chính phần tử đó nếu nó là đại diện,
+và mảng \texttt{size} cho biết với mỗi đại diện
+kích thước của tập tương ứng.
 
-Initially, each element belongs to a separate set:
+Ban đầu, mỗi phần tử thuộc một tập riêng:
 \begin{lstlisting}
 for (int i = 1; i <= n; i++) link[i] = i;
 for (int i = 1; i <= n; i++) size[i] = 1;
 \end{lstlisting}
 
-The function \texttt{find} returns
-the representative for an element $x$.
-The representative can be found by following
-the chain that begins at $x$.
+Hàm \texttt{find} trả về
+đại diện của một phần tử $x$.
+Đại diện có thể được tìm bằng cách đi theo
+chuỗi bắt đầu tại $x$.
 
 \begin{lstlisting}
 int find(int x) {
@@ -521,10 +512,10 @@ int find(int x) {
 }
 \end{lstlisting}
 
-The function \texttt{same} checks
-whether elements $a$ and $b$ belong to the same set.
-This can easily be done by using the
-function \texttt{find}:
+Hàm \texttt{same} kiểm tra
+hai phần tử $a$ và $b$ có thuộc cùng một tập hay không.
+Điều này có thể làm dễ dàng bằng cách dùng
+hàm \texttt{find}:
 
 \begin{lstlisting}
 bool same(int a, int b) {
@@ -533,12 +524,11 @@ bool same(int a, int b) {
 \end{lstlisting}
 
 \begin{samepage}
-The function \texttt{unite} joins the sets
-that contain elements $a$ and $b$
-(the elements have to be in different sets).
-The function first finds the representatives
-of the sets and then connects the smaller
-set to the larger set.
+Hàm \texttt{unite} hợp nhất các tập
+chứa hai phần tử $a$ và $b$
+(hai phần tử phải nằm trong các tập khác nhau).
+Hàm trước hết tìm đại diện của các tập
+rồi nối tập nhỏ hơn vào tập lớn hơn.
 
 \begin{lstlisting}
 void unite(int a, int b) {
@@ -551,42 +541,40 @@ void unite(int a, int b) {
 \end{lstlisting}
 \end{samepage}
 
-The time complexity of the function \texttt{find}
-is $O(\log n)$ assuming that the length of each
-chain is $O(\log n)$.
-In this case, the functions \texttt{same} and \texttt{unite}
-also work in $O(\log n)$ time.
-The function \texttt{unite} makes sure that the
-length of each chain is $O(\log n)$ by connecting
-the smaller set to the larger set.
+Độ phức tạp thời gian của hàm \texttt{find}
+là $O(\log n)$ nếu độ dài của mỗi chuỗi
+là $O(\log n)$.
+Khi đó, các hàm \texttt{same} và \texttt{unite}
+cũng chạy trong thời gian $O(\log n)$.
+Hàm \texttt{unite} bảo đảm độ dài của mỗi chuỗi
+là $O(\log n)$ bằng cách nối tập nhỏ hơn
+vào tập lớn hơn.
 
-\section{Prim's algorithm}
+\section{Thuật toán Prim}
 
 \index{Prim's algorithm}
 
-\key{Prim's algorithm}\footnote{The algorithm is
-named after R. C. Prim who published it in 1957 \cite{pri57}.
-However, the same algorithm was discovered already in 1930
-by V. Jarník.} is an alternative method
-for finding a minimum spanning tree.
-The algorithm first adds an arbitrary node
-to the tree.
-After this, the algorithm always chooses
-a minimum-weight edge that
-adds a new node to the tree.
-Finally, all nodes have been added to the tree
-and a minimum spanning tree has been found.
+\key{Thuật toán Prim}\footnote{Thuật toán được đặt theo tên
+R. C. Prim, người công bố nó vào năm 1957 \cite{pri57}.
+Tuy nhiên, cùng thuật toán này đã được V. Jarník phát hiện từ năm 1930.}
+là một phương pháp khác để tìm cây khung nhỏ nhất.
+Thuật toán trước hết thêm một đỉnh tùy ý vào cây.
+Sau đó, thuật toán luôn chọn
+một cạnh có trọng số nhỏ nhất
+thêm được một đỉnh mới vào cây.
+Cuối cùng, tất cả các đỉnh đã được thêm vào cây
+và ta đã tìm được một cây khung nhỏ nhất.
 
-Prim's algorithm resembles Dijkstra's algorithm.
-The difference is that Dijkstra's algorithm always
-selects an edge whose distance from the starting
-node is minimum, but Prim's algorithm simply selects
-the minimum weight edge that adds a new node to the tree.
+Thuật toán Prim giống thuật toán Dijkstra.
+Điểm khác biệt là thuật toán Dijkstra luôn
+chọn một cạnh có khoảng cách từ đỉnh xuất phát là nhỏ nhất,
+còn thuật toán Prim chỉ đơn giản chọn cạnh trọng số nhỏ nhất
+thêm được một đỉnh mới vào cây.
 
-\subsubsection{Example}
+\subsubsection{Ví dụ}
 
-Let us consider how Prim's algorithm works
-in the following graph:
+Hãy xét cách thuật toán Prim hoạt động
+trên đồ thị sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -608,7 +596,7 @@ in the following graph:
 %\path[draw=red,thick,-,line width=2pt] (5) -- (6);
 \end{tikzpicture}
 \end{center}
-Initially, there are no edges between the nodes:
+Ban đầu, chưa có cạnh nào giữa các đỉnh:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1.5,2) {$1$};
@@ -627,10 +615,10 @@ Initially, there are no edges between the nodes:
 %\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
 \end{tikzpicture}
 \end{center}
-An arbitrary node can be the starting node,
-so let us choose node 1.
-First, we add node 2 that is connected by
-an edge of weight 3:
+Một đỉnh tùy ý có thể làm đỉnh xuất phát,
+nên ta chọn đỉnh 1.
+Trước tiên, ta thêm đỉnh 2, được nối bằng
+một cạnh có trọng số 3:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1.5,2) {$1$};
@@ -650,9 +638,9 @@ an edge of weight 3:
 \end{tikzpicture}
 \end{center}
 
-After this, there are two edges with weight 5,
-so we can add either node 3 or node 5 to the tree.
-Let us add node 3 first:
+Sau đó, có hai cạnh trọng số 5,
+nên ta có thể thêm đỉnh 3 hoặc đỉnh 5 vào cây.
+Hãy thêm đỉnh 3 trước:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1.5,2) {$1$};
@@ -673,7 +661,7 @@ Let us add node 3 first:
 \end{center}
 
 \begin{samepage}
-The process continues until all nodes have been included in the tree:
+Quá trình tiếp tục cho tới khi tất cả các đỉnh đã được đưa vào cây:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1.5,2) {$1$};
@@ -694,19 +682,19 @@ The process continues until all nodes have been included in the tree:
 \end{center}
 \end{samepage}
 
-\subsubsection{Implementation}
+\subsubsection{Cài đặt}
 
-Like Dijkstra's algorithm, Prim's algorithm can be
-efficiently implemented using a priority queue.
-The priority queue should contain all nodes
-that can be connected to the current component using
-a single edge, in increasing order of the weights
-of the corresponding edges.
+Giống thuật toán Dijkstra, thuật toán Prim có thể được
+cài đặt hiệu quả bằng hàng đợi ưu tiên.
+Hàng đợi ưu tiên nên chứa tất cả các đỉnh
+có thể được nối với thành phần hiện tại bằng
+một cạnh, theo thứ tự tăng dần của trọng số
+của các cạnh tương ứng.
 
-The time complexity of Prim's algorithm is
-$O(n + m \log m)$ that equals the time complexity
-of Dijkstra's algorithm.
-In practice, Prim's and Kruskal's algorithms
-are both efficient, and the choice of the algorithm
-is a matter of taste.
-Still, most competitive programmers use Kruskal's algorithm.
+Độ phức tạp thời gian của thuật toán Prim là
+$O(n + m \log m)$, bằng với độ phức tạp thời gian
+của thuật toán Dijkstra.
+Trong thực tế, cả thuật toán Prim và Kruskal
+đều hiệu quả, và việc chọn thuật toán nào
+là vấn đề sở thích.
+Dù vậy, hầu hết lập trình viên thi đấu sử dụng thuật toán Kruskal.

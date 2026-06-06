@@ -1,259 +1,259 @@
-\chapter{Probability}
+\chapter{Xác suất}
 
 \index{probability}
 
-A \key{probability} is a real number between $0$ and $1$
-that indicates how probable an event is.
-If an event is certain to happen,
-its probability is 1,
-and if an event is impossible,
-its probability is 0.
-The probability of an event is denoted $P(\cdots)$
-where the three dots describe the event.
+Một \key{xác suất} là một số thực nằm giữa $0$ và $1$
+cho biết một sự kiện có khả năng xảy ra đến mức nào.
+Nếu một sự kiện chắc chắn xảy ra,
+xác suất của nó là 1,
+và nếu một sự kiện không thể xảy ra,
+xác suất của nó là 0.
+Xác suất của một sự kiện được ký hiệu là $P(\cdots)$,
+trong đó ba dấu chấm mô tả sự kiện.
 
-For example, when throwing a dice,
-the outcome is an integer between $1$ and $6$,
-and the probability of each outcome is $1/6$.
-For example, we can calculate the following probabilities:
+Ví dụ, khi gieo một con xúc xắc,
+kết quả là một số nguyên từ $1$ đến $6$,
+và xác suất của mỗi kết quả là $1/6$.
+Chẳng hạn, ta có thể tính các xác suất sau:
 
 \begin{itemize}[noitemsep]
-\item $P(\textrm{''the outcome is 4''})=1/6$
-\item $P(\textrm{''the outcome is not 6''})=5/6$
-\item $P(\textrm{''the outcome is even''})=1/2$
+\item $P(\textrm{''kết quả là 4''})=1/6$
+\item $P(\textrm{''kết quả không phải là 6''})=5/6$
+\item $P(\textrm{''kết quả là số chẵn''})=1/2$
 \end{itemize}
 
-\section{Calculation}
+\section{Tính toán}
 
-To calculate the probability of an event,
-we can either use combinatorics
-or simulate the process that generates the event.
-As an example, let us calculate the probability
-of drawing three cards with the same value
-from a shuffled deck of cards
-(for example, $\spadesuit 8$, $\clubsuit 8$ and $\diamondsuit 8$).
+Để tính xác suất của một sự kiện,
+ta có thể dùng tổ hợp
+hoặc mô phỏng quá trình sinh ra sự kiện đó.
+Làm ví dụ, hãy tính xác suất
+rút được ba lá bài có cùng giá trị
+từ một bộ bài đã xáo
+(ví dụ, $\spadesuit 8$, $\clubsuit 8$ và $\diamondsuit 8$).
 
-\subsubsection*{Method 1}
+\subsubsection*{Cách 1}
 
-We can calculate the probability using the formula
+Ta có thể tính xác suất bằng công thức
 
-\[\frac{\textrm{number of desired outcomes}}{\textrm{total number of outcomes}}.\]
+\[\frac{\textrm{số kết quả mong muốn}}{\textrm{tổng số kết quả}}.\]
 
-In this problem, the desired outcomes are those
-in which the value of each card is the same.
-There are $13 {4 \choose 3}$ such outcomes,
-because there are $13$ possibilities for the
-value of the cards and ${4 \choose 3}$ ways to
-choose $3$ suits from $4$ possible suits.
+Trong bài toán này, các kết quả mong muốn là những kết quả
+mà giá trị của mỗi lá bài đều giống nhau.
+Có $13 {4 \choose 3}$ kết quả như vậy,
+vì có $13$ khả năng cho
+giá trị của các lá bài và ${4 \choose 3}$ cách
+chọn $3$ chất từ $4$ chất có thể.
 
-There are a total of ${52 \choose 3}$ outcomes,
-because we choose 3 cards from 52 cards.
-Thus, the probability of the event is
+Có tổng cộng ${52 \choose 3}$ kết quả,
+vì ta chọn 3 lá từ 52 lá.
+Do đó, xác suất của sự kiện là
 
 \[\frac{13 {4 \choose 3}}{{52 \choose 3}} = \frac{1}{425}.\]
 
-\subsubsection*{Method 2}
+\subsubsection*{Cách 2}
 
-Another way to calculate the probability is
-to simulate the process that generates the event.
-In this example, we draw three cards, so the process
-consists of three steps.
-We require that each step of the process is successful.
+Một cách khác để tính xác suất là
+mô phỏng quá trình sinh ra sự kiện.
+Trong ví dụ này, ta rút ba lá bài, nên quá trình
+gồm ba bước.
+Ta cần mỗi bước của quá trình đều thành công.
 
-Drawing the first card certainly succeeds,
-because there are no restrictions.
-The second step succeeds with probability $3/51$,
-because there are 51 cards left and 3 of them
-have the same value as the first card.
-In a similar way, the third step succeeds with probability $2/50$.
+Việc rút lá đầu tiên chắc chắn thành công,
+vì không có ràng buộc nào.
+Bước thứ hai thành công với xác suất $3/51$,
+vì còn 51 lá bài và 3 lá trong số đó
+có cùng giá trị với lá đầu tiên.
+Tương tự, bước thứ ba thành công với xác suất $2/50$.
 
-The probability that the entire process succeeds is
+Xác suất để toàn bộ quá trình thành công là
 
 \[1 \cdot \frac{3}{51} \cdot \frac{2}{50} = \frac{1}{425}.\]
 
-\section{Events}
+\section{Sự kiện}
 
-An event in probability theory can be represented as a set
+Một sự kiện trong lý thuyết xác suất có thể được biểu diễn bằng một tập
 \[A \subset X,\]
-where $X$ contains all possible outcomes
-and $A$ is a subset of outcomes.
-For example, when drawing a dice, the outcomes are
+trong đó $X$ chứa tất cả các kết quả có thể
+và $A$ là một tập con các kết quả.
+Ví dụ, khi gieo một con xúc xắc, các kết quả là
 \[X = \{1,2,3,4,5,6\}.\]
-Now, for example, the event ''the outcome is even''
-corresponds to the set
+Bây giờ, chẳng hạn, sự kiện ''kết quả là số chẵn''
+tương ứng với tập
 \[A = \{2,4,6\}.\]
 
-Each outcome $x$ is assigned a probability $p(x)$.
-Then, the probability $P(A)$ of an event
-$A$ can be calculated as a sum
-of probabilities of outcomes using the formula
+Mỗi kết quả $x$ được gán một xác suất $p(x)$.
+Khi đó, xác suất $P(A)$ của một sự kiện
+$A$ có thể được tính bằng tổng
+xác suất của các kết quả theo công thức
 \[P(A) = \sum_{x \in A} p(x).\]
-For example, when throwing a dice,
-$p(x)=1/6$ for each outcome $x$,
-so the probability of the event
-''the outcome is even'' is
+Ví dụ, khi gieo một con xúc xắc,
+$p(x)=1/6$ với mỗi kết quả $x$,
+nên xác suất của sự kiện
+''kết quả là số chẵn'' là
 \[p(2)+p(4)+p(6)=1/2.\]
 
-The total probability of the outcomes in $X$ must
-be 1, i.e., $P(X)=1$.
+Tổng xác suất của các kết quả trong $X$ phải
+bằng 1, tức là $P(X)=1$.
 
-Since the events in probability theory are sets,
-we can manipulate them using standard set operations:
+Vì các sự kiện trong lý thuyết xác suất là các tập,
+ta có thể xử lý chúng bằng các phép toán tập hợp chuẩn:
 
 \begin{itemize}
-\item The \key{complement} $\bar A$ means
-''$A$ does not happen''.
-For example, when throwing a dice, 
-the complement of $A=\{2,4,6\}$ is
+\item \key{Phần bù} $\bar A$ nghĩa là
+''$A$ không xảy ra''.
+Ví dụ, khi gieo một con xúc xắc,
+phần bù của $A=\{2,4,6\}$ là
 $\bar A = \{1,3,5\}$.
-\item The \key{union} $A \cup B$ means
-''$A$ or $B$ happen''.
-For example, the union of
+\item \key{Hợp} $A \cup B$ nghĩa là
+''$A$ hoặc $B$ xảy ra''.
+Ví dụ, hợp của
 $A=\{2,5\}$
-and $B=\{4,5,6\}$ is
+và $B=\{4,5,6\}$ là
 $A \cup B = \{2,4,5,6\}$.
-\item The \key{intersection} $A \cap B$ means
-''$A$ and $B$ happen''.
-For example, the intersection of
-$A=\{2,5\}$ and $B=\{4,5,6\}$ is
+\item \key{Giao} $A \cap B$ nghĩa là
+''$A$ và $B$ cùng xảy ra''.
+Ví dụ, giao của
+$A=\{2,5\}$ và $B=\{4,5,6\}$ là
 $A \cap B = \{5\}$.
 \end{itemize}
 
-\subsubsection{Complement}
+\subsubsection{Phần bù}
 
-The probability of the complement
-$\bar A$ is calculated using the formula
+Xác suất của phần bù
+$\bar A$ được tính bằng công thức
 \[P(\bar A)=1-P(A).\]
 
-Sometimes, we can solve a problem easily
-using complements by solving the opposite problem.
-For example, the probability of getting
-at least one six when throwing a dice ten times is
+Đôi khi, ta có thể giải một bài toán dễ dàng
+bằng phần bù, tức là giải bài toán đối ngược.
+Ví dụ, xác suất nhận được
+ít nhất một mặt sáu khi gieo xúc xắc mười lần là
 \[1-(5/6)^{10}.\]
 
-Here $5/6$ is the probability that the outcome
-of a single throw is not six, and
-$(5/6)^{10}$ is the probability that none of
-the ten throws is a six.
-The complement of this is the answer to the problem.
+Ở đây $5/6$ là xác suất để kết quả
+của một lần gieo không phải là sáu, và
+$(5/6)^{10}$ là xác suất để không lần nào trong
+mười lần gieo ra mặt sáu.
+Phần bù của sự kiện này chính là đáp án của bài toán.
 
-\subsubsection{Union}
+\subsubsection{Hợp}
 
-The probability of the union $A \cup B$
-is calculated using the formula
+Xác suất của hợp $A \cup B$
+được tính bằng công thức
 \[P(A \cup B)=P(A)+P(B)-P(A \cap B).\]
-For example, when throwing a dice,
-the union of the events
-\[A=\textrm{''the outcome is even''}\]
-and
-\[B=\textrm{''the outcome is less than 4''}\]
-is
-\[A \cup B=\textrm{''the outcome is even or less than 4''},\]
-and its probability is
+Ví dụ, khi gieo một con xúc xắc,
+hợp của các sự kiện
+\[A=\textrm{''kết quả là số chẵn''}\]
+và
+\[B=\textrm{''kết quả nhỏ hơn 4''}\]
+là
+\[A \cup B=\textrm{''kết quả là số chẵn hoặc nhỏ hơn 4''},\]
+và xác suất của nó là
 \[P(A \cup B) = P(A)+P(B)-P(A \cap B)=1/2+1/2-1/6=5/6.\]
 
-If the events $A$ and $B$ are \key{disjoint}, i.e.,
-$A \cap B$ is empty,
-the probability of the event $A \cup B$ is simply
+Nếu các sự kiện $A$ và $B$ \key{rời nhau}, tức là
+$A \cap B$ rỗng,
+xác suất của sự kiện $A \cup B$ đơn giản là
 
 \[P(A \cup B)=P(A)+P(B).\]
 
-\subsubsection{Conditional probability}
+\subsubsection{Xác suất có điều kiện}
 
 \index{conditional probability}
 
-The \key{conditional probability}
+\key{Xác suất có điều kiện}
 \[P(A | B) = \frac{P(A \cap B)}{P(B)}\]
-is the probability of $A$
-assuming that $B$ happens.
-Hence, when calculating the
-probability of $A$, we only consider the outcomes
-that also belong to $B$.
+là xác suất của $A$
+với giả thiết rằng $B$ xảy ra.
+Vì vậy, khi tính
+xác suất của $A$, ta chỉ xét các kết quả
+cũng thuộc về $B$.
 
-Using the previous sets,
+Với các tập ở trên,
 \[P(A | B)= 1/3,\]
-because the outcomes of $B$ are
-$\{1,2,3\}$, and one of them is even.
-This is the probability of an even outcome
-if we know that the outcome is between $1 \ldots 3$.
+vì các kết quả của $B$ là
+$\{1,2,3\}$, và một trong số chúng là số chẵn.
+Đây là xác suất để kết quả là số chẵn
+nếu ta biết rằng kết quả nằm trong khoảng $1 \ldots 3$.
 
-\subsubsection{Intersection}
+\subsubsection{Giao}
 
 \index{independence}
 
-Using conditional probability,
-the probability of the intersection
-$A \cap B$ can be calculated using the formula
+Dùng xác suất có điều kiện,
+xác suất của giao
+$A \cap B$ có thể được tính bằng công thức
 \[P(A \cap B)=P(A)P(B|A).\]
-Events $A$ and $B$ are \key{independent} if
-\[P(A|B)=P(A) \hspace{10px}\textrm{and}\hspace{10px} P(B|A)=P(B),\]
-which means that the fact that $B$ happens does not
-change the probability of $A$, and vice versa.
-In this case, the probability of the intersection is
+Các sự kiện $A$ và $B$ là \key{độc lập} nếu
+\[P(A|B)=P(A) \hspace{10px}\textrm{và}\hspace{10px} P(B|A)=P(B),\]
+nghĩa là việc $B$ xảy ra không
+làm thay đổi xác suất của $A$, và ngược lại.
+Trong trường hợp này, xác suất của giao là
 \[P(A \cap B)=P(A)P(B).\]
-For example, when drawing a card from a deck, the events
-\[A = \textrm{''the suit is clubs''}\]
-and
-\[B = \textrm{''the value is four''}\]
-are independent. Hence the event
-\[A \cap B = \textrm{''the card is the four of clubs''}\]
-happens with probability
+Ví dụ, khi rút một lá bài từ bộ bài, các sự kiện
+\[A = \textrm{''chất là chuồn''}\]
+và
+\[B = \textrm{''giá trị là bốn''}\]
+là độc lập. Do đó sự kiện
+\[A \cap B = \textrm{''lá bài là bốn chuồn''}\]
+xảy ra với xác suất
 \[P(A \cap B)=P(A)P(B)=1/4 \cdot 1/13 = 1/52.\]
 
-\section{Random variables}
+\section{Biến ngẫu nhiên}
 
 \index{random variable}
 
-A \key{random variable} is a value that is generated
-by a random process.
-For example, when throwing two dice,
-a possible random variable is
-\[X=\textrm{''the sum of the outcomes''}.\]
-For example, if the outcomes are $[4,6]$
-(meaning that we first throw a four and then a six),
-then the value of $X$ is 10.
+Một \key{biến ngẫu nhiên} là một giá trị được sinh ra
+bởi một quá trình ngẫu nhiên.
+Ví dụ, khi gieo hai con xúc xắc,
+một biến ngẫu nhiên có thể là
+\[X=\textrm{''tổng của các kết quả''}.\]
+Chẳng hạn, nếu các kết quả là $[4,6]$
+(nghĩa là ta gieo được bốn trước rồi sáu sau),
+thì giá trị của $X$ là 10.
 
-We denote $P(X=x)$ the probability that
-the value of a random variable $X$ is $x$.
-For example, when throwing two dice,
+Ta ký hiệu $P(X=x)$ là xác suất để
+giá trị của biến ngẫu nhiên $X$ là $x$.
+Ví dụ, khi gieo hai con xúc xắc,
 $P(X=10)=3/36$,
-because the total number of outcomes is 36
-and there are three possible ways to obtain
-the sum 10: $[4,6]$, $[5,5]$ and $[6,4]$.
+vì tổng số kết quả là 36
+và có ba cách có thể để nhận được
+tổng 10: $[4,6]$, $[5,5]$ và $[6,4]$.
 
-\subsubsection{Expected value}
+\subsubsection{Giá trị kỳ vọng}
 
 \index{expected value}
 
-The \key{expected value} $E[X]$ indicates the
-average value of a random variable $X$.
-The expected value can be calculated as the sum
+\key{Giá trị kỳ vọng} $E[X]$ biểu thị
+giá trị trung bình của một biến ngẫu nhiên $X$.
+Giá trị kỳ vọng có thể được tính bằng tổng
 \[\sum_x P(X=x)x,\]
-where $x$ goes through all possible values of $X$.
+trong đó $x$ chạy qua mọi giá trị có thể của $X$.
 
-For example, when throwing a dice,
-the expected outcome is
+Ví dụ, khi gieo một con xúc xắc,
+kết quả kỳ vọng là
 \[1/6 \cdot 1 + 1/6 \cdot 2 + 1/6 \cdot 3 + 1/6 \cdot 4 + 1/6 \cdot 5 + 1/6 \cdot 6 = 7/2.\]
 
-A useful property of expected values is \key{linearity}.
-It means that the sum
+Một tính chất hữu ích của giá trị kỳ vọng là \key{tính tuyến tính}.
+Điều này nghĩa là tổng
 $E[X_1+X_2+\cdots+X_n]$
-always equals the sum
+luôn bằng tổng
 $E[X_1]+E[X_2]+\cdots+E[X_n]$.
-This formula holds even if random variables
-depend on each other.
+Công thức này vẫn đúng ngay cả khi các biến ngẫu nhiên
+phụ thuộc lẫn nhau.
 
-For example, when throwing two dice,
-the expected sum is
+Ví dụ, khi gieo hai con xúc xắc,
+tổng kỳ vọng là
 \[E[X_1+X_2]=E[X_1]+E[X_2]=7/2+7/2=7.\]
 
-Let us now consider a problem where
-$n$ balls are randomly placed in $n$ boxes,
-and our task is to calculate the expected
-number of empty boxes.
-Each ball has an equal probability to
-be placed in any of the boxes.
-For example, if $n=2$, the possibilities
-are as follows:
+Hãy xét một bài toán trong đó
+$n$ quả bóng được đặt ngẫu nhiên vào $n$ hộp,
+và nhiệm vụ của ta là tính
+số hộp rỗng kỳ vọng.
+Mỗi quả bóng có xác suất như nhau để
+được đặt vào bất kỳ hộp nào.
+Ví dụ, nếu $n=2$, các khả năng
+như sau:
 \begin{center}
 \begin{tikzpicture}
 \draw (0,0) rectangle (1,1);
@@ -275,27 +275,27 @@ are as follows:
 \draw[fill=red] (10.95,0.2) circle (0.1);
 \end{tikzpicture}
 \end{center}
-In this case, the expected number of
-empty boxes is
+Trong trường hợp này, số
+hộp rỗng kỳ vọng là
 \[\frac{0+0+1+1}{4} = \frac{1}{2}.\]
-In the general case, the probability that a
-single box is empty is
+Trong trường hợp tổng quát, xác suất để
+một hộp cụ thể rỗng là
 \[\Big(\frac{n-1}{n}\Big)^n,\]
-because no ball should be placed in it.
-Hence, using linearity, the expected number of
-empty boxes is
+vì không quả bóng nào được đặt vào hộp đó.
+Do đó, dùng tính tuyến tính, số
+hộp rỗng kỳ vọng là
 \[n \cdot \Big(\frac{n-1}{n}\Big)^n.\]
 
-\subsubsection{Distributions}
+\subsubsection{Phân phối}
 
 \index{distribution}
 
-The \key{distribution} of a random variable $X$
-shows the probability of each value that
-$X$ may have.
-The distribution consists of values $P(X=x)$.
-For example, when throwing two dice,
-the distribution for their sum is:
+\key{Phân phối} của một biến ngẫu nhiên $X$
+cho biết xác suất của mỗi giá trị mà
+$X$ có thể nhận.
+Phân phối gồm các giá trị $P(X=x)$.
+Ví dụ, khi gieo hai con xúc xắc,
+phân phối của tổng hai kết quả là:
 \begin{center}
 \small {
 \begin{tabular}{r|rrrrrrrrrrrrr}
@@ -306,80 +306,80 @@ $P(X=x)$ & $1/36$ & $2/36$ & $3/36$ & $4/36$ & $5/36$ & $6/36$ & $5/36$ & $4/36$
 \end{center}
 
 \index{uniform distribution}
-In a \key{uniform distribution},
-the random variable $X$ has $n$ possible
-values $a,a+1,\ldots,b$ and the probability of each value is $1/n$.
-For example, when throwing a dice,
-$a=1$, $b=6$ and $P(X=x)=1/6$ for each value $x$.
+Trong một \key{phân phối đều},
+biến ngẫu nhiên $X$ có $n$ giá trị có thể
+$a,a+1,\ldots,b$ và xác suất của mỗi giá trị là $1/n$.
+Ví dụ, khi gieo một con xúc xắc,
+$a=1$, $b=6$ và $P(X=x)=1/6$ với mỗi giá trị $x$.
 
-The expected value of $X$ in a uniform distribution is
+Giá trị kỳ vọng của $X$ trong phân phối đều là
 \[E[X] = \frac{a+b}{2}.\]
 
 \index{binomial distribution}
-In a \key{binomial distribution}, $n$ attempts
-are made
-and the probability that a single attempt succeeds
-is $p$.
-The random variable $X$ counts the number of
-successful attempts,
-and the probability of a value $x$ is
+Trong một \key{phân phối nhị thức}, có $n$ lần thử
+được thực hiện
+và xác suất để một lần thử thành công
+là $p$.
+Biến ngẫu nhiên $X$ đếm số
+lần thử thành công,
+và xác suất của một giá trị $x$ là
 \[P(X=x)=p^x (1-p)^{n-x} {n \choose x},\]
-where $p^x$ and $(1-p)^{n-x}$ correspond to
-successful and unsuccessful attemps,
-and ${n \choose x}$ is the number of ways
-we can choose the order of the attempts.
+trong đó $p^x$ và $(1-p)^{n-x}$ tương ứng với
+các lần thử thành công và không thành công,
+và ${n \choose x}$ là số cách
+ta có thể chọn thứ tự các lần thử.
 
-For example, when throwing a dice ten times,
-the probability of throwing a six exactly
-three times is $(1/6)^3 (5/6)^7 {10 \choose 3}$.
+Ví dụ, khi gieo một con xúc xắc mười lần,
+xác suất gieo được mặt sáu đúng
+ba lần là $(1/6)^3 (5/6)^7 {10 \choose 3}$.
 
-The expected value of $X$ in a binomial distribution is
+Giá trị kỳ vọng của $X$ trong phân phối nhị thức là
 \[E[X] = pn.\]
 
 \index{geometric distribution}
-In a \key{geometric distribution},
-the probability that an attempt succeeds is $p$,
-and we continue until the first success happens.
-The random variable $X$ counts the number
-of attempts needed, and the probability of
-a value $x$ is
+Trong một \key{phân phối hình học},
+xác suất để một lần thử thành công là $p$,
+và ta tiếp tục cho đến khi thành công đầu tiên xảy ra.
+Biến ngẫu nhiên $X$ đếm số
+lần thử cần thiết, và xác suất của
+một giá trị $x$ là
 \[P(X=x)=(1-p)^{x-1} p,\]
-where $(1-p)^{x-1}$ corresponds to the unsuccessful attemps
-and $p$ corresponds to the first successful attempt.
+trong đó $(1-p)^{x-1}$ tương ứng với các lần thử không thành công
+và $p$ tương ứng với lần thử thành công đầu tiên.
 
-For example, if we throw a dice until we throw a six,
-the probability that the number of throws
-is exactly 4 is $(5/6)^3 1/6$.
+Ví dụ, nếu ta gieo xúc xắc cho đến khi ra mặt sáu,
+xác suất để số lần gieo
+đúng bằng 4 là $(5/6)^3 1/6$.
 
-The expected value of $X$ in a geometric distribution is
+Giá trị kỳ vọng của $X$ trong phân phối hình học là
 \[E[X]=\frac{1}{p}.\]
 
-\section{Markov chains}
+\section{Xích Markov}
 
 \index{Markov chain}
 
-A \key{Markov chain}
+\key{Xích Markov} (Markov chain)
 % \footnote{A. A. Markov (1856--1922)
 % was a Russian mathematician.}
-is a random process
-that consists of states and transitions between them.
-For each state, we know the probabilities
-for moving to other states.
-A Markov chain can be represented as a graph
-whose nodes are states and edges are transitions.
+là một quá trình ngẫu nhiên
+gồm các trạng thái và các chuyển tiếp giữa chúng.
+Với mỗi trạng thái, ta biết các xác suất
+để chuyển sang những trạng thái khác.
+Một xích Markov có thể được biểu diễn bằng một đồ thị
+trong đó các đỉnh là trạng thái và các cạnh là chuyển tiếp.
 
-As an example, consider a problem
-where we are in floor 1 in an $n$ floor building.
-At each step, we randomly walk either one floor
-up or one floor down, except that we always
-walk one floor up from floor 1 and one floor down
-from floor $n$.
-What is the probability of being in floor $m$
-after $k$ steps?
+Làm ví dụ, xét một bài toán
+trong đó ta đang ở tầng 1 của một tòa nhà có $n$ tầng.
+Ở mỗi bước, ta đi ngẫu nhiên lên một tầng
+hoặc xuống một tầng, ngoại trừ việc ta luôn
+đi lên một tầng từ tầng 1 và đi xuống một tầng
+từ tầng $n$.
+Xác suất để ta ở tầng $m$
+sau $k$ bước là bao nhiêu?
 
-In this problem, each floor of the building
-corresponds to a state in a Markov chain.
-For example, if $n=5$, the graph is as follows:
+Trong bài toán này, mỗi tầng của tòa nhà
+tương ứng với một trạng thái trong xích Markov.
+Ví dụ, nếu $n=5$, đồ thị như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -403,32 +403,32 @@ For example, if $n=5$, the graph is as follows:
 \end{tikzpicture}
 \end{center}
 
-The probability distribution
-of a Markov chain is a vector
-$[p_1,p_2,\ldots,p_n]$, where $p_k$ is the
-probability that the current state is $k$.
-The formula $p_1+p_2+\cdots+p_n=1$ always holds.
+Phân phối xác suất
+của một xích Markov là một vector
+$[p_1,p_2,\ldots,p_n]$, trong đó $p_k$ là
+xác suất để trạng thái hiện tại là $k$.
+Công thức $p_1+p_2+\cdots+p_n=1$ luôn đúng.
 
-In the above scenario, the initial distribution is
-$[1,0,0,0,0]$, because we always begin in floor 1.
-The next distribution is $[0,1,0,0,0]$,
-because we can only move from floor 1 to floor 2.
-After this, we can either move one floor up
-or one floor down, so the next distribution is
-$[1/2,0,1/2,0,0]$, and so on.
+Trong tình huống trên, phân phối ban đầu là
+$[1,0,0,0,0]$, vì ta luôn bắt đầu ở tầng 1.
+Phân phối tiếp theo là $[0,1,0,0,0]$,
+vì ta chỉ có thể đi từ tầng 1 lên tầng 2.
+Sau đó, ta có thể đi lên một tầng
+hoặc xuống một tầng, nên phân phối tiếp theo là
+$[1/2,0,1/2,0,0]$, v.v.
 
-An efficient way to simulate the walk in
-a Markov chain is to use dynamic programming.
-The idea is to maintain the probability distribution,
-and at each step go through all possibilities
-how we can move.
-Using this method, we can simulate
-a walk of $m$ steps in $O(n^2 m)$ time.
+Một cách hiệu quả để mô phỏng bước đi trong
+xích Markov là dùng quy hoạch động.
+Ý tưởng là duy trì phân phối xác suất,
+và ở mỗi bước duyệt qua mọi khả năng
+ta có thể di chuyển.
+Dùng phương pháp này, ta có thể mô phỏng
+một bước đi dài $m$ bước trong thời gian $O(n^2 m)$.
 
-The transitions of a Markov chain can also be
-represented as a matrix that updates the
-probability distribution.
-In the above scenario, the matrix is
+Các chuyển tiếp của xích Markov cũng có thể được
+biểu diễn bằng một ma trận cập nhật
+phân phối xác suất.
+Trong tình huống trên, ma trận là
 
 \[ 
  \begin{bmatrix}
@@ -440,11 +440,11 @@ In the above scenario, the matrix is
  \end{bmatrix}.
 \]
 
-When we multiply a probability distribution by this matrix,
-we get the new distribution after moving one step.
-For example, we can move from the distribution
-$[1,0,0,0,0]$ to the distribution
-$[0,1,0,0,0]$ as follows:
+Khi nhân một phân phối xác suất với ma trận này,
+ta nhận được phân phối mới sau khi đi một bước.
+Ví dụ, ta có thể chuyển từ phân phối
+$[1,0,0,0,0]$ sang phân phối
+$[0,1,0,0,0]$ như sau:
 
 \[ 
  \begin{bmatrix}
@@ -471,122 +471,121 @@ $[0,1,0,0,0]$ as follows:
  \end{bmatrix}.
 \]
 
-By calculating matrix powers efficiently,
-we can calculate the distribution after $m$ steps
-in $O(n^3 \log m)$ time.
+Bằng cách tính lũy thừa ma trận hiệu quả,
+ta có thể tính phân phối sau $m$ bước
+trong thời gian $O(n^3 \log m)$.
 
-\section{Randomized algorithms}
+\section{Thuật toán ngẫu nhiên}
 
 \index{randomized algorithm}
 
-Sometimes we can use randomness for solving a problem,
-even if the problem is not related to probabilities.
-A \key{randomized algorithm} is an algorithm that
-is based on randomness.
+Đôi khi ta có thể dùng tính ngẫu nhiên để giải một bài toán,
+ngay cả khi bài toán không liên quan đến xác suất.
+Một \key{thuật toán ngẫu nhiên} là một thuật toán
+dựa trên ngẫu nhiên.
 
 \index{Monte Carlo algorithm}
 
-A \key{Monte Carlo algorithm} is a randomized algorithm
-that may sometimes give a wrong answer.
-For such an algorithm to be useful,
-the probability of a wrong answer should be small.
+Một \key{thuật toán Monte Carlo} là một thuật toán ngẫu nhiên
+đôi khi có thể đưa ra đáp án sai.
+Để thuật toán như vậy hữu ích,
+xác suất cho đáp án sai cần nhỏ.
 
 \index{Las Vegas algorithm}
 
-A \key{Las Vegas algorithm} is a randomized algorithm
-that always gives the correct answer,
-but its running time varies randomly.
-The goal is to design an algorithm that is
-efficient with high probability.
+Một \key{thuật toán Las Vegas} là một thuật toán ngẫu nhiên
+luôn đưa ra đáp án đúng,
+nhưng thời gian chạy thay đổi ngẫu nhiên.
+Mục tiêu là thiết kế một thuật toán
+hiệu quả với xác suất cao.
 
-Next we will go through three example problems that
-can be solved using randomness.
+Tiếp theo, ta sẽ xem ba bài toán ví dụ
+có thể được giải bằng ngẫu nhiên.
 
-\subsubsection{Order statistics}
+\subsubsection{Thống kê thứ tự}
 
 \index{order statistic}
 
-The $kth$ \key{order statistic} of an array
-is the element at position $k$ after sorting
-the array in increasing order.
-It is easy to calculate any order statistic
-in $O(n \log n)$ time by first sorting the array,
-but is it really needed to sort the entire array
-just to find one element?
+Thống kê thứ tự (order statistic) thứ $k$ của một mảng
+là phần tử ở vị trí $k$ sau khi sắp xếp
+mảng theo thứ tự tăng dần.
+Ta có thể dễ dàng tính bất kỳ thống kê thứ tự nào
+trong thời gian $O(n \log n)$ bằng cách sắp xếp mảng trước,
+nhưng liệu có thật sự cần sắp xếp toàn bộ mảng
+chỉ để tìm một phần tử?
 
-It turns out that we can find order statistics
-using a randomized algorithm without sorting the array.
-The algorithm, called \key{quickselect}\footnote{In 1961,
-C. A. R. Hoare published two algorithms that
-are efficient on average: \index{quicksort} \index{quickselect}
-\key{quicksort} \cite{hoa61a} for sorting arrays and
-\key{quickselect} \cite{hoa61b} for finding order statistics.}, is a Las Vegas algorithm:
-its running time is usually $O(n)$
-but $O(n^2)$ in the worst case.
+Hóa ra ta có thể tìm thống kê thứ tự
+bằng một thuật toán ngẫu nhiên mà không cần sắp xếp mảng.
+Thuật toán, gọi là \key{quickselect}\footnote{Năm 1961,
+C. A. R. Hoare công bố hai thuật toán
+hiệu quả trung bình: \index{quicksort} \index{quickselect}
+\key{quicksort} \cite{hoa61a} để sắp xếp mảng và
+\key{quickselect} \cite{hoa61b} để tìm thống kê thứ tự.}, là một thuật toán Las Vegas:
+thời gian chạy của nó thường là $O(n)$
+nhưng là $O(n^2)$ trong trường hợp xấu nhất.
 
-The algorithm chooses a random element $x$
-of the array, and moves elements smaller than $x$
-to the left part of the array,
-and all other elements to the right part of the array.
-This takes $O(n)$ time when there are $n$ elements.
-Assume that the left part contains $a$ elements
-and the right part contains $b$ elements.
-If $a=k$, element $x$ is the $k$th order statistic.
-Otherwise, if $a>k$, we recursively find the $k$th order
-statistic for the left part,
-and if $a<k$, we recursively find the $r$th order
-statistic for the right part where $r=k-a$.
-The search continues in a similar way, until the element
-has been found.
+Thuật toán chọn một phần tử ngẫu nhiên $x$
+của mảng, rồi chuyển các phần tử nhỏ hơn $x$
+sang phần trái của mảng,
+và tất cả các phần tử còn lại sang phần phải của mảng.
+Việc này mất thời gian $O(n)$ khi có $n$ phần tử.
+Giả sử phần trái chứa $a$ phần tử
+và phần phải chứa $b$ phần tử.
+Nếu $a=k$, phần tử $x$ là thống kê thứ tự thứ $k$.
+Ngược lại, nếu $a>k$, ta đệ quy tìm thống kê thứ tự thứ $k$
+trong phần trái,
+và nếu $a<k$, ta đệ quy tìm thống kê thứ tự thứ $r$
+trong phần phải, trong đó $r=k-a$.
+Việc tìm kiếm tiếp tục tương tự cho đến khi
+tìm được phần tử.
 
-When each element $x$ is randomly chosen,
-the size of the array about halves at each step,
-so the time complexity for
-finding the $k$th order statistic is about
+Khi mỗi phần tử $x$ được chọn ngẫu nhiên,
+kích thước của mảng gần như giảm một nửa ở mỗi bước,
+nên độ phức tạp thời gian để
+tìm thống kê thứ tự thứ $k$ xấp xỉ
 \[n+n/2+n/4+n/8+\cdots < 2n = O(n).\]
 
-The worst case of the algorithm requires still $O(n^2)$ time,
-because it is possible that $x$ is always chosen
-in such a way that it is one of the smallest or largest
-elements in the array and $O(n)$ steps are needed.
-However, the probability for this is so small
-that this never happens in practice.
+Trường hợp xấu nhất của thuật toán vẫn cần thời gian $O(n^2)$,
+vì có thể $x$ luôn được chọn
+sao cho nó là một trong các phần tử nhỏ nhất hoặc lớn nhất
+trong mảng và cần $O(n)$ bước.
+Tuy nhiên, xác suất để điều này xảy ra nhỏ đến mức
+trong thực tế gần như không gặp.
 
-\subsubsection{Verifying matrix multiplication}
+\subsubsection{Kiểm chứng phép nhân ma trận}
 
 \index{matrix multiplication}
 
-Our next problem is to \emph{verify}
-if $AB=C$ holds when $A$, $B$ and $C$
-are matrices of size $n \times n$.
-Of course, we can solve the problem
-by calculating the product $AB$ again
-(in $O(n^3)$ time using the basic algorithm),
-but one could hope that verifying the
-answer would by easier than to calculate it from scratch.
+Bài toán tiếp theo là \emph{kiểm chứng}
+xem $AB=C$ có đúng hay không khi $A$, $B$ và $C$
+là các ma trận kích thước $n \times n$.
+Dĩ nhiên, ta có thể giải bài toán
+bằng cách tính lại tích $AB$
+(trong thời gian $O(n^3)$ bằng thuật toán cơ bản),
+nhưng ta có thể hy vọng rằng kiểm chứng
+đáp án sẽ dễ hơn tính lại từ đầu.
 
-It turns out that we can solve the problem
-using a Monte Carlo algorithm\footnote{R. M. Freivalds published
-this algorithm in 1977 \cite{fre77}, and it is sometimes
-called \index{Freivalds' algoritm} \key{Freivalds' algorithm}.} whose
-time complexity is only $O(n^2)$.
-The idea is simple: we choose a random vector
-$X$ of $n$ elements, and calculate the matrices
-$ABX$ and $CX$. If $ABX=CX$, we report that $AB=C$,
-and otherwise we report that $AB \neq C$.
+Hóa ra ta có thể giải bài toán
+bằng một thuật toán Monte Carlo\footnote{R. M. Freivalds công bố
+thuật toán này năm 1977 \cite{fre77}, và đôi khi nó được gọi là
+\index{Freivalds' algoritm} \key{Freivalds' algorithm}.} có
+độ phức tạp thời gian chỉ $O(n^2)$.
+Ý tưởng rất đơn giản: ta chọn một vector ngẫu nhiên
+$X$ gồm $n$ phần tử, rồi tính các ma trận
+$ABX$ và $CX$. Nếu $ABX=CX$, ta báo rằng $AB=C$,
+ngược lại ta báo rằng $AB \neq C$.
 
-The time complexity of the algorithm is
-$O(n^2)$, because we can calculate the matrices
-$ABX$ and $CX$ in $O(n^2)$ time.
-We can calculate the matrix $ABX$ efficiently
-by using the representation $A(BX)$, so only two
-multiplications of $n \times n$ and $n \times 1$
-size matrices are needed.
+Độ phức tạp thời gian của thuật toán là
+$O(n^2)$, vì ta có thể tính các ma trận
+$ABX$ và $CX$ trong thời gian $O(n^2)$.
+Ta có thể tính ma trận $ABX$ hiệu quả
+bằng biểu diễn $A(BX)$, nên chỉ cần hai
+phép nhân ma trận kích thước $n \times n$ và $n \times 1$.
 
-The drawback of the algorithm is
-that there is a small chance that the algorithm
-makes a mistake when it reports that $AB=C$.
-For example, 
+Nhược điểm của thuật toán là
+có một xác suất nhỏ để thuật toán
+mắc lỗi khi báo rằng $AB=C$.
+Ví dụ,
 \[
  \begin{bmatrix}
   6 & 8 \\
@@ -618,22 +617,22 @@ but
   6 \\
  \end{bmatrix}.
 \]
-However, in practice, the probability that the
-algorithm makes a mistake is small,
-and we can decrease the probability by
-verifying the result using multiple random vectors $X$
-before reporting that $AB=C$.
+Tuy nhiên, trong thực tế, xác suất để
+thuật toán mắc lỗi là nhỏ,
+và ta có thể giảm xác suất này bằng cách
+kiểm chứng kết quả với nhiều vector ngẫu nhiên $X$
+trước khi báo rằng $AB=C$.
 
-\subsubsection{Graph coloring}
+\subsubsection{Tô màu đồ thị}
 
 \index{coloring}
 
-Given a graph that contains $n$ nodes and $m$ edges,
-our task is to find a way to color the nodes
-of the graph using two colors so that
-for at least $m/2$ edges, the endpoints 
-have different colors.
-For example, in the graph
+Cho một đồ thị có $n$ đỉnh và $m$ cạnh,
+nhiệm vụ của ta là tìm một cách tô màu các đỉnh
+của đồ thị bằng hai màu sao cho
+với ít nhất $m/2$ cạnh, hai đầu mút
+có màu khác nhau.
+Ví dụ, trong đồ thị
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,3) {$1$};
@@ -651,7 +650,7 @@ For example, in the graph
 \path[draw,thick,-] (4) -- (5);
 \end{tikzpicture}
 \end{center}
-a valid coloring is as follows:
+một cách tô màu hợp lệ như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle, fill=blue!40] (1) at (1,3) {$1$};
@@ -669,21 +668,20 @@ a valid coloring is as follows:
 \path[draw,thick,-] (4) -- (5);
 \end{tikzpicture}
 \end{center}
-The above graph contains 7 edges, and for 5 of them,
-the endpoints have different colors,
-so the coloring is valid.
+Đồ thị trên có 7 cạnh, và với 5 cạnh trong số đó,
+hai đầu mút có màu khác nhau,
+nên cách tô màu là hợp lệ.
 
-The problem can be solved using a Las Vegas algorithm
-that generates random colorings until a valid coloring
-has been found.
-In a random coloring, the color of each node is
-independently chosen so that the probability of
-both colors is $1/2$.
+Bài toán có thể được giải bằng một thuật toán Las Vegas
+sinh các cách tô màu ngẫu nhiên cho đến khi tìm được
+một cách tô màu hợp lệ.
+Trong một cách tô màu ngẫu nhiên, màu của mỗi đỉnh được
+chọn độc lập sao cho xác suất của
+cả hai màu đều là $1/2$.
 
-In a random coloring, the probability that the endpoints
-of a single edge have different colors is $1/2$.
-Hence, the expected number of edges whose endpoints
-have different colors is $m/2$.
-Since it is expected that a random coloring is valid,
-we will quickly find a valid coloring in practice.
-
+Trong một cách tô màu ngẫu nhiên, xác suất để hai đầu mút
+của một cạnh có màu khác nhau là $1/2$.
+Do đó, số cạnh kỳ vọng có hai đầu mút
+khác màu là $m/2$.
+Vì một cách tô màu ngẫu nhiên được kỳ vọng là hợp lệ,
+trong thực tế ta sẽ nhanh chóng tìm được một cách tô màu hợp lệ.

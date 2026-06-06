@@ -1,22 +1,32 @@
-# Competitive Programmer's Handbook
+# Cẩm nang lập trình thi đấu
 
-Competitive Programmer's Handbook is a modern introduction to competitive programming.
-The book discusses programming tricks and algorithm design techniques relevant in competitive programming.
+Đây là bản dịch tiếng Việt đang thực hiện của
+*Competitive Programmer's Handbook* của Antti Laaksonen.
+Sách giới thiệu hiện đại về lập trình thi đấu, bao gồm các kỹ thuật lập trình
+và phương pháp thiết kế thuật toán thường dùng trong các kỳ thi.
+
+## Trạng thái bản dịch
+
+Bản dịch vẫn đang ở giai đoạn đầu. Xem `TRANSLATION.md` để biết phạm vi đã
+dịch và quy ước dịch thuật.
 
 ## CSES Problem Set
 
-The CSES Problem Set contains a collection of competitive programming problems.
-You can practice the techniques presented in the book by solving the problems.
+CSES Problem Set là bộ bài tập lập trình thi đấu. Bạn có thể luyện tập các
+kỹ thuật trong sách bằng cách giải các bài trong bộ bài tập này.
 
 https://cses.fi/problemset/
 
-## License
+## Giấy phép
 
-The license of the book is Creative Commons BY-NC-SA 4.0.
+Sách gốc được phát hành theo giấy phép Creative Commons BY-NC-SA 4.0. Bản dịch
+này giữ nguyên giấy phép đó.
 
-## Other books
+## Các sách liên quan
 
-Guide to Competitive Programming is a printed book, published by Springer, based on Competitive Programmer's Handbook.
-There is also a Russian edition Олимпиадное программирование (Olympiad Programming) and a Korean edition 알고리즘 트레이닝: 프로그래밍 대회 입문 가이드.
+*Guide to Competitive Programming* là sách in do Springer xuất bản, dựa trên
+*Competitive Programmer's Handbook*. Ngoài ra còn có bản tiếng Nga
+Олимпиадное программирование (*Olympiad Programming*) và bản tiếng Hàn
+알고리즘 트레이닝: 프로그래밍 대회 입문 가이드.
 
 https://cses.fi/book/

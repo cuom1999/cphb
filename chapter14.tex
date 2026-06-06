@@ -1,16 +1,16 @@
-\chapter{Tree algorithms}
+\chapter{Thuật toán trên cây}
 
 \index{tree}
 
-A \key{tree} is a connected, acyclic graph
-that consists of $n$ nodes and $n-1$ edges.
-Removing any edge from a tree divides it
-into two components,
-and adding any edge to a tree creates a cycle.
-Moreover, there is always a unique path between any
-two nodes of a tree.
+Một \key{cây} là một đồ thị liên thông, không chu trình
+gồm $n$ đỉnh và $n-1$ cạnh.
+Xóa bất kỳ cạnh nào khỏi một cây sẽ chia nó
+thành hai thành phần,
+và thêm bất kỳ cạnh nào vào một cây sẽ tạo ra một chu trình.
+Hơn nữa, luôn có đúng một đường đi giữa hai đỉnh bất kỳ
+của một cây.
 
-For example, the following tree consists of 8 nodes and 7 edges:
+Ví dụ, cây sau gồm 8 đỉnh và 7 cạnh:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -33,20 +33,18 @@ For example, the following tree consists of 8 nodes and 7 edges:
 
 \index{leaf}
 
-The \key{leaves} of a tree are the nodes
-with degree 1, i.e., with only one neighbor.
-For example, the leaves of the above tree
-are nodes 3, 5, 7 and 8.
+Các \key{lá} của một cây là những đỉnh có bậc 1,
+tức là chỉ có một đỉnh kề.
+Ví dụ, các lá của cây trên là các đỉnh 3, 5, 7 và 8.
 
 \index{root}
 \index{rooted tree}
 
-In a \key{rooted} tree, one of the nodes
-is appointed the \key{root} of the tree,
-and all other nodes are
-placed underneath the root.
-For example, in the following tree,
-node 1 is the root node.
+Trong một cây \key{có gốc}, một trong các đỉnh
+được chọn làm \key{gốc} của cây,
+và tất cả các đỉnh còn lại được đặt bên dưới gốc.
+Ví dụ, trong cây sau,
+đỉnh 1 là đỉnh gốc.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -70,23 +68,23 @@ node 1 is the root node.
 \index{child}
 \index{parent}
 
-In a rooted tree, the \key{children} of a node
-are its lower neighbors, and the \key{parent} of a node
-is its upper neighbor.
-Each node has exactly one parent,
-except for the root that does not have a parent.
-For example, in the above tree,
-the children of node 2 are nodes 5 and 6,
-and its parent is node 1.
+Trong cây có gốc, các \key{con} của một đỉnh
+là những đỉnh kề nằm bên dưới nó, còn \key{cha} của một đỉnh
+là đỉnh kề nằm bên trên nó.
+Mỗi đỉnh có đúng một cha,
+ngoại trừ gốc không có cha.
+Ví dụ, trong cây trên,
+các con của đỉnh 2 là các đỉnh 5 và 6,
+và cha của nó là đỉnh 1.
 
 \index{subtree}
 
-The structure of a rooted tree is \emph{recursive}:
-each node of the tree acts as the root of a \key{subtree}
-that contains the node itself and all nodes
-that are in the subtrees of its children.
-For example, in the above tree, the subtree of node 2
-consists of nodes 2, 5, 6 and 8:
+Cấu trúc của cây có gốc mang tính \emph{đệ quy}:
+mỗi đỉnh của cây đóng vai trò gốc của một \key{cây con}
+chứa chính đỉnh đó và tất cả các đỉnh
+nằm trong các cây con của các con của nó.
+Ví dụ, trong cây trên, cây con của đỉnh 2
+gồm các đỉnh 2, 5, 6 và 8:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (2) at (-2,1) {$2$};
@@ -99,18 +97,18 @@ consists of nodes 2, 5, 6 and 8:
 \end{tikzpicture}
 \end{center}
 
-\section{Tree traversal}
+\section{Duyệt cây}
 
-General graph traversal algorithms
-can be used to traverse the nodes of a tree.
-However, the traversal of a tree is easier to implement than
-that of a general graph, because
-there are no cycles in the tree and it is not
-possible to reach a node from multiple directions.
+Các thuật toán duyệt đồ thị tổng quát
+có thể được dùng để duyệt các đỉnh của một cây.
+Tuy nhiên, việc duyệt cây dễ cài đặt hơn
+duyệt đồ thị tổng quát,
+vì trong cây không có chu trình và không thể
+đi tới một đỉnh từ nhiều hướng khác nhau.
 
-The typical way to traverse a tree is to start
-a depth-first search at an arbitrary node.
-The following recursive function can be used:
+Cách thông thường để duyệt một cây là bắt đầu
+một lượt tìm kiếm theo chiều sâu từ một đỉnh tùy ý.
+Ta có thể dùng hàm đệ quy sau:
 
 \begin{lstlisting}
 void dfs(int s, int e) {
@@ -121,39 +119,39 @@ void dfs(int s, int e) {
 }
 \end{lstlisting}
 
-The function is given two parameters: the current node $s$
-and the previous node $e$.
-The purpose of the parameter $e$ is to make sure
-that the search only moves to nodes
-that have not been visited yet.
+Hàm nhận hai tham số: đỉnh hiện tại $s$
+và đỉnh trước đó $e$.
+Mục đích của tham số $e$ là bảo đảm
+tìm kiếm chỉ đi tới những đỉnh
+chưa được thăm.
 
-The following function call starts the search
-at node $x$:
+Lời gọi hàm sau bắt đầu tìm kiếm
+tại đỉnh $x$:
 
 \begin{lstlisting}
 dfs(x, 0);
 \end{lstlisting}
 
-In the first call $e=0$, because there is no
-previous node, and it is allowed
-to proceed to any direction in the tree.
+Trong lời gọi đầu tiên $e=0$, vì không có
+đỉnh trước đó, và ta được phép đi theo bất kỳ hướng nào
+trong cây.
 
-\subsubsection{Dynamic programming}
+\subsubsection{Quy hoạch động}
 
-Dynamic programming can be used to calculate
-some information during a tree traversal.
-Using dynamic programming, we can, for example,
-calculate in $O(n)$ time for each node of a rooted tree the
-number of nodes in its subtree
-or the length of the longest path from the node
-to a leaf.
+Quy hoạch động có thể được dùng để tính
+một số thông tin trong khi duyệt cây.
+Bằng quy hoạch động, chẳng hạn ta có thể
+tính trong thời gian $O(n)$ cho mỗi đỉnh của một cây có gốc
+số đỉnh trong cây con của nó,
+hoặc độ dài đường đi dài nhất từ đỉnh đó
+tới một lá.
 
-As an example, let us calculate for each node $s$
-a value $\texttt{count}[s]$: the number of nodes in its subtree.
-The subtree contains the node itself and
-all nodes in the subtrees of its children,
-so we can calculate the number of nodes
-recursively using the following code:
+Ví dụ, hãy tính cho mỗi đỉnh $s$
+một giá trị $\texttt{count}[s]$: số đỉnh trong cây con của nó.
+Cây con chứa chính đỉnh đó và
+tất cả các đỉnh trong các cây con của các con của nó,
+nên ta có thể tính số đỉnh
+một cách đệ quy bằng đoạn mã sau:
 
 \begin{lstlisting}
 void dfs(int s, int e) {
@@ -166,13 +164,13 @@ void dfs(int s, int e) {
 }
 \end{lstlisting}
 
-\section{Diameter}
+\section{Đường kính}
 
 \index{diameter}
 
-The \key{diameter} of a tree
-is the maximum length of a path between two nodes.
-For example, consider the following tree:
+\key{Đường kính} của một cây
+là độ dài lớn nhất của một đường đi giữa hai đỉnh.
+Ví dụ, hãy xét cây sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -190,8 +188,8 @@ For example, consider the following tree:
 \path[draw,thick,-] (3) -- (7);
 \end{tikzpicture}
 \end{center}
-The diameter of this tree is 4,
-which corresponds to the following path:
+Đường kính của cây này là 4,
+tương ứng với đường đi sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -214,34 +212,34 @@ which corresponds to the following path:
 \path[draw,thick,-,color=red,line width=2pt] (2) -- (5);
 \end{tikzpicture}
 \end{center}
-Note that there may be several maximum-length paths.
-In the above path, we could replace node 6 with node 5
-to obtain another path with length 4.
+Lưu ý rằng có thể có nhiều đường đi có độ dài lớn nhất.
+Trong đường đi trên, ta có thể thay đỉnh 6 bằng đỉnh 5
+để thu được một đường đi khác có độ dài 4.
 
-Next we will discuss two $O(n)$ time algorithms
-for calculating the diameter of a tree.
-The first algorithm is based on dynamic programming,
-and the second algorithm uses two depth-first searches.
+Tiếp theo, ta sẽ bàn về hai thuật toán thời gian $O(n)$
+để tính đường kính của một cây.
+Thuật toán thứ nhất dựa trên quy hoạch động,
+và thuật toán thứ hai dùng hai lượt tìm kiếm theo chiều sâu.
 
-\subsubsection{Algorithm 1}
+\subsubsection{Thuật toán 1}
 
-A general way to approach many tree problems
-is to first root the tree arbitrarily.
-After this, we can try to solve the problem
-separately for each subtree.
-Our first algorithm for calculating the diameter
-is based on this idea.
+Một cách tiếp cận tổng quát cho nhiều bài toán trên cây
+là trước hết chọn gốc cho cây một cách tùy ý.
+Sau đó, ta có thể cố gắng giải bài toán
+riêng cho từng cây con.
+Thuật toán đầu tiên của ta để tính đường kính
+dựa trên ý tưởng này.
 
-An important observation is that every path
-in a rooted tree has a \emph{highest point}:
-the highest node that belongs to the path.
-Thus, we can calculate for each node the length
-of the longest path whose highest point is the node.
-One of those paths corresponds to the diameter of the tree.
+Một nhận xét quan trọng là mọi đường đi
+trong cây có gốc đều có một \emph{điểm cao nhất}:
+đỉnh cao nhất thuộc đường đi đó.
+Vì vậy, ta có thể tính cho mỗi đỉnh độ dài
+của đường đi dài nhất có điểm cao nhất là đỉnh đó.
+Một trong các đường đi này tương ứng với đường kính của cây.
 
-For example, in the following tree,
-node 1 is the highest point on the path
-that corresponds to the diameter:
+Ví dụ, trong cây sau,
+đỉnh 1 là điểm cao nhất trên đường đi
+tương ứng với đường kính:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -265,41 +263,41 @@ that corresponds to the diameter:
 \end{tikzpicture}
 \end{center}
 
-We calculate for each node $x$ two values:
+Ta tính cho mỗi đỉnh $x$ hai giá trị:
 \begin{itemize}
-\item $\texttt{toLeaf}(x)$: the maximum length of a path from $x$ to any leaf
-\item $\texttt{maxLength}(x)$: the maximum length of a path
-whose highest point is $x$
+\item $\texttt{toLeaf}(x)$: độ dài lớn nhất của một đường đi từ $x$ tới một lá bất kỳ
+\item $\texttt{maxLength}(x)$: độ dài lớn nhất của một đường đi
+có điểm cao nhất là $x$
 \end{itemize}
-For example, in the above tree,
-$\texttt{toLeaf}(1)=2$, because there is a path
+Ví dụ, trong cây trên,
+$\texttt{toLeaf}(1)=2$, vì có đường đi
 $1 \rightarrow 2 \rightarrow 6$,
-and $\texttt{maxLength}(1)=4$,
-because there is a path
+và $\texttt{maxLength}(1)=4$,
+vì có đường đi
 $6 \rightarrow 2 \rightarrow 1 \rightarrow 4 \rightarrow 7$.
-In this case, $\texttt{maxLength}(1)$ equals the diameter.
+Trong trường hợp này, $\texttt{maxLength}(1)$ bằng đường kính.
 
-Dynamic programming can be used to calculate the above
-values for all nodes in $O(n)$ time.
-First, to calculate $\texttt{toLeaf}(x)$,
-we go through the children of $x$,
-choose a child $c$ with maximum $\texttt{toLeaf}(c)$
-and add one to this value.
-Then, to calculate $\texttt{maxLength}(x)$,
-we choose two distinct children $a$ and $b$
-such that the sum $\texttt{toLeaf}(a)+\texttt{toLeaf}(b)$
-is maximum and add two to this sum.
+Có thể dùng quy hoạch động để tính các giá trị trên
+cho mọi đỉnh trong thời gian $O(n)$.
+Đầu tiên, để tính $\texttt{toLeaf}(x)$,
+ta duyệt qua các con của $x$,
+chọn một con $c$ có $\texttt{toLeaf}(c)$ lớn nhất
+và cộng thêm một vào giá trị này.
+Sau đó, để tính $\texttt{maxLength}(x)$,
+ta chọn hai con phân biệt $a$ và $b$
+sao cho tổng $\texttt{toLeaf}(a)+\texttt{toLeaf}(b)$
+lớn nhất rồi cộng thêm hai vào tổng đó.
 
-\subsubsection{Algorithm 2}
+\subsubsection{Thuật toán 2}
 
-Another efficient way to calculate the diameter
-of a tree is based on two depth-first searches.
-First, we choose an arbitrary node $a$ in the tree
-and find the farthest node $b$ from $a$.
-Then, we find the farthest node $c$ from $b$.
-The diameter of the tree is the distance between $b$ and $c$.
+Một cách hiệu quả khác để tính đường kính của cây
+dựa trên hai lượt tìm kiếm theo chiều sâu.
+Đầu tiên, ta chọn một đỉnh tùy ý $a$ trong cây
+và tìm đỉnh $b$ xa nhất từ $a$.
+Sau đó, ta tìm đỉnh $c$ xa nhất từ $b$.
+Đường kính của cây là khoảng cách giữa $b$ và $c$.
 
-In the following graph, $a$, $b$ and $c$ could be:
+Trong đồ thị sau, $a$, $b$ và $c$ có thể là:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -326,12 +324,11 @@ In the following graph, $a$, $b$ and $c$ could be:
 \end{tikzpicture}
 \end{center}
 
-This is an elegant method, but why does it work?
+Đây là một phương pháp tinh gọn, nhưng vì sao nó đúng?
 
-It helps to draw the tree differently so that
-the path that corresponds to the diameter
-is horizontal, and all other
-nodes hang from it:
+Sẽ hữu ích nếu vẽ cây theo cách khác,
+sao cho đường đi tương ứng với đường kính
+nằm ngang, và mọi đỉnh khác treo từ đường đi đó:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (2,1) {$1$};
@@ -359,26 +356,24 @@ nodes hang from it:
 \end{tikzpicture}
 \end{center}
 
-Node $x$ indicates the place where the path
-from node $a$ joins the path that corresponds
-to the diameter.
-The farthest node from $a$
-is node $b$, node $c$ or some other node
-that is at least as far from node $x$.
-Thus, this node is always a valid choice for
-an endpoint of a path that corresponds to the diameter.
+Đỉnh $x$ chỉ nơi đường đi từ đỉnh $a$
+nhập vào đường đi tương ứng với đường kính.
+Đỉnh xa nhất từ $a$ là đỉnh $b$, đỉnh $c$,
+hoặc một đỉnh khác cách đỉnh $x$ ít nhất xa như vậy.
+Do đó, đỉnh này luôn là một lựa chọn hợp lệ
+cho một đầu mút của đường đi tương ứng với đường kính.
 
-\section{All longest paths}
+\section{Mọi đường đi dài nhất}
 
-Our next problem is to calculate for every node
-in the tree the maximum length of a path
-that begins at the node.
-This can be seen as a generalization of the
-tree diameter problem, because the largest of those
-lengths equals the diameter of the tree.
-Also this problem can be solved in $O(n)$ time.
+Bài toán tiếp theo là tính cho mỗi đỉnh
+trong cây độ dài lớn nhất của một đường đi
+bắt đầu tại đỉnh đó.
+Có thể xem đây là một tổng quát hóa của
+bài toán đường kính cây, vì giá trị lớn nhất trong các
+độ dài này bằng đường kính của cây.
+Bài toán này cũng có thể được giải trong thời gian $O(n)$.
 
-As an example, consider the following tree:
+Ví dụ, hãy xét cây sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {$1$};
@@ -395,21 +390,21 @@ As an example, consider the following tree:
 \end{tikzpicture}
 \end{center}
 
-Let $\texttt{maxLength}(x)$ denote the maximum length
-of a path that begins at node $x$.
-For example, in the above tree,
-$\texttt{maxLength}(4)=3$, because there
-is a path $4 \rightarrow 1 \rightarrow 2 \rightarrow 6$.
-Here is a complete table of the values:
+Gọi $\texttt{maxLength}(x)$ là độ dài lớn nhất
+của một đường đi bắt đầu tại đỉnh $x$.
+Ví dụ, trong cây trên,
+$\texttt{maxLength}(4)=3$, vì có đường đi
+$4 \rightarrow 1 \rightarrow 2 \rightarrow 6$.
+Bảng đầy đủ các giá trị là:
 \begin{center}
 \begin{tabular}{l|lllllll}
-node $x$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+đỉnh $x$ & 1 & 2 & 3 & 4 & 5 & 6 \\
 $\texttt{maxLength}(x)$ & 2 & 2 & 3 & 3 & 3 & 3 \\
 \end{tabular}
 \end{center}
 
-Also in this problem, a good starting point
-for solving the problem is to root the tree arbitrarily:
+Trong bài toán này, một điểm khởi đầu tốt
+cũng là chọn gốc cho cây một cách tùy ý:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -426,10 +421,10 @@ for solving the problem is to root the tree arbitrarily:
 \end{tikzpicture}
 \end{center}
 
-The first part of the problem is to calculate for every node $x$
-the maximum length of a path that goes through a child of $x$.
-For example, the longest path from node 1
-goes through its child 2:
+Phần đầu tiên của bài toán là tính cho mỗi đỉnh $x$
+độ dài lớn nhất của một đường đi đi qua một con của $x$.
+Ví dụ, đường đi dài nhất từ đỉnh 1
+đi qua con 2 của nó:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -448,14 +443,14 @@ goes through its child 2:
 \path[draw,thick,->,color=red,line width=2pt] (3) -- (6);
 \end{tikzpicture}
 \end{center}
-This part is easy to solve in $O(n)$ time, because we can use
-dynamic programming as we have done previously.
+Phần này dễ giải trong thời gian $O(n)$, vì ta có thể dùng
+quy hoạch động như đã làm trước đó.
 
-Then, the second part of the problem is to calculate
-for every node $x$ the maximum length of a path
-through its parent $p$.
-For example, the longest path
-from node 3 goes through its parent 1:
+Sau đó, phần thứ hai của bài toán là tính
+cho mỗi đỉnh $x$ độ dài lớn nhất của một đường đi
+đi qua cha $p$ của nó.
+Ví dụ, đường đi dài nhất
+từ đỉnh 3 đi qua cha 1 của nó:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -476,12 +471,12 @@ from node 3 goes through its parent 1:
 \end{tikzpicture}
 \end{center}
 
-At first glance, it seems that we should choose
-the longest path from $p$.
-However, this \emph{does not} always work,
-because the longest path from $p$
-may go through $x$.
-Here is an example of this situation:
+Thoạt nhìn, có vẻ ta nên chọn
+đường đi dài nhất từ $p$.
+Tuy nhiên, cách này \emph{không} phải lúc nào cũng đúng,
+vì đường đi dài nhất từ $p$
+có thể đi qua $x$.
+Đây là một ví dụ cho tình huống đó:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -501,42 +496,42 @@ Here is an example of this situation:
 \end{tikzpicture}
 \end{center}
 
-Still, we can solve the second part in
-$O(n)$ time by storing \emph{two} maximum lengths
-for each node $x$:
+Tuy vậy, ta vẫn có thể giải phần thứ hai trong
+thời gian $O(n)$ bằng cách lưu \emph{hai} độ dài lớn nhất
+cho mỗi đỉnh $x$:
 \begin{itemize}
 \item $\texttt{maxLength}_1(x)$:
-the maximum length of a path from $x$
+độ dài lớn nhất của một đường đi từ $x$
 \item $\texttt{maxLength}_2(x)$
-the maximum length of a path from $x$
-in another direction than the first path
+độ dài lớn nhất của một đường đi từ $x$
+theo hướng khác với đường đi thứ nhất
 \end{itemize}
-For example, in the above graph,
+Ví dụ, trong đồ thị trên,
 $\texttt{maxLength}_1(1)=2$
-using the path $1 \rightarrow 2 \rightarrow 5$,
-and $\texttt{maxLength}_2(1)=1$
-using the path $1 \rightarrow 3$.
+khi dùng đường đi $1 \rightarrow 2 \rightarrow 5$,
+và $\texttt{maxLength}_2(1)=1$
+khi dùng đường đi $1 \rightarrow 3$.
 
-Finally, if the path that corresponds to
-$\texttt{maxLength}_1(p)$ goes through $x$,
-we conclude that the maximum length is
+Cuối cùng, nếu đường đi tương ứng với
+$\texttt{maxLength}_1(p)$ đi qua $x$,
+ta kết luận rằng độ dài lớn nhất là
 $\texttt{maxLength}_2(p)+1$,
-and otherwise the maximum length is
+còn nếu không thì độ dài lớn nhất là
 $\texttt{maxLength}_1(p)+1$.
 
 
-\section{Binary trees}
+\section{Cây nhị phân}
 
 \index{binary tree}
 
 \begin{samepage}
-A \key{binary tree} is a rooted tree
-where each node has a left and right subtree.
-It is possible that a subtree of a node is empty.
-Thus, every node in a binary tree has
-zero, one or two children.
+Một \key{cây nhị phân} (binary tree) là một cây có gốc
+trong đó mỗi đỉnh có một cây con trái và một cây con phải.
+Cây con của một đỉnh có thể rỗng.
+Vì vậy, mỗi đỉnh trong cây nhị phân có
+không, một hoặc hai con.
 
-For example, the following tree is a binary tree:
+Ví dụ, cây sau là một cây nhị phân:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {$1$};
@@ -561,38 +556,38 @@ For example, the following tree is a binary tree:
 \index{in-order}
 \index{post-order}
 
-The nodes of a binary tree have three natural
-orderings that correspond to different ways to 
-recursively traverse the tree:
+Các đỉnh của một cây nhị phân có ba thứ tự tự nhiên
+tương ứng với các cách khác nhau để duyệt cây
+một cách đệ quy:
 
 \begin{itemize}
-\item \key{pre-order}: first process the root,
-then traverse the left subtree, then traverse the right subtree
-\item \key{in-order}: first traverse the left subtree,
-then process the root, then traverse the right subtree
-\item \key{post-order}: first traverse the left subtree,
-then traverse the right subtree, then process the root
+\item \key{pre-order}: xử lý gốc trước,
+rồi duyệt cây con trái, rồi duyệt cây con phải
+\item \key{in-order}: duyệt cây con trái trước,
+rồi xử lý gốc, rồi duyệt cây con phải
+\item \key{post-order}: duyệt cây con trái trước,
+rồi duyệt cây con phải, rồi xử lý gốc
 \end{itemize}
 
-For the above tree, the nodes in
-pre-order are
+Với cây trên, các đỉnh theo
+thứ tự pre-order là
 $[1,2,4,5,6,3,7]$,
-in in-order $[4,2,6,5,1,3,7]$
-and in post-order $[4,6,5,2,7,3,1]$.
+theo in-order là $[4,2,6,5,1,3,7]$
+và theo post-order là $[4,6,5,2,7,3,1]$.
 
-If we know the pre-order and in-order
-of a tree, we can reconstruct the exact structure of the tree.
-For example, the above tree is the only possible tree
-with pre-order $[1,2,4,5,6,3,7]$ and
+Nếu ta biết pre-order và in-order
+của một cây, ta có thể dựng lại chính xác cấu trúc của cây.
+Ví dụ, cây trên là cây duy nhất có thể có
+pre-order $[1,2,4,5,6,3,7]$ và
 in-order $[4,2,6,5,1,3,7]$.
-In a similar way, the post-order and in-order
-also determine the structure of a tree.
+Tương tự, post-order và in-order
+cũng xác định cấu trúc của một cây.
 
-However, the situation is different if we only know
-the pre-order and post-order of a tree.
-In this case, there may be more than one tree
-that match the orderings.
-For example, in both of the trees
+Tuy nhiên, tình huống sẽ khác nếu ta chỉ biết
+pre-order và post-order của một cây.
+Trong trường hợp này, có thể có nhiều hơn một cây
+khớp với các thứ tự đó.
+Ví dụ, trong cả hai cây
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {$1$};
@@ -604,6 +599,5 @@ For example, in both of the trees
 \path[draw,thick,-] (1b) -- (2b);
 \end{tikzpicture}
 \end{center}
-the pre-order is $[1,2]$ and the post-order is $[2,1]$,
-but the structures of the trees are different.
-
+pre-order là $[1,2]$ và post-order là $[2,1]$,
+nhưng cấu trúc của hai cây khác nhau.

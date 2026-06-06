@@ -1,19 +1,19 @@
-\chapter{Segment trees revisited}
+\chapter{Cây phân đoạn nâng cao (Segment Trees Revisited)}
 
 \index{segment tree}
 
-A segment tree is a versatile data structure
-that can be used to solve a large number of algorithm problems.
-However, there are many topics related to segment trees
-that we have not touched yet.
-Now is time to discuss some more advanced variants
-of segment trees.
+Cây phân đoạn là một cấu trúc dữ liệu linh hoạt
+có thể được dùng để giải rất nhiều bài toán thuật toán.
+Tuy nhiên, vẫn còn nhiều chủ đề liên quan đến cây phân đoạn
+mà ta chưa đề cập.
+Bây giờ là lúc thảo luận một số biến thể nâng cao hơn
+của cây phân đoạn.
 
-So far, we have implemented the operations
-of a segment tree by walking \emph{from bottom to top}
-in the tree.
-For example, we have calculated
-range sums as follows (Chapter 9.3):
+Cho đến nay, ta đã cài đặt các thao tác
+của cây phân đoạn bằng cách đi \emph{từ dưới lên}
+trong cây.
+Ví dụ, ta đã tính
+tổng đoạn như sau (Chương 9.3):
 
 \begin{lstlisting}
 int sum(int a, int b) {
@@ -28,10 +28,10 @@ int sum(int a, int b) {
 }
 \end{lstlisting}
 
-However, in more advanced segment trees,
-it is often necessary to implement the operations
-in another way, \emph{from top to bottom}.
-Using this approach, the function becomes as follows:
+Tuy nhiên, trong các cây phân đoạn nâng cao hơn,
+thường cần cài đặt các thao tác
+theo một cách khác, \emph{từ trên xuống}.
+Với cách tiếp cận này, hàm trở thành như sau:
 \begin{lstlisting}
 int sum(int a, int b, int k, int x, int y) {
     if (b < x || a > y) return 0;
@@ -41,34 +41,34 @@ int sum(int a, int b, int k, int x, int y) {
 }
 \end{lstlisting}
 
-Now we can calculate any value of $\texttt{sum}_q(a,b)$
-(the sum of array values in range $[a,b]$) as follows:
+Bây giờ ta có thể tính bất kỳ giá trị nào của $\texttt{sum}_q(a,b)$
+(tổng các giá trị của mảng trong đoạn $[a,b]$) như sau:
 \begin{lstlisting}
 int s = sum(a, b, 1, 0, n-1);
 \end{lstlisting}
 
-The parameter $k$ indicates the current position
-in \texttt{tree}.
-Initially $k$ equals 1, because we begin
-at the root of the tree.
-The range $[x,y]$ corresponds to $k$
-and is initially $[0,n-1]$.
-When calculating the sum,
-if $[x,y]$ is outside $[a,b]$,
-the sum is 0,
-and if $[x,y]$ is completely inside $[a,b]$,
-the sum can be found in \texttt{tree}.
-If $[x,y]$ is partially inside $[a,b]$,
-the search continues recursively to the
-left and right half of $[x,y]$.
-The left half is $[x,d]$
-and the right half is $[d+1,y]$
-where $d=\lfloor \frac{x+y}{2} \rfloor$.
+Tham số $k$ cho biết vị trí hiện tại
+trong \texttt{tree}.
+Ban đầu $k$ bằng 1, vì ta bắt đầu
+tại gốc của cây.
+Đoạn $[x,y]$ tương ứng với $k$
+và ban đầu là $[0,n-1]$.
+Khi tính tổng,
+nếu $[x,y]$ nằm ngoài $[a,b]$,
+tổng là 0,
+và nếu $[x,y]$ nằm hoàn toàn trong $[a,b]$,
+tổng có thể được lấy từ \texttt{tree}.
+Nếu $[x,y]$ chỉ nằm một phần trong $[a,b]$,
+việc tìm kiếm tiếp tục đệ quy xuống
+nửa trái và nửa phải của $[x,y]$.
+Nửa trái là $[x,d]$
+và nửa phải là $[d+1,y]$,
+trong đó $d=\lfloor \frac{x+y}{2} \rfloor$.
 
-The following picture shows how the search proceeds
-when calculating the value of $\texttt{sum}_q(a,b)$.
-The gray nodes indicate nodes where the recursion
-stops and the sum can be found in \texttt{tree}.
+Hình sau cho thấy quá trình tìm kiếm
+khi tính giá trị $\texttt{sum}_q(a,b)$.
+Các nút màu xám biểu thị những nút nơi đệ quy
+dừng lại và tổng có thể được lấy từ \texttt{tree}.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -163,56 +163,56 @@ stops and the sum can be found in \texttt{tree}.
 \end{tikzpicture}
 \end{center}
 
-Also in this implementation,
-operations take $O(\log n)$ time,
-because the total number of visited nodes is $O(\log n)$.
+Trong cài đặt này,
+các thao tác cũng mất thời gian $O(\log n)$,
+vì tổng số nút được thăm là $O(\log n)$.
 
-\section{Lazy propagation}
+\section{Lan truyền lười (Lazy propagation)}
 
 \index{lazy propagation}
 \index{lazy segment tree}
 
-Using \key{lazy propagation}, we can build
-a segment tree that supports \emph{both} range updates
-and range queries in $O(\log n)$ time.
-The idea is to perform updates and queries
-from top to bottom and perform updates
-\emph{lazily} so that they are propagated
-down the tree only when it is necessary.
+Bằng \key{lan truyền lười}, ta có thể xây dựng
+một cây phân đoạn hỗ trợ \emph{cả} cập nhật đoạn
+và truy vấn đoạn trong thời gian $O(\log n)$.
+Ý tưởng là thực hiện cập nhật và truy vấn
+từ trên xuống, đồng thời thực hiện cập nhật
+một cách \emph{lười}, sao cho chúng chỉ được lan truyền
+xuống cây khi thật sự cần thiết.
 
-In a lazy segment tree, nodes contain two types of
-information.
-Like in an ordinary segment tree,
-each node contains the sum or some other value
-related to the corresponding subarray.
-In addition, the node may contain information
-related to lazy updates, which has not been
-propagated to its children.
+Trong một cây phân đoạn lười, các nút chứa hai loại
+thông tin.
+Giống như trong cây phân đoạn thông thường,
+mỗi nút chứa tổng hoặc một giá trị khác
+liên quan đến mảng con tương ứng.
+Ngoài ra, nút có thể chứa thông tin
+liên quan đến các cập nhật lười chưa được
+lan truyền xuống các con của nó.
 
-There are two types of range updates:
-each array value in the range is either
-\emph{increased} by some value
-or \emph{assigned} some value.
-Both operations can be implemented using
-similar ideas, and it is even possible to construct
-a tree that supports both operations at the same time.
+Có hai loại cập nhật đoạn:
+mỗi giá trị trong đoạn hoặc được
+\emph{tăng} thêm một giá trị nào đó
+hoặc được \emph{gán} bằng một giá trị nào đó.
+Cả hai thao tác đều có thể được cài đặt bằng
+những ý tưởng tương tự, và thậm chí có thể xây dựng
+một cây hỗ trợ cả hai thao tác cùng lúc.
 
-\subsubsection{Lazy segment trees}
+\subsubsection{Cây phân đoạn lười}
 
-Let us consider an example where our goal is to
-construct a segment tree that supports
-two operations: increasing each value in
-$[a,b]$ by a constant and calculating the sum of
-values in $[a,b]$.
+Xét một ví dụ trong đó mục tiêu của ta là
+xây dựng một cây phân đoạn hỗ trợ
+hai thao tác: tăng mỗi giá trị trong
+$[a,b]$ thêm một hằng số và tính tổng
+các giá trị trong $[a,b]$.
 
-We will construct a tree where each node
-has two values $s/z$:
-$s$ denotes the sum of values in the range,
-and $z$ denotes the value of a lazy update,
-which means that all values in the range
-should be increased by $z$.
-In the following tree, $z=0$ in all nodes,
-so there are no ongoing lazy updates.
+Ta sẽ xây dựng một cây trong đó mỗi nút
+có hai giá trị $s/z$:
+$s$ biểu thị tổng các giá trị trong đoạn,
+và $z$ biểu thị giá trị của một cập nhật lười,
+tức là mọi giá trị trong đoạn
+cần được tăng thêm $z$.
+Trong cây sau, $z=0$ ở mọi nút,
+nên không có cập nhật lười nào đang chờ.
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (16,1);
@@ -285,19 +285,19 @@ so there are no ongoing lazy updates.
 \end{tikzpicture}
 \end{center}
 
-When the elements in $[a,b]$ are increased by $u$,
-we walk from the root towards the leaves
-and modify the nodes of the tree as follows:
-If the range $[x,y]$ of a node is
-completely inside $[a,b]$,
-we increase the $z$ value of the node by $u$ and stop.
-If $[x,y]$ only partially belongs to $[a,b]$,
-we increase the $s$ value of the node by $hu$,
-where $h$ is the size of the intersection of $[a,b]$
-and $[x,y]$, and continue our walk recursively in the tree.
+Khi các phần tử trong $[a,b]$ được tăng thêm $u$,
+ta đi từ gốc về phía lá
+và sửa các nút của cây như sau:
+Nếu đoạn $[x,y]$ của một nút
+nằm hoàn toàn trong $[a,b]$,
+ta tăng giá trị $z$ của nút thêm $u$ rồi dừng.
+Nếu $[x,y]$ chỉ thuộc một phần vào $[a,b]$,
+ta tăng giá trị $s$ của nút thêm $hu$,
+trong đó $h$ là kích thước giao của $[a,b]$
+và $[x,y]$, rồi tiếp tục đi đệ quy trong cây.
 
-For example, the following picture shows the tree after
-increasing the elements in $[a,b]$ by 2:
+Ví dụ, hình sau cho thấy cây sau khi
+tăng các phần tử trong $[a,b]$ thêm 2:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=gray!50] (5,0) rectangle (6,1);
@@ -389,25 +389,25 @@ increasing the elements in $[a,b]$ by 2:
 \end{tikzpicture}
 \end{center}
 
-We also calculate the sum of elements in a range $[a,b]$
-by walking in the tree from top to bottom.
-If the range $[x,y]$ of a node completely belongs
-to $[a,b]$, we add the $s$ value of the node to the sum.
-Otherwise, we continue the search recursively
-downwards in the tree.
+Ta cũng tính tổng các phần tử trong một đoạn $[a,b]$
+bằng cách đi trong cây từ trên xuống.
+Nếu đoạn $[x,y]$ của một nút nằm hoàn toàn
+trong $[a,b]$, ta cộng giá trị $s$ của nút vào tổng.
+Ngược lại, ta tiếp tục tìm kiếm đệ quy
+xuống dưới trong cây.
 
-Both in updates and queries,
-the value of a lazy update is always propagated
-to the children of the node
-before processing the node.
-The idea is that updates will be propagated
-downwards only when it is necessary,
-which guarantees that the operations are always efficient.
+Cả trong cập nhật lẫn truy vấn,
+giá trị của một cập nhật lười luôn được lan truyền
+đến các con của nút
+trước khi xử lý nút đó.
+Ý tưởng là các cập nhật chỉ được lan truyền
+xuống dưới khi cần thiết,
+điều này bảo đảm các thao tác luôn hiệu quả.
 
-The following picture shows how the tree changes
-when we calculate the value of $\texttt{sum}_a(a,b)$.
-The rectangle shows the nodes whose values change,
-because a lazy update is propagated downwards.
+Hình sau cho thấy cây thay đổi như thế nào
+khi ta tính giá trị $\texttt{sum}_a(a,b)$.
+Hình chữ nhật chỉ các nút có giá trị thay đổi,
+vì một cập nhật lười được lan truyền xuống dưới.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -496,67 +496,67 @@ because a lazy update is propagated downwards.
 \end{tikzpicture}
 \end{center}
 
-Note that sometimes it is needed to combine lazy updates.
-This happens when a node that already has a lazy update
-is assigned another lazy update.
-When calculating sums, it is easy to combine lazy updates,
-because the combination of updates $z_1$ and $z_2$
-corresponds to an update $z_1+z_2$.
+Lưu ý rằng đôi khi cần kết hợp các cập nhật lười.
+Điều này xảy ra khi một nút đã có cập nhật lười
+lại được gán thêm một cập nhật lười khác.
+Khi tính tổng, việc kết hợp các cập nhật lười rất dễ,
+vì sự kết hợp của hai cập nhật $z_1$ và $z_2$
+tương ứng với cập nhật $z_1+z_2$.
 
-\subsubsection{Polynomial updates}
+\subsubsection{Cập nhật đa thức}
 
-Lazy updates can be generalized so that it is
-possible to update ranges using polynomials of the form
+Cập nhật lười có thể được tổng quát hóa để
+có thể cập nhật các đoạn bằng đa thức có dạng
 \[p(u) = t_k u^k + t_{k-1} u^{k-1} + \cdots + t_0.\]
 
-In this case, the update for a value
-at position $i$ in $[a,b]$ is $p(i-a)$.
-For example, adding the polynomial $p(u)=u+1$
-to $[a,b]$ means that the value at position $a$
-increases by 1, the value at position $a+1$
-increases by 2, and so on.
+Trong trường hợp này, cập nhật cho giá trị
+tại vị trí $i$ trong $[a,b]$ là $p(i-a)$.
+Ví dụ, cộng đa thức $p(u)=u+1$
+vào $[a,b]$ nghĩa là giá trị tại vị trí $a$
+tăng thêm 1, giá trị tại vị trí $a+1$
+tăng thêm 2, và cứ tiếp tục như vậy.
 
-To support polynomial updates,
-each node is assigned $k+2$ values,
-where $k$ equals the degree of the polynomial.
-The value $s$ is the sum of the elements in the range,
-and the values $z_0,z_1,\ldots,z_k$ are the coefficients
-of a polynomial that corresponds to a lazy update.
+Để hỗ trợ cập nhật đa thức,
+mỗi nút được gán $k+2$ giá trị,
+trong đó $k$ bằng bậc của đa thức.
+Giá trị $s$ là tổng các phần tử trong đoạn,
+và các giá trị $z_0,z_1,\ldots,z_k$ là các hệ số
+của một đa thức tương ứng với cập nhật lười.
 
-Now, the sum of values in a range $[x,y]$ equals
+Bây giờ, tổng các giá trị trong một đoạn $[x,y]$ bằng
 \[s+\sum_{u=0}^{y-x} z_k u^k + z_{k-1} u^{k-1} + \cdots + z_0.\]
 
-The value of such a sum
-can be efficiently calculated using sum formulas.
-For example, the term $z_0$ corresponds to the sum
-$(y-x+1)z_0$, and the term $z_1 u$ corresponds to the sum
+Giá trị của một tổng như vậy
+có thể được tính hiệu quả bằng các công thức tính tổng.
+Ví dụ, hạng tử $z_0$ tương ứng với tổng
+$(y-x+1)z_0$, và hạng tử $z_1 u$ tương ứng với tổng
 \[z_1(0+1+\cdots+y-x) = z_1 \frac{(y-x)(y-x+1)}{2} .\]
 
-When propagating an update in the tree,
-the indices of $p(u)$ change,
-because in each range $[x,y]$,
-the values are
-calculated for $u=0,1,\ldots,y-x$.
-However, this is not a problem, because
-$p'(u)=p(u+h)$ is a polynomial
-of equal degree as $p(u)$.
-For example, if $p(u)=t_2 u^2+t_1 u-t_0$, then
+Khi lan truyền một cập nhật trong cây,
+các chỉ số của $p(u)$ thay đổi,
+vì trong mỗi đoạn $[x,y]$,
+các giá trị được
+tính cho $u=0,1,\ldots,y-x$.
+Tuy nhiên, đây không phải vấn đề, vì
+$p'(u)=p(u+h)$ là một đa thức
+cùng bậc với $p(u)$.
+Ví dụ, nếu $p(u)=t_2 u^2+t_1 u-t_0$, thì
 \[p'(u)=t_2(u+h)^2+t_1(u+h)-t_0=t_2 u^2 + (2ht_2+t_1)u+t_2h^2+t_1h-t_0.\]
 
-\section{Dynamic trees}
+\section{Cây động}
 
 \index{dynamic segment tree}
 
-An ordinary segment tree is static,
-which means that each node has a fixed position
-in the array and the tree requires
-a fixed amount of memory.
-In a \key{dynamic segment tree},
-memory is allocated only for nodes that
-are actually accessed during the algorithm,
-which can save a large amount of memory.
+Cây phân đoạn thông thường là tĩnh,
+nghĩa là mỗi nút có một vị trí cố định
+trong mảng và cây cần
+một lượng bộ nhớ cố định.
+Trong một \key{cây phân đoạn động},
+bộ nhớ chỉ được cấp phát cho các nút
+thật sự được truy cập trong thuật toán,
+nhờ đó có thể tiết kiệm rất nhiều bộ nhớ.
 
-The nodes of a dynamic tree can be represented as structs:
+Các nút của một cây động có thể được biểu diễn bằng struct:
 \begin{lstlisting}
 struct node {
     int value;
@@ -565,12 +565,12 @@ struct node {
     node(int v, int x, int y) : value(v), x(x), y(y) {}
 };
 \end{lstlisting}
-Here \texttt{value} is the value of the node,
-$[\texttt{x},\texttt{y}]$ is the corresponding range,
-and \texttt{left} and \texttt{right} point to the left
-and right subtree.
+Ở đây \texttt{value} là giá trị của nút,
+$[\texttt{x},\texttt{y}]$ là đoạn tương ứng,
+và \texttt{left} cùng \texttt{right} trỏ đến cây con trái
+và cây con phải.
 
-After this, nodes can be created as follows:
+Sau đó, các nút có thể được tạo như sau:
 \begin{lstlisting}
 // create new node
 node *x = new node(0, 0, 15);
@@ -578,27 +578,27 @@ node *x = new node(0, 0, 15);
 x->value = 5;
 \end{lstlisting}
 
-\subsubsection{Sparse segment trees}
+\subsubsection{Cây phân đoạn thưa}
 
 \index{sparse segment tree}
 
-A dynamic segment tree is useful when
-the underlying array is \emph{sparse},
-i.e., the range $[0,n-1]$
-of allowed indices is large,
-but most array values are zeros.
-While an ordinary segment tree uses $O(n)$ memory,
-a dynamic segment tree only uses $O(k \log n)$ memory,
-where $k$ is the number of operations performed.
+Cây phân đoạn động hữu ích khi
+mảng nền là \emph{thưa},
+tức là đoạn chỉ số được phép $[0,n-1]$
+rất lớn,
+nhưng phần lớn giá trị của mảng bằng không.
+Trong khi cây phân đoạn thông thường dùng $O(n)$ bộ nhớ,
+cây phân đoạn động chỉ dùng $O(k \log n)$ bộ nhớ,
+trong đó $k$ là số thao tác đã thực hiện.
 
-A \key{sparse segment tree} initially has
-only one node $[0,n-1]$ whose value is zero,
-which means that every array value is zero.
-After updates, new nodes are dynamically added
-to the tree.
-For example, if $n=16$ and the elements
-in positions 3 and 10 have been modified,
-the tree contains the following nodes:
+Một \key{cây phân đoạn thưa} ban đầu chỉ có
+một nút $[0,n-1]$ có giá trị bằng không,
+nghĩa là mọi giá trị của mảng đều bằng không.
+Sau các cập nhật, các nút mới được thêm động
+vào cây.
+Ví dụ, nếu $n=16$ và các phần tử
+ở vị trí 3 và 10 đã được sửa đổi,
+cây chứa các nút sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \scriptsize
@@ -624,44 +624,44 @@ the tree contains the following nodes:
 \end{tikzpicture}
 \end{center}
 
-Any path from the root node to a leaf contains
-$O(\log n)$ nodes,
-so each operation adds at most $O(\log n)$
-new nodes to the tree.
-Thus, after $k$ operations, the tree contains
-at most $O(k \log n)$ nodes.
+Bất kỳ đường đi nào từ nút gốc đến một lá đều chứa
+$O(\log n)$ nút,
+nên mỗi thao tác thêm nhiều nhất $O(\log n)$
+nút mới vào cây.
+Do đó, sau $k$ thao tác, cây chứa
+nhiều nhất $O(k \log n)$ nút.
 
-Note that if we know all elements to be updated
-at the beginning of the algorithm,
-a dynamic segment tree is not necessary,
-because we can use an ordinary segment tree with
-index compression (Chapter 9.4).
-However, this is not possible when the indices
-are generated during the algorithm.
+Lưu ý rằng nếu ta biết tất cả phần tử sẽ được cập nhật
+ngay từ đầu thuật toán,
+thì không cần cây phân đoạn động,
+vì ta có thể dùng cây phân đoạn thông thường với
+nén chỉ số (Chương 9.4).
+Tuy nhiên, điều này không thể làm được khi các chỉ số
+được sinh ra trong quá trình chạy thuật toán.
 
-\subsubsection{Persistent segment trees}
+\subsubsection{Cây phân đoạn bền vững}
 
 \index{persistent segment tree}
 
-Using a dynamic implementation,
-it is also possible to create a
-\key{persistent segment tree} that stores
-the \emph{modification history} of the tree.
-In such an implementation, we can
-efficiently access
-all versions of the tree that have
-existed during the algorithm.
+Bằng một cài đặt động,
+ta cũng có thể tạo một
+\key{cây phân đoạn bền vững (persistent segment tree)} lưu
+\emph{lịch sử thay đổi} của cây.
+Trong cài đặt như vậy, ta có thể
+truy cập hiệu quả
+mọi phiên bản của cây đã từng
+tồn tại trong thuật toán.
 
-When the modification history is available,
-we can perform queries in any previous tree
-like in an ordinary segment tree, because the
-full structure of each tree is stored.
-We can also create new trees based on previous
-trees and modify them independently.
+Khi lịch sử thay đổi có sẵn,
+ta có thể thực hiện truy vấn trên bất kỳ cây trước đó nào
+giống như trên cây phân đoạn thông thường, vì
+toàn bộ cấu trúc của mỗi cây đều được lưu.
+Ta cũng có thể tạo cây mới dựa trên các cây trước đó
+và sửa đổi chúng độc lập.
 
-Consider the following sequence of updates,
-where red nodes change
-and other nodes remain the same:
+Xét dãy cập nhật sau,
+trong đó các nút đỏ thay đổi
+và các nút khác giữ nguyên:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -712,13 +712,13 @@ and other nodes remain the same:
 \node at (3+10,-3) {step 3};
 \end{tikzpicture}
 \end{center}
-After each update, most nodes of the tree
-remain the same,
-so an efficient way to store the modification history
-is to represent each tree in the history as a combination
-of new nodes and subtrees of previous trees.
-In this example, the modification history can be
-stored as follows:
+Sau mỗi cập nhật, phần lớn các nút của cây
+giữ nguyên,
+nên một cách hiệu quả để lưu lịch sử thay đổi
+là biểu diễn mỗi cây trong lịch sử như sự kết hợp
+của các nút mới và các cây con của những cây trước đó.
+Trong ví dụ này, lịch sử thay đổi có thể được
+lưu như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
 \path[use as bounding box] (0, 1) rectangle (16, -3.5);
@@ -765,28 +765,28 @@ stored as follows:
 \end{tikzpicture}
 \end{center}
 
-The structure of each previous tree can be
-reconstructed by following the pointers
-starting at the corresponding root node.
-Since each operation
-adds only $O(\log n)$ new nodes to the tree,
-it is possible to store the full modification history of the tree.
+Cấu trúc của mỗi cây trước đó có thể được
+khôi phục bằng cách lần theo các con trỏ
+bắt đầu từ nút gốc tương ứng.
+Vì mỗi thao tác
+chỉ thêm $O(\log n)$ nút mới vào cây,
+ta có thể lưu toàn bộ lịch sử thay đổi của cây.
 
-\section{Data structures}
+\section{Cấu trúc dữ liệu}
 
-Instead of single values, nodes in a segment tree
-can also contain \emph{data structures} that maintain information
-about the corresponding ranges.
-In such a tree, the operations take
-$O(f(n) \log n)$ time, where $f(n)$ is
-the time needed for processing a single node during an operation.
+Thay vì các giá trị đơn lẻ, các nút trong cây phân đoạn
+cũng có thể chứa \emph{cấu trúc dữ liệu} duy trì thông tin
+về các đoạn tương ứng.
+Trong một cây như vậy, các thao tác mất
+thời gian $O(f(n) \log n)$, trong đó $f(n)$ là
+thời gian cần để xử lý một nút đơn trong một thao tác.
 
-As an example, consider a segment tree that
-supports queries of the form
-''how many times does an element $x$ appear
-in the range $[a,b]$?''
-For example, the element 1 appears three times
-in the following range:
+Ví dụ, xét một cây phân đoạn
+hỗ trợ các truy vấn dạng
+``phần tử $x$ xuất hiện bao nhiêu lần
+trong đoạn $[a,b]$?''
+Ví dụ, phần tử 1 xuất hiện ba lần
+trong đoạn sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -804,17 +804,17 @@ in the following range:
 \end{tikzpicture}
 \end{center}
 
-To support such queries, we build a segment tree
-where each node is assigned a data structure
-that can be asked how many times any element $x$
-appears in the corresponding range.
-Using this tree,
-the answer to a query can be calculated
-by combining the results from the nodes
-that belong to the range.
+Để hỗ trợ các truy vấn như vậy, ta xây dựng một cây phân đoạn
+trong đó mỗi nút được gán một cấu trúc dữ liệu
+có thể trả lời một phần tử bất kỳ $x$
+xuất hiện bao nhiêu lần trong đoạn tương ứng.
+Dùng cây này,
+đáp án cho một truy vấn có thể được tính
+bằng cách kết hợp kết quả từ các nút
+thuộc đoạn đó.
 
-For example, the following segment tree
-corresponds to the above array:
+Ví dụ, cây phân đoạn sau
+tương ứng với mảng trên:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 
@@ -958,29 +958,29 @@ corresponds to the above array:
 \end{tikzpicture}
 \end{center}
 
-We can build the tree so
-that each node contains a \texttt{map} structure.
-In this case, the time needed for processing each
-node is $O(\log n)$, so the total time complexity
-of a query is $O(\log^2 n)$.
-The tree uses $O(n \log n)$ memory,
-because there are $O(\log n)$ levels
-and each level contains
-$O(n)$ elements.
+Ta có thể xây dựng cây sao cho
+mỗi nút chứa một cấu trúc \texttt{map}.
+Trong trường hợp này, thời gian cần để xử lý mỗi
+nút là $O(\log n)$, nên tổng độ phức tạp thời gian
+của một truy vấn là $O(\log^2 n)$.
+Cây dùng $O(n \log n)$ bộ nhớ,
+vì có $O(\log n)$ mức
+và mỗi mức chứa
+$O(n)$ phần tử.
 
-\section{Two-dimensionality}
+\section{Hai chiều}
 
 \index{two-dimensional segment tree}
 
-A \key{two-dimensional segment tree} supports
-queries related to rectangular subarrays
-of a two-dimensional array.
-Such a tree can be implemented as
-nested segment trees: a big tree corresponds to the
-rows of the array, and each node contains a small tree
-that corresponds to a column.
+Một \key{cây phân đoạn hai chiều} hỗ trợ
+các truy vấn liên quan đến các mảng con hình chữ nhật
+của một mảng hai chiều.
+Một cây như vậy có thể được cài đặt dưới dạng
+các cây phân đoạn lồng nhau: một cây lớn tương ứng với
+các hàng của mảng, và mỗi nút chứa một cây nhỏ
+tương ứng với một cột.
 
-For example, in the array
+Ví dụ, trong mảng
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (4,4);
@@ -1006,9 +1006,9 @@ For example, in the array
 \node[anchor=center] at (3.5, 3.5) {6};
 \end{tikzpicture}
 \end{center}
-the sum of any subarray
-can be calculated
-from the following segment tree:
+tổng của bất kỳ mảng con nào
+có thể được tính
+từ cây phân đoạn sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.4]
 \footnotesize
@@ -1154,8 +1154,8 @@ from the following segment tree:
 \end{tikzpicture}
 \end{center}
 
-The operations of a two-dimensional segment tree
-take $O(\log^2 n)$ time, because the big tree
-and each small tree consist of $O(\log n)$ levels.
-The tree requires $O(n^2)$ memory, because each
-small tree contains $O(n)$ values.
+Các thao tác của cây phân đoạn hai chiều
+mất thời gian $O(\log^2 n)$, vì cây lớn
+và mỗi cây nhỏ đều gồm $O(\log n)$ mức.
+Cây cần $O(n^2)$ bộ nhớ, vì mỗi
+cây nhỏ chứa $O(n)$ giá trị.

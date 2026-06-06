@@ -1,17 +1,17 @@
-\chapter{Geometry}
+\chapter{Hình học}
 
 \index{geometry}
 
-In geometric problems, it is often challenging
-to find a way to approach the problem so that
-the solution to the problem can be conveniently implemented
-and the number of special cases is small.
+Trong các bài toán hình học, thường khó
+tìm được một cách tiếp cận sao cho
+lời giải có thể được cài đặt thuận tiện
+và số trường hợp đặc biệt là ít.
 
-As an example, consider a problem where
-we are given the vertices of a quadrilateral
-(a polygon that has four vertices),
-and our task is to calculate its area.
-For example, a possible input for the problem is as follows:
+Ví dụ, xét một bài toán trong đó
+ta được cho các đỉnh của một tứ giác
+(một đa giác có bốn đỉnh),
+và nhiệm vụ là tính diện tích của nó.
+Ví dụ, một dữ liệu vào có thể có dạng như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.45]
@@ -23,9 +23,9 @@ For example, a possible input for the problem is as follows:
 \draw[thick] (6,2) -- (5,6) -- (2,5) -- (1,1) -- (6,2);
 \end{tikzpicture}
 \end{center}
-One way to approach the problem is to divide
-the quadrilateral into two triangles by a straight
-line between two opposite vertices:
+Một cách tiếp cận bài toán là chia
+tứ giác thành hai tam giác bằng một đoạn thẳng
+nối hai đỉnh đối diện:
 \begin{center}
 \begin{tikzpicture}[scale=0.45]
 
@@ -38,24 +38,24 @@ line between two opposite vertices:
 \draw[dashed,thick] (2,5) -- (6,2);
 \end{tikzpicture}
 \end{center}
-After this, it suffices to sum the areas
-of the triangles.
-The area of a triangle can be calculated,
-for example, using \key{Heron's formula}
+Sau đó, chỉ cần cộng diện tích
+của các tam giác.
+Diện tích của một tam giác có thể được tính,
+chẳng hạn, bằng \key{công thức Heron}
 %\footnote{Heron of Alexandria (c. 10--70) was a Greek mathematician.}
 \[ \sqrt{s (s-a) (s-b) (s-c)},\]
-where $a$, $b$ and $c$ are the lengths
-of the triangle's sides and
+trong đó $a$, $b$ và $c$ là độ dài
+các cạnh của tam giác và
 $s=(a+b+c)/2$.
 \index{Heron's formula}
 
-This is a possible way to solve the problem,
-but there is one pitfall:
-how to divide the quadrilateral into triangles?
-It turns out that sometimes we cannot just pick
-two arbitrary opposite vertices.
-For example, in the following situation,
-the division line is \emph{outside} the quadrilateral:
+Đây là một cách có thể dùng để giải bài toán,
+nhưng có một điểm dễ mắc lỗi:
+chia tứ giác thành các tam giác như thế nào?
+Hóa ra đôi khi ta không thể chỉ chọn
+hai đỉnh đối diện tùy ý.
+Ví dụ, trong tình huống sau,
+đường chia nằm \emph{bên ngoài} tứ giác:
 \begin{center}
 \begin{tikzpicture}[scale=0.45]
 
@@ -68,7 +68,7 @@ the division line is \emph{outside} the quadrilateral:
 \draw[dashed,thick] (2,5) -- (6,2);
 \end{tikzpicture}
 \end{center}
-However, another way to draw the line works:
+Tuy nhiên, một cách vẽ đường khác lại đúng:
 \begin{center}
 \begin{tikzpicture}[scale=0.45]
 
@@ -81,37 +81,37 @@ However, another way to draw the line works:
 \draw[dashed,thick] (3,2) -- (1,1);
 \end{tikzpicture}
 \end{center}
-It is clear for a human which of the lines is the correct
-choice, but the situation is difficult for a computer.
+Với con người, rõ ràng đường nào là lựa chọn đúng,
+nhưng tình huống này lại khó đối với máy tính.
                            
-However, it turns out that we can solve the problem using
-another method that is more convenient to a programmer.
-Namely, there is a general formula
+Tuy nhiên, hóa ra ta có thể giải bài toán bằng
+một phương pháp khác thuận tiện hơn cho lập trình viên.
+Cụ thể, có một công thức tổng quát
 \[x_1y_2-x_2y_1+x_2y_3-x_3y_2+x_3y_4-x_4y_3+x_4y_1-x_1y_4,\]
-that calculates the area of a quadrilateral
-whose vertices are
+tính diện tích của một tứ giác
+có các đỉnh là
 $(x_1,y_1)$,
 $(x_2,y_2)$,
-$(x_3,y_3)$ and
+$(x_3,y_3)$ và
 $(x_4,y_4)$.
-This formula is easy to implement, there are no special
-cases, and we can even generalize the formula
-to \emph{all} polygons.
+Công thức này dễ cài đặt, không có trường hợp
+đặc biệt, và ta thậm chí có thể tổng quát hóa công thức
+cho \emph{mọi} đa giác.
 
-\section{Complex numbers}
+\section{Số phức}
 
 \index{complex number}
 \index{point}
 \index{vector}
 
-A \key{complex number} is a number of the form $x+y i$,
-where $i = \sqrt{-1}$ is the \key{imaginary unit}.
-A geometric interpretation of a complex number is
-that it represents a two-dimensional point $(x,y)$
-or a vector from the origin to a point $(x,y)$.
+Một \key{số phức} là một số có dạng $x+y i$,
+trong đó $i = \sqrt{-1}$ là \key{đơn vị ảo}.
+Diễn giải hình học của một số phức là
+nó biểu diễn một điểm hai chiều $(x,y)$
+hoặc một vectơ từ gốc tọa độ đến điểm $(x,y)$.
 
-For example, $4+2i$ corresponds to the
-following point and vector:
+Ví dụ, $4+2i$ tương ứng với
+điểm và vectơ sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.45]
@@ -128,16 +128,16 @@ following point and vector:
 
 \index{complex@\texttt{complex}}
 
-The C++ complex number class \texttt{complex} is
-useful when solving geometric problems.
-Using the class we can represent points and vectors
-as complex numbers, and the class contains tools
-that are useful in geometry.
+Lớp số phức \texttt{complex} của C++ rất
+hữu ích khi giải các bài toán hình học.
+Dùng lớp này, ta có thể biểu diễn điểm và vectơ
+dưới dạng số phức, và lớp này chứa các công cụ
+hữu ích trong hình học.
 
-In the following code, \texttt{C} is the type of
-a coordinate and \texttt{P} is the type of a point or a vector.
-In addition, the code defines macros \texttt{X} and \texttt{Y}
-that can be used to refer to x and y coordinates.
+Trong đoạn mã sau, \texttt{C} là kiểu của
+một tọa độ và \texttt{P} là kiểu của một điểm hoặc một vectơ.
+Ngoài ra, đoạn mã định nghĩa các macro \texttt{X} và \texttt{Y}
+có thể dùng để tham chiếu đến tọa độ x và y.
 
 \begin{lstlisting}
 typedef long long C;
@@ -146,16 +146,16 @@ typedef complex<C> P;
 #define Y imag()
 \end{lstlisting}
 
-For example, the following code defines a point $p=(4,2)$
-and prints its x and y coordinates:
+Ví dụ, đoạn mã sau định nghĩa một điểm $p=(4,2)$
+và in tọa độ x và y của nó:
 
 \begin{lstlisting}
 P p = {4,2};
 cout << p.X << " " << p.Y << "\n"; // 4 2
 \end{lstlisting}
 
-The following code defines vectors $v=(3,1)$ and $u=(2,2)$,
-and after that calculates the sum $s=v+u$.
+Đoạn mã sau định nghĩa các vectơ $v=(3,1)$ và $u=(2,2)$,
+rồi tính tổng $s=v+u$.
 
 \begin{lstlisting}
 P v = {3,1};
@@ -164,57 +164,57 @@ P s = v+u;
 cout << s.X << " " << s.Y << "\n"; // 5 3
 \end{lstlisting}
 
-In practice,
-an appropriate coordinate type is usually
-\texttt{long long} (integer) or \texttt{long double}
-(real number).
-It is a good idea to use integer whenever possible,
-because calculations with integers are exact.
-If real numbers are needed,
-precision errors should be taken into account
-when comparing numbers.
-A safe way to check if real numbers $a$ and $b$ are equal
-is to compare them using $|a-b|<\epsilon$,
-where $\epsilon$ is a small number (for example, $\epsilon=10^{-9}$).
+Trong thực tế,
+kiểu tọa độ phù hợp thường là
+\texttt{long long} (số nguyên) hoặc \texttt{long double}
+(số thực).
+Nên dùng số nguyên bất cứ khi nào có thể,
+vì các phép tính với số nguyên là chính xác.
+Nếu cần dùng số thực,
+cần tính đến sai số chính xác
+khi so sánh các số.
+Một cách an toàn để kiểm tra hai số thực $a$ và $b$ có bằng nhau không
+là so sánh chúng bằng $|a-b|<\epsilon$,
+trong đó $\epsilon$ là một số nhỏ (ví dụ, $\epsilon=10^{-9}$).
 
-\subsubsection*{Functions}
+\subsubsection*{Hàm}
 
-In the following examples, the coordinate type is
+Trong các ví dụ sau, kiểu tọa độ là
 \texttt{long double}.
 
-The function $\texttt{abs}(v)$ calculates the length
-$|v|$ of a vector $v=(x,y)$
-using the formula $\sqrt{x^2+y^2}$.
-The function can also be used for
-calculating the distance between points
-$(x_1,y_1)$ and $(x_2,y_2)$,
-because that distance equals the length
-of the vector $(x_2-x_1,y_2-y_1)$.
+Hàm $\texttt{abs}(v)$ tính độ dài
+$|v|$ của một vectơ $v=(x,y)$
+bằng công thức $\sqrt{x^2+y^2}$.
+Hàm này cũng có thể được dùng để
+tính khoảng cách giữa các điểm
+$(x_1,y_1)$ và $(x_2,y_2)$,
+vì khoảng cách đó bằng độ dài
+của vectơ $(x_2-x_1,y_2-y_1)$.
 
-The following code calculates the distance
-between points $(4,2)$ and $(3,-1)$:
+Đoạn mã sau tính khoảng cách
+giữa các điểm $(4,2)$ và $(3,-1)$:
 \begin{lstlisting}
 P a = {4,2};
 P b = {3,-1};
 cout << abs(b-a) << "\n"; // 3.16228
 \end{lstlisting}
 
-The function $\texttt{arg}(v)$ calculates the
-angle of a vector $v=(x,y)$ with respect to the x axis.
-The function gives the angle in radians,
-where $r$ radians equals $180 r/\pi$ degrees.
-The angle of a vector that points to the right is 0,
-and angles decrease clockwise and increase
-counterclockwise.
+Hàm $\texttt{arg}(v)$ tính
+góc của một vectơ $v=(x,y)$ so với trục x.
+Hàm trả về góc theo radian,
+trong đó $r$ radian bằng $180 r/\pi$ độ.
+Góc của một vectơ hướng sang phải là 0,
+và góc giảm theo chiều kim đồng hồ, tăng
+ngược chiều kim đồng hồ.
 
-The function $\texttt{polar}(s,a)$ constructs a vector
-whose length is $s$ and that points to an angle $a$.
-A vector can be rotated by an angle $a$
-by multiplying it by a vector with length 1 and angle $a$.
+Hàm $\texttt{polar}(s,a)$ tạo một vectơ
+có độ dài $s$ và hướng theo góc $a$.
+Một vectơ có thể được quay một góc $a$
+bằng cách nhân nó với một vectơ có độ dài 1 và góc $a$.
 
-The following code calculates the angle of
-the vector $(4,2)$, rotates it $1/2$ radians
-counterclockwise, and then calculates the angle again:
+Đoạn mã sau tính góc của
+vectơ $(4,2)$, quay nó $1/2$ radian
+ngược chiều kim đồng hồ, rồi tính lại góc:
 
 \begin{lstlisting}
 P v = {4,2};
@@ -223,19 +223,19 @@ v *= polar(1.0,0.5);
 cout << arg(v) << "\n"; // 0.963648
 \end{lstlisting}
 
-\section{Points and lines}
+\section{Điểm và đường thẳng}
 
 \index{cross product}
 
-The \key{cross product} $a \times b$ of vectors
-$a=(x_1,y_1)$ and $b=(x_2,y_2)$ is calculated
-using the formula $x_1 y_2 - x_2 y_1$.
-The cross product tells us whether $b$
-turns left (positive value), does not turn (zero)
-or turns right (negative value)
-when it is placed directly after $a$.
+\key{Tích có hướng (cross product)} $a \times b$ của các vectơ
+$a=(x_1,y_1)$ và $b=(x_2,y_2)$ được tính
+bằng công thức $x_1 y_2 - x_2 y_1$.
+Tích có hướng cho biết liệu $b$
+rẽ trái (giá trị dương), không rẽ (bằng không)
+hay rẽ phải (giá trị âm)
+khi nó được đặt ngay sau $a$.
 
-The following picture illustrates the above cases:
+Hình sau minh họa các trường hợp trên:
 \begin{center}
 \begin{tikzpicture}[scale=0.45]
 
@@ -266,10 +266,10 @@ The following picture illustrates the above cases:
 \end{center}
 
 \noindent
-For example, in the first case
-$a=(4,2)$ and $b=(1,2)$.
-The following code calculates the cross product
-using the class \texttt{complex}:
+Ví dụ, trong trường hợp đầu tiên
+$a=(4,2)$ và $b=(1,2)$.
+Đoạn mã sau tính tích có hướng
+bằng lớp \texttt{complex}:
 
 \begin{lstlisting}
 P a = {4,2};
@@ -277,24 +277,24 @@ P b = {1,2};
 C p = (conj(a)*b).Y; // 6
 \end{lstlisting}
 
-The above code works, because
-the function \texttt{conj} negates the y coordinate
-of a vector,
-and when the vectors $(x_1,-y_1)$ and $(x_2,y_2)$
-are multiplied together, the y coordinate
-of the result is $x_1 y_2 - x_2 y_1$.
+Đoạn mã trên hoạt động vì
+hàm \texttt{conj} đổi dấu tọa độ y
+của một vectơ,
+và khi các vectơ $(x_1,-y_1)$ và $(x_2,y_2)$
+được nhân với nhau, tọa độ y
+của kết quả là $x_1 y_2 - x_2 y_1$.
 
-\subsubsection{Point location}
+\subsubsection{Vị trí điểm}
 
-Cross products can be used to test
-whether a point is located on the left or right
-side of a line.
-Assume that the line goes through points
-$s_1$ and $s_2$, we are looking from $s_1$
-to $s_2$ and the point is $p$.
+Tích có hướng có thể được dùng để kiểm tra
+một điểm nằm bên trái hay bên phải
+của một đường thẳng.
+Giả sử đường thẳng đi qua các điểm
+$s_1$ và $s_2$, ta nhìn từ $s_1$
+đến $s_2$ và điểm cần xét là $p$.
 
-For example, in the following picture,
-$p$ is on the left side of the line:
+Ví dụ, trong hình sau,
+$p$ nằm bên trái đường thẳng:
 \begin{center}
 \begin{tikzpicture}[scale=0.45]
 \draw[dashed,thick,->] (0,-3)--(12,6);
@@ -307,31 +307,31 @@ $p$ is on the left side of the line:
 \end{tikzpicture}
 \end{center}
 
-The cross product $(p-s_1) \times (p-s_2)$
-tells us the location of the point $p$.
-If the cross product is positive,
-$p$ is located on the left side,
-and if the cross product is negative,
-$p$ is located on the right side.
-Finally, if the cross product is zero,
-points $s_1$, $s_2$ and $p$ are on the same line.
+Tích có hướng $(p-s_1) \times (p-s_2)$
+cho ta biết vị trí của điểm $p$.
+Nếu tích có hướng dương,
+$p$ nằm bên trái,
+và nếu tích có hướng âm,
+$p$ nằm bên phải.
+Cuối cùng, nếu tích có hướng bằng không,
+các điểm $s_1$, $s_2$ và $p$ nằm trên cùng một đường thẳng.
 
-\subsubsection{Line segment intersection}
+\subsubsection{Giao của đoạn thẳng}
 
 \index{line segment intersection}
 
-Next we consider the problem of testing
-whether two line segments
-$ab$ and $cd$ intersect. The possible cases are:
+Tiếp theo ta xét bài toán kiểm tra
+hai đoạn thẳng
+$ab$ và $cd$ có cắt nhau hay không. Các trường hợp có thể là:
 
-\textit{Case 1:}
-The line segments are on the same line
-and they overlap each other.
-In this case, there is an infinite number of
-intersection points.
-For example, in the following picture,
-all points between $c$ and $b$ are
-intersection points:
+\textit{Trường hợp 1:}
+Các đoạn thẳng nằm trên cùng một đường thẳng
+và chồng lên nhau.
+Trong trường hợp này, có vô số
+điểm giao.
+Ví dụ, trong hình sau,
+mọi điểm giữa $c$ và $b$ đều là
+điểm giao:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \draw (1.5,1.5)--(6,3);
@@ -347,16 +347,16 @@ intersection points:
 \end{tikzpicture}
 \end{center}
 
-In this case, we can use cross products to
-check if all points are on the same line.
-After this, we can sort the points and check
-whether the line segments overlap each other.
+Trong trường hợp này, ta có thể dùng tích có hướng để
+kiểm tra mọi điểm có nằm trên cùng một đường thẳng hay không.
+Sau đó, ta có thể sắp xếp các điểm và kiểm tra
+hai đoạn thẳng có chồng lên nhau hay không.
 
-\textit{Case 2:}
-The line segments have a common vertex
-that is the only intersection point.
-For example, in the following picture the
-intersection point is $b=c$:
+\textit{Trường hợp 2:}
+Các đoạn thẳng có một đỉnh chung
+và đó là điểm giao duy nhất.
+Ví dụ, trong hình sau,
+điểm giao là $b=c$:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -372,16 +372,16 @@ intersection point is $b=c$:
 \end{tikzpicture}
 \end{center}
 
-This case is easy to check, because
-there are only four possibilities
-for the intersection point:
-$a=c$, $a=d$, $b=c$ and $b=d$.
+Trường hợp này dễ kiểm tra, vì
+chỉ có bốn khả năng
+cho điểm giao:
+$a=c$, $a=d$, $b=c$ và $b=d$.
 
-\textit{Case 3:}
-There is exactly one intersection point
-that is not a vertex of any line segment.
-In the following picture, the point $p$
-is the intersection point:
+\textit{Trường hợp 3:}
+Có đúng một điểm giao
+không phải là đỉnh của bất kỳ đoạn thẳng nào.
+Trong hình sau, điểm $p$
+là điểm giao:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \draw (0,1)--(6,3);
@@ -399,25 +399,25 @@ is the intersection point:
 \end{tikzpicture}
 \end{center}
 
-In this case, the line segments intersect
-exactly when both points $c$ and $d$ are
-on different sides of a line through $a$ and $b$,
-and points $a$ and $b$ are on different
-sides of a line through $c$ and $d$.
-We can use cross products to check this.
+Trong trường hợp này, các đoạn thẳng cắt nhau
+khi và chỉ khi hai điểm $c$ và $d$
+nằm ở hai phía khác nhau của đường thẳng qua $a$ và $b$,
+và các điểm $a$ và $b$ nằm ở hai phía khác nhau
+của đường thẳng qua $c$ và $d$.
+Ta có thể dùng tích có hướng để kiểm tra điều này.
 
-\subsubsection{Point distance from a line}
+\subsubsection{Khoảng cách từ điểm đến đường thẳng}
 
-Another feature of cross products is that
-the area of a triangle can be calculated
-using the formula
+Một tính chất khác của tích có hướng là
+diện tích của một tam giác có thể được tính
+bằng công thức
 \[\frac{| (a-c) \times (b-c) |}{2},\]
-where $a$, $b$ and $c$ are the vertices of the triangle.
-Using this fact, we can derive a formula
-for calculating the shortest distance between a point and a line.
-For example, in the following picture $d$ is the
-shortest distance between the point $p$ and the line
-that is defined by the points $s_1$ and $s_2$:
+trong đó $a$, $b$ và $c$ là các đỉnh của tam giác.
+Dùng sự thật này, ta có thể suy ra công thức
+tính khoảng cách ngắn nhất giữa một điểm và một đường thẳng.
+Ví dụ, trong hình sau, $d$ là
+khoảng cách ngắn nhất giữa điểm $p$ và đường thẳng
+được xác định bởi các điểm $s_1$ và $s_2$:
 \begin{center}
 \begin{tikzpicture}[scale=0.75]
 \draw (-2,-1)--(6,3);
@@ -432,22 +432,22 @@ that is defined by the points $s_1$ and $s_2$:
 \end{tikzpicture}
 \end{center}
 
-The area of the triangle whose vertices are
-$s_1$, $s_2$ and $p$ can be calculated in two ways:
-it is both
-$\frac{1}{2} |s_2-s_1| d$ and
+Diện tích của tam giác có các đỉnh
+$s_1$, $s_2$ và $p$ có thể được tính theo hai cách:
+nó vừa là
+$\frac{1}{2} |s_2-s_1| d$ và
 $\frac{1}{2} ((s_1-p) \times (s_2-p))$.
-Thus, the shortest distance is
+Do đó, khoảng cách ngắn nhất là
 \[ d = \frac{(s_1-p) \times (s_2-p)}{|s_2-s_1|} .\]
 
-\subsubsection{Point inside a polygon}
+\subsubsection{Điểm bên trong đa giác}
 
-Let us now consider the problem of
-testing whether a point is located inside or outside
-a polygon.
-For example, in the following picture point $a$
-is inside the polygon and point $b$ is outside
-the polygon.
+Bây giờ xét bài toán
+kiểm tra một điểm nằm bên trong hay bên ngoài
+một đa giác.
+Ví dụ, trong hình sau, điểm $a$
+nằm bên trong đa giác và điểm $b$ nằm bên ngoài
+đa giác.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.75]
@@ -461,17 +461,17 @@ the polygon.
 \end{tikzpicture}
 \end{center}
 
-A convenient way to solve the problem is to
-send a \emph{ray} from the point to an arbitrary direction
-and calculate the number of times it touches
-the boundary of the polygon.
-If the number is odd,
-the point is inside the polygon,
-and if the number is even,
-the point is outside the polygon.
+Một cách thuận tiện để giải bài toán là
+bắn một \emph{tia} từ điểm đó theo một hướng tùy ý
+và tính số lần tia chạm
+biên của đa giác.
+Nếu số lần là lẻ,
+điểm nằm bên trong đa giác,
+và nếu số lần là chẵn,
+điểm nằm bên ngoài đa giác.
 
 \begin{samepage}
-For example, we could send the following rays:
+Ví dụ, ta có thể bắn các tia sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.75]
 \draw (0,0)--(2,2)--(5,1)--(2,3)--(1,2)--(-1,2)--(1,4)--(-2,4)--(-2,1)--(-3,3)--(-4,0)--(0,0);
@@ -490,28 +490,28 @@ For example, we could send the following rays:
 \end{center}
 \end{samepage}
 
-The rays from $a$ touch 1 and 3 times
-the boundary of the polygon,
-so $a$ is inside the polygon.
-Correspondingly, the rays from $b$
-touch 0 and 2 times the boundary of the polygon,
-so $b$ is outside the polygon.
+Các tia từ $a$ chạm biên đa giác
+1 và 3 lần,
+nên $a$ nằm bên trong đa giác.
+Tương ứng, các tia từ $b$
+chạm biên đa giác 0 và 2 lần,
+nên $b$ nằm bên ngoài đa giác.
 
-\section{Polygon area}
+\section{Diện tích đa giác}
 
-A general formula for calculating the area
-of a polygon, sometimes called the \key{shoelace formula},
-is as follows: \index{shoelace formula}
+Một công thức tổng quát để tính diện tích
+của một đa giác, đôi khi gọi là \key{công thức dây giày (shoelace formula)},
+là như sau: \index{shoelace formula}
 \[\frac{1}{2} |\sum_{i=1}^{n-1} (p_i \times p_{i+1})| =
 \frac{1}{2} |\sum_{i=1}^{n-1} (x_i y_{i+1} - x_{i+1} y_i)|, \]
-Here the vertices are
+Ở đây các đỉnh là
 $p_1=(x_1,y_1)$, $p_2=(x_2,y_2)$, $\ldots$, $p_n=(x_n,y_n)$
-in such an order that
-$p_i$ and $p_{i+1}$ are adjacent vertices on the boundary
-of the polygon,
-and the first and last vertex is the same, i.e., $p_1=p_n$.
+theo thứ tự sao cho
+$p_i$ và $p_{i+1}$ là các đỉnh kề nhau trên biên
+của đa giác,
+và đỉnh đầu tiên cùng đỉnh cuối cùng trùng nhau, tức là $p_1=p_n$.
 
-For example, the area of the polygon
+Ví dụ, diện tích của đa giác
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \filldraw (4,1.4) circle (2pt);
@@ -527,13 +527,13 @@ For example, the area of the polygon
 \path[draw] (4,1.4) -- (7,3.4) -- (5,5.4) -- (2,4.4) -- (4,3.4) -- (4,1.4);
 \end{tikzpicture}
 \end{center}
-is
+là
 \[\frac{|(2\cdot5-5\cdot4)+(5\cdot3-7\cdot5)+(7\cdot1-4\cdot3)+(4\cdot3-4\cdot1)+(4\cdot4-2\cdot3)|}{2} = 17/2.\]
 
-The idea of the formula is to go through trapezoids
-whose one side is a side of the polygon,
-and another side lies on the horizontal line $y=0$.
-For example:
+Ý tưởng của công thức là duyệt qua các hình thang
+có một cạnh là một cạnh của đa giác,
+và một cạnh khác nằm trên đường ngang $y=0$.
+Ví dụ:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \path[draw,fill=lightgray] (5,5.4) -- (7,3.4) -- (7,0) -- (5,0) -- (5,5.4);
@@ -551,35 +551,35 @@ For example:
 \draw (0,0) -- (10,0);
 \end{tikzpicture}
 \end{center}
-The area of such a trapezoid is
+Diện tích của một hình thang như vậy là
 \[(x_{i+1}-x_{i}) \frac{y_i+y_{i+1}}{2},\]
-where the vertices of the polygon are $p_i$ and $p_{i+1}$.
-If $x_{i+1}>x_{i}$, the area is positive,
-and if $x_{i+1}<x_{i}$, the area is negative.
+trong đó các đỉnh của đa giác là $p_i$ và $p_{i+1}$.
+Nếu $x_{i+1}>x_{i}$, diện tích là dương,
+và nếu $x_{i+1}<x_{i}$, diện tích là âm.
 
-The area of the polygon is the sum of areas of
-all such trapezoids, which yields the formula
+Diện tích của đa giác là tổng diện tích của
+tất cả các hình thang như vậy, dẫn đến công thức
 \[|\sum_{i=1}^{n-1} (x_{i+1}-x_{i}) \frac{y_i+y_{i+1}}{2}| =
 \frac{1}{2} |\sum_{i=1}^{n-1} (x_i y_{i+1} - x_{i+1} y_i)|.\]
 
-Note that the absolute value of the sum is taken,
-because the value of the sum may be positive or negative,
-depending on whether we walk clockwise or counterclockwise
-along the boundary of the polygon.
+Lưu ý rằng ta lấy giá trị tuyệt đối của tổng,
+vì giá trị của tổng có thể dương hoặc âm,
+tùy vào việc ta đi theo chiều kim đồng hồ hay ngược chiều kim đồng hồ
+dọc theo biên của đa giác.
 
-\subsubsection{Pick's theorem}
+\subsubsection{Định lý Pick}
 
 \index{Pick's theorem}
 
-\key{Pick's theorem} provides another way to calculate
-the area of a polygon provided that all vertices 
-of the polygon have integer coordinates.
-According to Pick's theorem, the area of the polygon is
+\key{Định lý Pick (Pick's theorem)} cung cấp một cách khác để tính
+diện tích của một đa giác với điều kiện mọi đỉnh
+của đa giác có tọa độ nguyên.
+Theo định lý Pick, diện tích của đa giác là
 \[ a + b/2 -1,\]
-where $a$ is the number of integer points inside the polygon
-and $b$ is the number of integer points on the boundary of the polygon.
+trong đó $a$ là số điểm nguyên bên trong đa giác
+và $b$ là số điểm nguyên trên biên của đa giác.
 
-For example, the area of the polygon
+Ví dụ, diện tích của đa giác
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \filldraw (4,1.4) circle (2pt);
@@ -609,27 +609,27 @@ For example, the area of the polygon
 \filldraw (5,2.4) circle (2pt);
 \end{tikzpicture}
 \end{center}
-is $6+7/2-1=17/2$.
+là $6+7/2-1=17/2$.
 
-\section{Distance functions}
+\section{Hàm khoảng cách}
 
 \index{distance function}
 \index{Euclidean distance}
 \index{Manhattan distance}
 
-A \key{distance function} defines the distance between
-two points.
-The usual distance function is the
-\key{Euclidean distance} where the distance between
-points $(x_1,y_1)$ and $(x_2,y_2)$ is
+Một \key{hàm khoảng cách} định nghĩa khoảng cách giữa
+hai điểm.
+Hàm khoảng cách thông dụng là
+\key{khoảng cách Euclid (Euclidean distance)}, trong đó khoảng cách giữa
+các điểm $(x_1,y_1)$ và $(x_2,y_2)$ là
 \[\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.\]
-An alternative distance function is the
-\key{Manhattan distance}
-where the distance between points
-$(x_1,y_1)$ and $(x_2,y_2)$ is
+Một hàm khoảng cách khác là
+\key{khoảng cách Manhattan (Manhattan distance)},
+trong đó khoảng cách giữa các điểm
+$(x_1,y_1)$ và $(x_2,y_2)$ là
 \[|x_1-x_2|+|y_1-y_2|.\]
 \begin{samepage}
-For example, consider the following picture:
+Ví dụ, xét hình sau:
 \begin{center}
 \begin{tikzpicture}
 
@@ -650,41 +650,41 @@ For example, consider the following picture:
 \draw[dashed] (5+2,1) -- (5+2,2);
 \draw[dashed] (5+2,2) -- (5+5,2);
 
-\node at (3.5,-0.5) {Euclidean distance};
-\node at (5+3.5,-0.5) {Manhattan distance};
+\node at (3.5,-0.5) {Khoảng cách Euclid};
+\node at (5+3.5,-0.5) {Khoảng cách Manhattan};
 \end{tikzpicture}
 \end{center}
 \end{samepage}
-The Euclidean distance between the points is
+Khoảng cách Euclid giữa hai điểm là
 \[\sqrt{(5-2)^2+(2-1)^2}=\sqrt{10}\]
-and the Manhattan distance is
+và khoảng cách Manhattan là
 \[|5-2|+|2-1|=4.\]
-The following picture shows regions that are within a distance of 1
-from the center point, using the Euclidean and Manhattan distances:
+Hình sau cho thấy các vùng có khoảng cách không quá 1
+từ điểm trung tâm, khi dùng khoảng cách Euclid và Manhattan:
 \begin{center}
 \begin{tikzpicture}
 
 \draw[fill=gray!20] (0,0) circle [radius=1];
 \draw[fill] (0,0) circle [radius=0.05];
 
-\node at (0,-1.5) {Euclidean distance};
+\node at (0,-1.5) {Khoảng cách Euclid};
 
 \draw[fill=gray!20] (5+0,1) -- (5-1,0) -- (5+0,-1) -- (5+1,0) -- (5+0,1);
 \draw[fill] (5,0) circle [radius=0.05];
-\node at (5,-1.5) {Manhattan distance};
+\node at (5,-1.5) {Khoảng cách Manhattan};
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Rotating coordinates}
+\subsubsection{Xoay tọa độ}
 
-Some problems are easier to solve if
-Manhattan distances are used instead of Euclidean distances.
-As an example, consider a problem where we are given
-$n$ points in the two-dimensional plane
-and our task is to calculate the maximum Manhattan
-distance between any two points.
+Một số bài toán dễ giải hơn nếu
+dùng khoảng cách Manhattan thay vì khoảng cách Euclid.
+Ví dụ, xét một bài toán trong đó ta được cho
+$n$ điểm trên mặt phẳng hai chiều
+và nhiệm vụ là tính khoảng cách Manhattan lớn nhất
+giữa hai điểm bất kỳ.
 
-For example, consider the following set of points:
+Ví dụ, xét tập điểm sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.65]
 \draw[color=gray] (-1,-1) grid (4,4);
@@ -700,8 +700,8 @@ For example, consider the following set of points:
 \node at (3,0.5) {$D$};
 \end{tikzpicture}
 \end{center}
-The maximum Manhattan distance is 5
-between points $B$ and $C$:
+Khoảng cách Manhattan lớn nhất là 5
+giữa các điểm $B$ và $C$:
 \begin{center}
 \begin{tikzpicture}[scale=0.65]
 \draw[color=gray] (-1,-1) grid (4,4);
@@ -720,11 +720,11 @@ between points $B$ and $C$:
 \end{tikzpicture}
 \end{center}
 
-A useful technique related to Manhattan distances
-is to rotate all coordinates 45 degrees so that
-a point $(x,y)$ becomes $(x+y,y-x)$.
-For example, after rotating the above points,
-the result is:
+Một kỹ thuật hữu ích liên quan đến khoảng cách Manhattan
+là xoay mọi tọa độ 45 độ sao cho
+một điểm $(x,y)$ trở thành $(x+y,y-x)$.
+Ví dụ, sau khi xoay các điểm trên,
+kết quả là:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.6]
@@ -741,7 +741,7 @@ the result is:
 \node at (4,-2.5) {$D$};
 \end{tikzpicture}
 \end{center}
-And the maximum distance is as follows:
+Và khoảng cách lớn nhất là như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.6]
 \draw[color=gray] (0,-3) grid (7,3);
@@ -760,23 +760,23 @@ And the maximum distance is as follows:
 \end{tikzpicture}
 \end{center}
 
-Consider two points $p_1=(x_1,y_1)$ and $p_2=(x_2,y_2)$ whose rotated
-coordinates are $p'_1=(x'_1,y'_1)$ and $p'_2=(x'_2,y'_2)$.
-Now there are two ways to express the Manhattan distance
-between $p_1$ and $p_2$:
+Xét hai điểm $p_1=(x_1,y_1)$ và $p_2=(x_2,y_2)$ có
+tọa độ sau khi xoay là $p'_1=(x'_1,y'_1)$ và $p'_2=(x'_2,y'_2)$.
+Bây giờ có hai cách biểu diễn khoảng cách Manhattan
+giữa $p_1$ và $p_2$:
 \[|x_1-x_2|+|y_1-y_2| = \max(|x'_1-x'_2|,|y'_1-y'_2|)\]
 
-For example, if $p_1=(1,0)$ and $p_2=(3,3)$,
-the rotated coordinates are $p'_1=(1,-1)$ and $p'_2=(6,0)$
-and the Manhattan distance is
+Ví dụ, nếu $p_1=(1,0)$ và $p_2=(3,3)$,
+tọa độ sau khi xoay là $p'_1=(1,-1)$ và $p'_2=(6,0)$,
+và khoảng cách Manhattan là
 \[|1-3|+|0-3| = \max(|1-6|,|-1-0|) = 5.\]
 
-The rotated coordinates provide a simple way
-to operate with Manhattan distances, because we can
-consider x and y coordinates separately.
-To maximize the Manhattan distance between two points,
-we should find two points whose
-rotated coordinates maximize the value of
+Tọa độ sau khi xoay cung cấp một cách đơn giản
+để thao tác với khoảng cách Manhattan, vì ta có thể
+xét riêng tọa độ x và y.
+Để cực đại hóa khoảng cách Manhattan giữa hai điểm,
+ta nên tìm hai điểm sao cho
+tọa độ sau khi xoay của chúng cực đại hóa giá trị
 \[\max(|x'_1-x'_2|,|y'_1-y'_2|).\]
-This is easy, because either the horizontal or vertical
-difference of the rotated coordinates has to be maximum.
+Điều này dễ làm, vì hoặc hiệu theo phương ngang hoặc hiệu theo phương dọc
+của các tọa độ sau khi xoay phải đạt lớn nhất.

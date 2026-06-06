@@ -1,21 +1,21 @@
-\chapter{Strong connectivity}
+\chapter{Liên thông mạnh}
 
 \index{strongly connected graph}
 
-In a directed graph,
-the edges can be traversed in one direction only,
-so even if the graph is connected,
-this does not guarantee that there would be
-a path from a node to another node.
-For this reason, it is meaningful to define a new concept
-that requires more than connectivity.
+Trong đồ thị có hướng,
+các cạnh chỉ có thể được đi theo một chiều,
+vì vậy ngay cả khi đồ thị liên thông,
+điều đó cũng không đảm bảo rằng sẽ có
+đường đi từ một đỉnh đến một đỉnh khác.
+Vì lý do này, ta cần định nghĩa một khái niệm mới
+mạnh hơn tính liên thông.
 
-A graph is \key{strongly connected}
-if there is a path from any node to all
-other nodes in the graph.
-For example, in the following picture,
-the left graph is strongly connected
-while the right graph is not.
+Một đồ thị là \key{liên thông mạnh}
+nếu có đường đi từ bất kỳ đỉnh nào đến mọi
+đỉnh khác trong đồ thị.
+Ví dụ, trong hình sau,
+đồ thị bên trái là liên thông mạnh
+còn đồ thị bên phải thì không.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -41,21 +41,21 @@ while the right graph is not.
 \end{tikzpicture}
 \end{center}
 
-The right graph is not strongly connected
-because, for example, there is no path
-from node 2 to node 1.
+Đồ thị bên phải không liên thông mạnh
+vì, chẳng hạn, không có đường đi
+từ đỉnh 2 đến đỉnh 1.
 
 \index{strongly connected component}
 \index{component graph}
 
-The \key{strongly connected components}
-of a graph divide the graph into strongly connected
-parts that are as large as possible.
-The strongly connected components form an
-acyclic \key{component graph} that represents
-the deep structure of the original graph.
+Các \key{thành phần liên thông mạnh} (strongly connected components)
+của một đồ thị chia đồ thị thành các phần liên thông mạnh
+lớn nhất có thể.
+Các thành phần liên thông mạnh tạo thành một
+\key{đồ thị thành phần} có hướng không chu trình,
+biểu diễn cấu trúc sâu hơn của đồ thị ban đầu.
 
-For example, for the graph
+Ví dụ, với đồ thị
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
 \node[draw, circle] (1) at (-1,1) {$7$};
@@ -78,7 +78,7 @@ For example, for the graph
 \path[draw,thick,->] (6) -- (7);
 \end{tikzpicture}
 \end{center}
-the strongly connected components are as follows:
+các thành phần liên thông mạnh như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (-1,1) {$7$};
@@ -106,7 +106,7 @@ the strongly connected components are as follows:
 \draw [red,thick,dashed,line width=2pt] (-6.5,0.5) rectangle (-7.5,-0.5);
 \end{tikzpicture}
 \end{center}
-The corresponding component graph is as follows:
+Đồ thị thành phần tương ứng như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (-3,1) {$B$};
@@ -121,44 +121,44 @@ The corresponding component graph is as follows:
 \path[draw,thick,->] (3) -- (4);
 \end{tikzpicture}
 \end{center}
-The components are $A=\{1,2\}$,
-$B=\{3,6,7\}$, $C=\{4\}$ and $D=\{5\}$.
+Các thành phần là $A=\{1,2\}$,
+$B=\{3,6,7\}$, $C=\{4\}$ và $D=\{5\}$.
 
-A component graph is an acyclic, directed graph,
-so it is easier to process than the original graph.
-Since the graph does not contain cycles,
-we can always construct a topological sort and
-use dynamic programming techniques like those
-presented in Chapter 16.
+Đồ thị thành phần là một đồ thị có hướng không chu trình,
+vì vậy nó dễ xử lý hơn đồ thị ban đầu.
+Vì đồ thị không chứa chu trình,
+ta luôn có thể xây dựng một thứ tự topo và
+dùng các kỹ thuật quy hoạch động như những kỹ thuật
+đã trình bày trong Chương 16.
 
-\section{Kosaraju's algorithm}
+\section{Thuật toán Kosaraju}
 
 \index{Kosaraju's algorithm}
 
-\key{Kosaraju's algorithm}\footnote{According to \cite{aho83},
-S. R. Kosaraju invented this algorithm in 1978
-but did not publish it. In 1981, the same algorithm was rediscovered
-and published by M. Sharir \cite{sha81}.} is an efficient
-method for finding the strongly connected components
-of a directed graph.
-The algorithm performs two depth-first searches:
-the first search constructs a list of nodes
-according to the structure of the graph,
-and the second search forms the strongly connected components.
+\key{Thuật toán Kosaraju} (Kosaraju's algorithm)\footnote{Theo \cite{aho83},
+S. R. Kosaraju phát minh thuật toán này vào năm 1978
+nhưng không công bố. Năm 1981, cùng thuật toán được M. Sharir
+phát hiện lại và công bố \cite{sha81}.} là một
+phương pháp hiệu quả để tìm các thành phần liên thông mạnh
+của một đồ thị có hướng.
+Thuật toán thực hiện hai lần tìm kiếm theo chiều sâu:
+lần tìm kiếm thứ nhất xây dựng một danh sách các đỉnh
+theo cấu trúc của đồ thị,
+và lần tìm kiếm thứ hai tạo ra các thành phần liên thông mạnh.
 
-\subsubsection{Search 1}
+\subsubsection{Tìm kiếm 1}
 
-The first phase of Kosaraju's algorithm constructs
-a list of nodes in the order in which a
-depth-first search processes them.
-The algorithm goes through the nodes,
-and begins a depth-first search at each 
-unprocessed node.
-Each node will be added to the list
-after it has been processed.
+Pha thứ nhất của thuật toán Kosaraju xây dựng
+một danh sách các đỉnh theo thứ tự mà một
+tìm kiếm theo chiều sâu xử lý chúng.
+Thuật toán duyệt qua các đỉnh
+và bắt đầu một tìm kiếm theo chiều sâu tại mỗi
+đỉnh chưa được xử lý.
+Mỗi đỉnh sẽ được thêm vào danh sách
+sau khi nó đã được xử lý.
 
-In the example graph, the nodes are processed
-in the following order:
+Trong đồ thị ví dụ, các đỉnh được xử lý
+theo thứ tự sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
 \node[draw, circle] (1) at (-1,1) {$7$};
@@ -190,14 +190,14 @@ in the following order:
 \end{tikzpicture}
 \end{center}
 
-The notation $x/y$ means that
-processing the node started
-at time $x$ and finished at time $y$.
-Thus, the corresponding list is as follows:
+Ký hiệu $x/y$ có nghĩa là
+việc xử lý đỉnh bắt đầu
+tại thời điểm $x$ và kết thúc tại thời điểm $y$.
+Do đó, danh sách tương ứng như sau:
 
 \begin{tabular}{ll}
 \\
-node & processing time \\
+đỉnh & thời điểm xử lý \\
 \hline
 4 & 5 \\
 5 & 6 \\
@@ -209,23 +209,23 @@ node & processing time \\
 \\
 \end{tabular}
 % 
-% In the second phase of the algorithm,
-% the nodes will be processed
-% in reverse order: $[3,7,6,1,2,5,4]$.
+% Trong pha thứ hai của thuật toán,
+% các đỉnh sẽ được xử lý
+% theo thứ tự ngược: $[3,7,6,1,2,5,4]$.
 
-\subsubsection{Search 2}
+\subsubsection{Tìm kiếm 2}
 
-The second phase of the algorithm
-forms the strongly connected components
-of the graph.
-First, the algorithm reverses every
-edge in the graph.
-This guarantees that during the second search,
-we will always find strongly connected
-components that do not have extra nodes.
+Pha thứ hai của thuật toán
+tạo ra các thành phần liên thông mạnh
+của đồ thị.
+Trước hết, thuật toán đảo chiều mọi
+cạnh trong đồ thị.
+Điều này đảm bảo rằng trong lần tìm kiếm thứ hai,
+ta luôn tìm được các thành phần liên thông mạnh
+không chứa thêm đỉnh thừa.
 
-After reversing the edges,
-the example graph is as follows:
+Sau khi đảo chiều các cạnh,
+đồ thị ví dụ như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
 \node[draw, circle] (1) at (-1,1) {$7$};
@@ -249,17 +249,17 @@ the example graph is as follows:
 \end{tikzpicture}
 \end{center}
 
-After this, the algorithm goes through
-the list of nodes created by the first search,
-in \emph{reverse} order.
-If a node does not belong to a component,
-the algorithm creates a new component
-and starts a depth-first search
-that adds all new nodes found during the search
-to the new component.
+Sau đó, thuật toán duyệt qua
+danh sách các đỉnh được tạo bởi lần tìm kiếm thứ nhất,
+theo thứ tự \emph{ngược}.
+Nếu một đỉnh chưa thuộc thành phần nào,
+thuật toán tạo một thành phần mới
+và bắt đầu một tìm kiếm theo chiều sâu
+để thêm mọi đỉnh mới tìm được trong lần tìm kiếm
+vào thành phần mới đó.
 
-In the example graph, the first component
-begins at node 3:
+Trong đồ thị ví dụ, thành phần đầu tiên
+bắt đầu tại đỉnh 3:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -286,13 +286,13 @@ begins at node 3:
 \end{tikzpicture}
 \end{center}
 
-Note that since all edges are reversed,
-the component does not ''leak'' to other parts in the graph.
+Lưu ý rằng vì mọi cạnh đã bị đảo chiều,
+thành phần này không ''rò'' sang các phần khác của đồ thị.
 
 \begin{samepage}
-The next nodes in the list are nodes 7 and 6,
-but they already belong to a component,
-so the next new component begins at node 1:
+Các đỉnh tiếp theo trong danh sách là 7 và 6,
+nhưng chúng đã thuộc một thành phần,
+vì vậy thành phần mới tiếp theo bắt đầu tại đỉnh 1:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -324,8 +324,8 @@ so the next new component begins at node 1:
 \end{samepage}
 
 \begin{samepage}
-Finally, the algorithm processes nodes 5 and 4
-that create the remaining strongly connected components:
+Cuối cùng, thuật toán xử lý các đỉnh 5 và 4,
+tạo ra các thành phần liên thông mạnh còn lại:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -356,34 +356,34 @@ that create the remaining strongly connected components:
 \end{center}
 \end{samepage}
 
-The time complexity of the algorithm is $O(n+m)$,
-because the algorithm
-performs two depth-first searches.
+Độ phức tạp thời gian của thuật toán là $O(n+m)$,
+vì thuật toán
+thực hiện hai lần tìm kiếm theo chiều sâu.
 
-\section{2SAT problem}
+\section{Bài toán 2SAT}
 
 \index{2SAT problem}
 
-Strong connectivity is also linked with the
-\key{2SAT problem}\footnote{The algorithm presented here was
-introduced in \cite{asp79}.
-There is also another well-known linear-time algorithm \cite{eve75}
-that is based on backtracking.}.
-In this problem, we are given a logical formula
+Tính liên thông mạnh cũng liên quan đến
+\key{bài toán 2SAT}\footnote{Thuật toán được trình bày ở đây
+được giới thiệu trong \cite{asp79}.
+Cũng có một thuật toán tuyến tính nổi tiếng khác \cite{eve75}
+dựa trên quay lui.}.
+Trong bài toán này, ta được cho một công thức logic
 \[
 (a_1 \lor b_1) \land (a_2 \lor b_2) \land \cdots \land (a_m \lor b_m),
 \]
-where each $a_i$ and $b_i$ is either a logical variable
+trong đó mỗi $a_i$ và $b_i$ hoặc là một biến logic
 ($x_1,x_2,\ldots,x_n$)
-or a negation of a logical variable
+hoặc là phủ định của một biến logic
 ($\lnot x_1, \lnot x_2, \ldots, \lnot x_n$).
-The symbols ''$\land$'' and ''$\lor$'' denote
-logical operators ''and'' and ''or''.
-Our task is to assign each variable a value
-so that the formula is true, or state
-that this is not possible.
+Các ký hiệu ''$\land$'' và ''$\lor$'' biểu diễn
+các toán tử logic ''và'' và ''hoặc''.
+Nhiệm vụ của ta là gán cho mỗi biến một giá trị
+sao cho công thức đúng, hoặc kết luận
+rằng điều này là không thể.
 
-For example, the formula
+Ví dụ, công thức
 \[
 L_1 = (x_2 \lor \lnot x_1) \land
       (\lnot x_1 \lor \lnot x_2) \land
@@ -391,7 +391,7 @@ L_1 = (x_2 \lor \lnot x_1) \land
       (\lnot x_2 \lor \lnot x_3) \land
       (x_1 \lor x_4)
 \]
-is true when the variables are assigned as follows:
+đúng khi các biến được gán như sau:
 
 \[
 \begin{cases}
@@ -402,34 +402,34 @@ x_4 = \textrm{true} \\
 \end{cases}
 \]
 
-However, the formula
+Tuy nhiên, công thức
 \[
 L_2 = (x_1 \lor x_2) \land
       (x_1 \lor \lnot x_2) \land
       (\lnot x_1 \lor x_3) \land
       (\lnot x_1 \lor \lnot x_3)
 \]
-is always false, regardless of how we
-assign the values.
-The reason for this is that we cannot
-choose a value for $x_1$
-without creating a contradiction.
-If $x_1$ is false, both $x_2$ and $\lnot x_2$
-should be true which is impossible,
-and if $x_1$ is true, both $x_3$ and $\lnot x_3$
-should be true which is also impossible.
+luôn sai, bất kể ta
+gán các giá trị như thế nào.
+Lý do là ta không thể
+chọn một giá trị cho $x_1$
+mà không tạo ra mâu thuẫn.
+Nếu $x_1$ sai, cả $x_2$ và $\lnot x_2$
+đều phải đúng, điều này là không thể,
+còn nếu $x_1$ đúng, cả $x_3$ và $\lnot x_3$
+đều phải đúng, điều này cũng không thể.
 
-The 2SAT problem can be represented as a graph
-whose nodes correspond to
-variables $x_i$ and negations $\lnot x_i$,
-and edges determine the connections
-between the variables.
-Each pair $(a_i \lor b_i)$ generates two edges:
-$\lnot a_i \to b_i$ and $\lnot b_i \to a_i$.
-This means that if $a_i$ does not hold,
-$b_i$ must hold, and vice versa.
+Bài toán 2SAT có thể được biểu diễn dưới dạng một đồ thị
+có các đỉnh tương ứng với
+các biến $x_i$ và các phủ định $\lnot x_i$,
+còn các cạnh xác định các liên hệ
+giữa các biến.
+Mỗi cặp $(a_i \lor b_i)$ sinh ra hai cạnh:
+$\lnot a_i \to b_i$ và $\lnot b_i \to a_i$.
+Điều này có nghĩa là nếu $a_i$ không đúng,
+$b_i$ phải đúng, và ngược lại.
 
-The graph for the formula $L_1$ is:
+Đồ thị cho công thức $L_1$ là:
 \\
 \begin{center}
 \begin{tikzpicture}[scale=1.0,minimum size=2pt]
@@ -454,7 +454,7 @@ The graph for the formula $L_1$ is:
 \path[draw,thick,->] (7) -- (5);
 \end{tikzpicture}
 \end{center}
-And the graph for the formula $L_2$ is:
+Và đồ thị cho công thức $L_2$ là:
 \\
 \begin{center}
 \begin{tikzpicture}[scale=1.0,minimum size=2pt]
@@ -476,47 +476,46 @@ And the graph for the formula $L_2$ is:
 \end{tikzpicture}
 \end{center}
 
-The structure of the graph tells us whether
-it is possible to assign the values
-of the variables so
-that the formula is true.
-It turns out that this can be done
-exactly when there are no nodes
-$x_i$ and $\lnot x_i$ such that
-both nodes belong to the
-same strongly connected component.
-If there are such nodes,
-the graph contains
-a path from $x_i$ to $\lnot x_i$
-and also a path from $\lnot x_i$ to $x_i$,
-so both $x_i$ and $\lnot x_i$ should be true
-which is not possible.
+Cấu trúc của đồ thị cho ta biết liệu
+có thể gán giá trị
+cho các biến sao cho
+công thức đúng hay không.
+Hóa ra điều này thực hiện được
+khi và chỉ khi không có cặp đỉnh
+$x_i$ và $\lnot x_i$ nào mà
+cả hai cùng thuộc
+một thành phần liên thông mạnh.
+Nếu có các đỉnh như vậy,
+đồ thị chứa
+một đường đi từ $x_i$ đến $\lnot x_i$
+và cũng có một đường đi từ $\lnot x_i$ đến $x_i$,
+vì vậy cả $x_i$ và $\lnot x_i$ đều phải đúng,
+điều này là không thể.
 
-In the graph of the formula $L_1$
-there are no nodes $x_i$ and $\lnot x_i$
-such that both nodes 
-belong to the same strongly connected component,
-so a solution exists.
-In the graph of the formula $L_2$
-all nodes belong to the same strongly connected component,
-so a solution does not exist.
+Trong đồ thị của công thức $L_1$,
+không có cặp đỉnh $x_i$ và $\lnot x_i$ nào
+cùng thuộc một thành phần liên thông mạnh,
+vì vậy tồn tại lời giải.
+Trong đồ thị của công thức $L_2$,
+mọi đỉnh đều thuộc cùng một thành phần liên thông mạnh,
+vì vậy không tồn tại lời giải.
 
-If a solution exists, the values for the variables
-can be found by going through the nodes of the
-component graph in a reverse topological sort order.
-At each step, we process a component 
-that does not contain edges that lead to an
-unprocessed component.
-If the variables in the component
-have not been assigned values,
-their values will be determined
-according to the values in the component,
-and if they already have values,
-they remain unchanged.
-The process continues until each variable
-has been assigned a value.
+Nếu tồn tại lời giải, có thể tìm giá trị cho các biến
+bằng cách duyệt qua các đỉnh của
+đồ thị thành phần theo thứ tự topo ngược.
+Ở mỗi bước, ta xử lý một thành phần
+không có cạnh dẫn đến một
+thành phần chưa xử lý.
+Nếu các biến trong thành phần đó
+chưa được gán giá trị,
+giá trị của chúng sẽ được xác định
+theo các giá trị trong thành phần,
+còn nếu chúng đã có giá trị,
+chúng được giữ nguyên.
+Quá trình tiếp tục cho đến khi mỗi biến
+đã được gán một giá trị.
 
-The component graph for the formula $L_1$ is as follows:
+Đồ thị thành phần cho công thức $L_1$ như sau:
 \begin{center}
 \begin{tikzpicture}[scale=1.0]
 \node[draw, circle] (1) at (0,0) {$A$};
@@ -530,34 +529,34 @@ The component graph for the formula $L_1$ is as follows:
 \end{tikzpicture}
 \end{center}
 
-The components are
+Các thành phần là
 $A = \{\lnot x_4\}$,
 $B = \{x_1, x_2, \lnot x_3\}$,
-$C = \{\lnot x_1, \lnot x_2, x_3\}$ and
+$C = \{\lnot x_1, \lnot x_2, x_3\}$ và
 $D = \{x_4\}$.
-When constructing the solution,
-we first process the component $D$
-where $x_4$ becomes true.
-After this, we process the component $C$
-where $x_1$ and $x_2$ become false
-and $x_3$ becomes true.
-All variables have been assigned values,
-so the remaining components $A$ and $B$
-do not change the variables.
+Khi xây dựng lời giải,
+trước tiên ta xử lý thành phần $D$,
+nơi $x_4$ trở thành đúng.
+Sau đó, ta xử lý thành phần $C$,
+nơi $x_1$ và $x_2$ trở thành sai
+và $x_3$ trở thành đúng.
+Mọi biến đã được gán giá trị,
+vì vậy các thành phần còn lại $A$ và $B$
+không làm thay đổi các biến.
 
-Note that this method works, because the
-graph has a special structure:
-if there are paths from node $x_i$ to node $x_j$
-and from node $x_j$ to node $\lnot x_j$,
-then node $x_i$ never becomes true.
-The reason for this is that there is also
-a path from node $\lnot x_j$ to node $\lnot x_i$,
-and both $x_i$ and $x_j$ become false.
+Lưu ý rằng phương pháp này hoạt động vì
+đồ thị có một cấu trúc đặc biệt:
+nếu có đường đi từ đỉnh $x_i$ đến đỉnh $x_j$
+và từ đỉnh $x_j$ đến đỉnh $\lnot x_j$,
+thì đỉnh $x_i$ sẽ không bao giờ trở thành đúng.
+Lý do là cũng có
+một đường đi từ đỉnh $\lnot x_j$ đến đỉnh $\lnot x_i$,
+và cả $x_i$ lẫn $x_j$ đều trở thành sai.
 
 \index{3SAT problem}
 
-A more difficult problem is the \key{3SAT problem},
-where each part of the formula is of the form
+Một bài toán khó hơn là \key{bài toán 3SAT},
+trong đó mỗi phần của công thức có dạng
 $(a_i \lor b_i \lor c_i)$.
-This problem is NP-hard, so no efficient algorithm
-for solving the problem is known.
+Bài toán này là NP-khó, vì vậy hiện chưa biết thuật toán hiệu quả nào
+để giải nó.

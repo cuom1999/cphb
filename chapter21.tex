@@ -1,19 +1,19 @@
-\chapter{Number theory}
+\chapter{Lý thuyết số}
 
 \index{number theory}
 
-\key{Number theory} is a branch of mathematics
-that studies integers.
-Number theory is a fascinating field,
-because many questions involving integers
-are very difficult to solve even if they
-seem simple at first glance.
+\key{Lý thuyết số} là một nhánh của toán học
+nghiên cứu các số nguyên.
+Lý thuyết số là một lĩnh vực hấp dẫn,
+vì nhiều câu hỏi liên quan đến số nguyên
+rất khó giải dù ban đầu
+trông có vẻ đơn giản.
 
-As an example, consider the following equation:
+Ví dụ, xét phương trình sau:
 \[x^3 + y^3 + z^3 = 33\]
-It is easy to find three real numbers $x$, $y$ and $z$
-that satisfy the equation.
-For example, we can choose
+Dễ tìm ba số thực $x$, $y$ và $z$
+thỏa mãn phương trình.
+Ví dụ, ta có thể chọn
 \[
 \begin{array}{lcl}
 x = 3, \\
@@ -21,145 +21,144 @@ y = \sqrt[3]{3}, \\
 z = \sqrt[3]{3}.\\
 \end{array}
 \]
-However, it is an open problem in number theory
-if there are any three
-\emph{integers} $x$, $y$ and $z$
-that would satisfy the equation \cite{bec07}.
+Tuy nhiên, trong lý thuyết số, việc có tồn tại ba
+\emph{số nguyên} $x$, $y$ và $z$
+thỏa mãn phương trình hay không vẫn là một bài toán mở \cite{bec07}.
 
-In this chapter, we will focus on basic concepts
-and algorithms in number theory.
-Throughout the chapter, we will assume that all numbers
-are integers, if not otherwise stated.
+Trong chương này, ta sẽ tập trung vào các khái niệm
+và thuật toán cơ bản trong lý thuyết số.
+Trong toàn bộ chương, ta sẽ giả sử rằng mọi số
+đều là số nguyên, trừ khi có nói khác đi.
 
-\section{Primes and factors}
+\section{Số nguyên tố và ước}
 
 \index{divisibility}
 \index{factor}
 \index{divisor}
 
-A number $a$ is called a \key{factor} or a \key{divisor} of a number $b$
-if $a$ divides $b$.
-If $a$ is a factor of $b$,
-we write $a \mid b$, and otherwise we write $a \nmid b$.
-For example, the factors of 24 are
-1, 2, 3, 4, 6, 8, 12 and 24.
+Một số $a$ được gọi là \key{ước} của số $b$
+nếu $a$ chia hết $b$.
+Nếu $a$ là ước của $b$,
+ta viết $a \mid b$, ngược lại ta viết $a \nmid b$.
+Ví dụ, các ước của 24 là
+1, 2, 3, 4, 6, 8, 12 và 24.
 
 \index{prime}
 \index{prime decomposition}
 
-A number $n>1$ is a \key{prime}
-if its only positive factors are 1 and $n$.
-For example, 7, 19 and 41 are primes,
-but 35 is not a prime, because $5 \cdot 7 = 35$.
-For every number $n>1$, there is a unique
-\key{prime factorization}
+Một số $n>1$ là \key{số nguyên tố}
+nếu các ước dương duy nhất của nó là 1 và $n$.
+Ví dụ, 7, 19 và 41 là các số nguyên tố,
+nhưng 35 không phải số nguyên tố, vì $5 \cdot 7 = 35$.
+Với mọi số $n>1$, tồn tại duy nhất một
+\key{phân tích thừa số nguyên tố}
 \[ n = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_k^{\alpha_k},\]
-where $p_1,p_2,\ldots,p_k$ are distinct primes and
-$\alpha_1,\alpha_2,\ldots,\alpha_k$ are positive numbers.
-For example, the prime factorization for 84 is
+trong đó $p_1,p_2,\ldots,p_k$ là các số nguyên tố phân biệt và
+$\alpha_1,\alpha_2,\ldots,\alpha_k$ là các số dương.
+Ví dụ, phân tích thừa số nguyên tố của 84 là
 \[84 = 2^2 \cdot 3^1 \cdot 7^1.\]
 
-The \key{number of factors} of a number $n$ is
+\key{Số lượng ước} của một số $n$ là
 \[\tau(n)=\prod_{i=1}^k (\alpha_i+1),\]
-because for each prime $p_i$, there are
-$\alpha_i+1$ ways to choose how many times
-it appears in the factor.
-For example, the number of factors
-of 84 is
+vì với mỗi số nguyên tố $p_i$, có
+$\alpha_i+1$ cách chọn số lần
+nó xuất hiện trong một ước.
+Ví dụ, số lượng ước
+của 84 là
 $\tau(84)=3 \cdot 2 \cdot 2 = 12$.
-The factors are
-1, 2, 3, 4, 6, 7, 12, 14, 21, 28, 42 and 84.
+Các ước là
+1, 2, 3, 4, 6, 7, 12, 14, 21, 28, 42 và 84.
 
-The \key{sum of factors} of $n$ is
+\key{Tổng các ước} của $n$ là
 \[\sigma(n)=\prod_{i=1}^k (1+p_i+\ldots+p_i^{\alpha_i}) = \prod_{i=1}^k \frac{p_i^{a_i+1}-1}{p_i-1},\]
-where the latter formula is based on the geometric progression formula.
-For example, the sum of factors of 84 is
+trong đó công thức sau dựa trên công thức cấp số nhân.
+Ví dụ, tổng các ước của 84 là
 \[\sigma(84)=\frac{2^3-1}{2-1} \cdot \frac{3^2-1}{3-1} \cdot \frac{7^2-1}{7-1} = 7 \cdot 4 \cdot 8 = 224.\]
 
-The \key{product of factors} of $n$ is
+\key{Tích các ước} của $n$ là
 \[\mu(n)=n^{\tau(n)/2},\]
-because we can form $\tau(n)/2$ pairs from the factors,
-each with product $n$.
-For example, the factors of 84
-produce the pairs
-$1 \cdot 84$, $2 \cdot 42$, $3 \cdot 28$, etc.,
-and the product of the factors is $\mu(84)=84^6=351298031616$.
+vì ta có thể tạo $\tau(n)/2$ cặp từ các ước,
+mỗi cặp có tích bằng $n$.
+Ví dụ, các ước của 84
+tạo ra các cặp
+$1 \cdot 84$, $2 \cdot 42$, $3 \cdot 28$, v.v.,
+và tích các ước là $\mu(84)=84^6=351298031616$.
 
 \index{perfect number}
 
-A number $n$ is called a \key{perfect number} if $n=\sigma(n)-n$,
-i.e., $n$ equals the sum of its factors
-between $1$ and $n-1$.
-For example, 28 is a perfect number,
-because $28=1+2+4+7+14$.
+Một số $n$ được gọi là \key{số hoàn hảo} nếu $n=\sigma(n)-n$,
+tức là $n$ bằng tổng các ước của nó
+nằm giữa $1$ và $n-1$.
+Ví dụ, 28 là một số hoàn hảo,
+vì $28=1+2+4+7+14$.
 
-\subsubsection{Number of primes}
+\subsubsection{Số lượng số nguyên tố}
 
-It is easy to show that there is an infinite number
-of primes.
-If the number of primes would be finite,
-we could construct a set $P=\{p_1,p_2,\ldots,p_n\}$
-that would contain all the primes.
-For example, $p_1=2$, $p_2=3$, $p_3=5$, and so on.
-However, using $P$, we could form a new prime
+Dễ chứng minh rằng có vô hạn
+số nguyên tố.
+Nếu số lượng số nguyên tố là hữu hạn,
+ta có thể xây dựng một tập $P=\{p_1,p_2,\ldots,p_n\}$
+chứa tất cả các số nguyên tố.
+Ví dụ, $p_1=2$, $p_2=3$, $p_3=5$, v.v.
+Tuy nhiên, dùng $P$, ta có thể tạo một số nguyên tố mới
 \[p_1 p_2 \cdots p_n+1\]
-that is larger than all elements in $P$.
-This is a contradiction, and the number of primes
-has to be infinite.
+lớn hơn mọi phần tử trong $P$.
+Đây là một mâu thuẫn, nên số lượng số nguyên tố
+phải là vô hạn.
 
-\subsubsection{Density of primes}
+\subsubsection{Mật độ số nguyên tố}
 
-The density of primes means how often there are primes
-among the numbers.
-Let $\pi(n)$ denote the number of primes between
-$1$ and $n$. For example, $\pi(10)=4$, because
-there are 4 primes between $1$ and $10$: 2, 3, 5 and 7.
+Mật độ số nguyên tố cho biết các số nguyên tố xuất hiện
+thường xuyên như thế nào trong các số.
+Gọi $\pi(n)$ là số lượng số nguyên tố giữa
+$1$ và $n$. Ví dụ, $\pi(10)=4$, vì
+có 4 số nguyên tố giữa $1$ và $10$: 2, 3, 5 và 7.
 
-It is possible to show that
+Có thể chứng minh rằng
 \[\pi(n) \approx \frac{n}{\ln n},\]
-which means that primes are quite frequent.
-For example, the number of primes between
-$1$ and $10^6$ is $\pi(10^6)=78498$,
-and $10^6 / \ln 10^6 \approx 72382$.
+điều này nghĩa là số nguyên tố xuất hiện khá thường xuyên.
+Ví dụ, số lượng số nguyên tố giữa
+$1$ và $10^6$ là $\pi(10^6)=78498$,
+và $10^6 / \ln 10^6 \approx 72382$.
 
-\subsubsection{Conjectures}
+\subsubsection{Các giả thuyết}
 
-There are many \emph{conjectures} involving primes.
-Most people think that the conjectures are true,
-but nobody has been able to prove them.
-For example, the following conjectures are famous:
+Có nhiều \emph{giả thuyết} liên quan đến số nguyên tố.
+Phần lớn mọi người cho rằng các giả thuyết này đúng,
+nhưng chưa ai chứng minh được chúng.
+Ví dụ, các giả thuyết sau rất nổi tiếng:
 
 \begin{itemize}
 \index{Goldbach's conjecture}
-\item \key{Goldbach's conjecture}:
-Each even integer $n>2$ can be represented as a
-sum $n=a+b$ so that both $a$ and $b$ are primes.
+\item \key{Giả thuyết Goldbach}:
+Mỗi số nguyên chẵn $n>2$ có thể được biểu diễn dưới dạng
+tổng $n=a+b$ sao cho cả $a$ và $b$ đều là số nguyên tố.
 \index{twin prime}
-\item \key{Twin prime conjecture}:
-There is an infinite number of pairs
-of the form $\{p,p+2\}$,
-where both $p$ and $p+2$ are primes.
+\item \key{Giả thuyết số nguyên tố sinh đôi}:
+Có vô hạn cặp
+dạng $\{p,p+2\}$,
+trong đó cả $p$ và $p+2$ đều là số nguyên tố.
 \index{Legendre's conjecture}
-\item \key{Legendre's conjecture}:
-There is always a prime between numbers
-$n^2$ and $(n+1)^2$, where $n$ is any positive integer.
+\item \key{Giả thuyết Legendre}:
+Luôn có một số nguyên tố giữa các số
+$n^2$ và $(n+1)^2$, trong đó $n$ là một số nguyên dương bất kỳ.
 \end{itemize}
 
-\subsubsection{Basic algorithms}
+\subsubsection{Các thuật toán cơ bản}
 
-If a number $n$ is not prime,
-it can be represented as a product $a \cdot b$,
-where $a \le \sqrt n$ or $b \le \sqrt n$,
-so it certainly has a factor between $2$ and $\lfloor \sqrt n \rfloor$.
-Using this observation, we can both test
-if a number is prime and find the prime factorization
-of a number in $O(\sqrt n)$ time.
+Nếu một số $n$ không phải số nguyên tố,
+nó có thể được biểu diễn dưới dạng tích $a \cdot b$,
+trong đó $a \le \sqrt n$ hoặc $b \le \sqrt n$,
+nên chắc chắn nó có một ước giữa $2$ và $\lfloor \sqrt n \rfloor$.
+Dùng nhận xét này, ta vừa có thể kiểm tra
+một số có phải số nguyên tố hay không, vừa tìm được phân tích thừa số nguyên tố
+của một số trong thời gian $O(\sqrt n)$.
 
-The following function \texttt{prime} checks
-if the given number $n$ is prime.
-The function attempts to divide $n$ by
-all numbers between $2$ and $\lfloor \sqrt n \rfloor$,
-and if none of them divides $n$, then $n$ is prime.
+Hàm \texttt{prime} sau kiểm tra
+số $n$ cho trước có phải số nguyên tố hay không.
+Hàm thử chia $n$ cho
+tất cả các số giữa $2$ và $\lfloor \sqrt n \rfloor$,
+và nếu không số nào chia hết $n$, thì $n$ là số nguyên tố.
 
 \begin{lstlisting}
 bool prime(int n) {
@@ -172,14 +171,14 @@ bool prime(int n) {
 \end{lstlisting}
 
 \noindent
-The following function \texttt{factors}
-constructs a vector that contains the prime
-factorization of $n$.
-The function divides $n$ by its prime factors,
-and adds them to the vector.
-The process ends when the remaining number $n$
-has no factors between $2$ and $\lfloor \sqrt n \rfloor$.
-If $n>1$, it is prime and the last factor.
+Hàm \texttt{factors} sau
+xây dựng một vector chứa phân tích
+thừa số nguyên tố của $n$.
+Hàm chia $n$ cho các thừa số nguyên tố của nó,
+và thêm chúng vào vector.
+Quá trình kết thúc khi số $n$ còn lại
+không có ước nào giữa $2$ và $\lfloor \sqrt n \rfloor$.
+Nếu $n>1$, nó là số nguyên tố và là thừa số cuối cùng.
 
 \begin{lstlisting}
 vector<int> factors(int n) {
@@ -195,38 +194,38 @@ vector<int> factors(int n) {
 }
 \end{lstlisting}
 
-Note that each prime factor appears in the vector
-as many times as it divides the number.
-For example, $24=2^3 \cdot 3$,
-so the result of the function is $[2,2,2,3]$.
+Lưu ý rằng mỗi thừa số nguyên tố xuất hiện trong vector
+đúng số lần nó chia số đó.
+Ví dụ, $24=2^3 \cdot 3$,
+nên kết quả của hàm là $[2,2,2,3]$.
 
-\subsubsection{Sieve of Eratosthenes}
+\subsubsection{Sàng Eratosthenes}
 
 \index{sieve of Eratosthenes}
 
-The \key{sieve of Eratosthenes}
+\key{Sàng Eratosthenes}
 %\footnote{Eratosthenes (c. 276 BC -- c. 194 BC) was a Greek mathematician.}
-is a preprocessing
-algorithm that builds an array using which we
-can efficiently check if a given number between $2 \ldots n$
-is prime and, if it is not, find one prime factor of the number.
+thực hiện tiền xử lý
+bằng cách xây dựng một mảng để ta
+có thể kiểm tra hiệu quả một số cho trước trong khoảng $2 \ldots n$
+có phải số nguyên tố hay không, và nếu không, tìm một thừa số nguyên tố của số đó.
 
-The algorithm builds an array $\texttt{sieve}$
-whose positions $2,3,\ldots,n$ are used.
-The value $\texttt{sieve}[k]=0$ means
-that $k$ is prime,
-and the value $\texttt{sieve}[k] \neq 0$
-means that $k$ is not a prime and one
-of its prime factors is $\texttt{sieve}[k]$.
+Thuật toán xây dựng một mảng $\texttt{sieve}$
+sử dụng các vị trí $2,3,\ldots,n$.
+Giá trị $\texttt{sieve}[k]=0$ nghĩa là
+$k$ là số nguyên tố,
+và giá trị $\texttt{sieve}[k] \neq 0$
+nghĩa là $k$ không phải số nguyên tố và một
+thừa số nguyên tố của nó là $\texttt{sieve}[k]$.
 
-The algorithm iterates through the numbers
-$2 \ldots n$ one by one.
-Always when a new prime $x$ is found,
-the algorithm records that the multiples
-of $x$ ($2x,3x,4x,\ldots$) are not primes,
-because the number $x$ divides them.
+Thuật toán duyệt lần lượt các số
+$2 \ldots n$.
+Mỗi khi tìm thấy một số nguyên tố mới $x$,
+thuật toán ghi nhận rằng các bội
+của $x$ ($2x,3x,4x,\ldots$) không phải số nguyên tố,
+vì số $x$ chia hết chúng.
 
-For example, if $n=20$, the array is as follows:
+Ví dụ, nếu $n=20$, mảng như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -277,10 +276,10 @@ For example, if $n=20$, the array is as follows:
 \end{tikzpicture}
 \end{center}
 
-The following code implements the sieve of
+Đoạn mã sau cài đặt sàng
 Eratosthenes.
-The code assumes that each element of
-\texttt{sieve} is initially zero.
+Đoạn mã giả sử rằng mỗi phần tử của
+\texttt{sieve} ban đầu bằng không.
 
 \begin{lstlisting}
 for (int x = 2; x <= n; x++) {
@@ -291,46 +290,47 @@ for (int x = 2; x <= n; x++) {
 }
 \end{lstlisting}
 
-The inner loop of the algorithm is executed
-$n/x$ times for each value of $x$.
-Thus, an upper bound for the running time
-of the algorithm is the harmonic sum
+Vòng lặp trong của thuật toán được thực hiện
+$n/x$ lần với mỗi giá trị $x$.
+Vì vậy, một cận trên cho thời gian chạy
+của thuật toán là tổng điều hòa
 \[\sum_{x=2}^n n/x = n/2 + n/3 + n/4 + \cdots + n/n = O(n \log n).\]
 
 \index{harmonic sum}
 
-In fact, the algorithm is more efficient,
-because the inner loop will be executed only if
-the number $x$ is prime.
-It can be shown that the running time of the
-algorithm is only $O(n \log \log n)$,
-a complexity very near to $O(n)$. 
+Thực ra, thuật toán hiệu quả hơn,
+vì vòng lặp trong chỉ được thực hiện nếu
+số $x$ là số nguyên tố.
+Có thể chứng minh rằng thời gian chạy của
+thuật toán chỉ là $O(n \log \log n)$,
+một độ phức tạp rất gần với $O(n)$.
 
-\subsubsection{Euclid's algorithm}
+\subsubsection{Thuật toán Euclid}
 
 \index{greatest common divisor}
 \index{least common multiple}
 \index{Euclid's algorithm}
 
-The \key{greatest common divisor} of
-numbers $a$ and $b$, $\gcd(a,b)$,
-is the greatest number that divides both $a$ and $b$,
-and the \key{least common multiple} of
-$a$ and $b$, $\textrm{lcm}(a,b)$,
-is the smallest number that is divisible by
-both $a$ and $b$.
-For example,
-$\gcd(24,36)=12$ and
+\key{Ước chung lớn nhất} của
+hai số $a$ và $b$, $\gcd(a,b)$,
+là số lớn nhất chia hết cả $a$ và $b$,
+và \key{bội chung nhỏ nhất} của
+$a$ và $b$, $\textrm{lcm}(a,b)$,
+là số nhỏ nhất chia hết cho
+cả $a$ và $b$.
+Ví dụ,
+$\gcd(24,36)=12$ và
 $\textrm{lcm}(24,36)=72$.
 
-The greatest common divisor and the least common multiple
-are connected as follows:
+Ước chung lớn nhất và bội chung nhỏ nhất
+có liên hệ như sau:
 \[\textrm{lcm}(a,b)=\frac{ab}{\textrm{gcd}(a,b)}\]
 
-\key{Euclid's algorithm}\footnote{Euclid was a Greek mathematician who
-lived in about 300 BC. This is perhaps the first known algorithm in history.} provides an efficient way
-to find the greatest common divisor of two numbers.
-The algorithm is based on the following formula:
+\key{Thuật toán Euclid}\footnote{Euclid là một nhà toán học Hy Lạp
+sống vào khoảng năm 300 trước Công nguyên. Đây có lẽ là thuật toán đầu tiên được biết đến trong lịch sử.}
+cung cấp một cách hiệu quả
+để tìm ước chung lớn nhất của hai số.
+Thuật toán dựa trên công thức sau:
 \begin{equation*}
     \textrm{gcd}(a,b) = \begin{cases}
                a        & b = 0\\
@@ -338,11 +338,11 @@ The algorithm is based on the following formula:
            \end{cases}
 \end{equation*}
 
-For example,
+Ví dụ,
 \[\textrm{gcd}(24,36) = \textrm{gcd}(36,24)
 = \textrm{gcd}(24,12) = \textrm{gcd}(12,0)=12.\]
 
-The algorithm can be implemented as follows:
+Thuật toán có thể được cài đặt như sau:
 \begin{lstlisting}
 int gcd(int a, int b) {
     if (b == 0) return a;
@@ -350,53 +350,53 @@ int gcd(int a, int b) {
 }
 \end{lstlisting}
 
-It can be shown that Euclid's algorithm works
-in $O(\log n)$ time, where $n=\min(a,b)$.
-The worst case for the algorithm is
-the case when $a$ and $b$ are consecutive Fibonacci numbers.
-For example,
+Có thể chứng minh rằng thuật toán Euclid chạy
+trong thời gian $O(\log n)$, trong đó $n=\min(a,b)$.
+Trường hợp xấu nhất của thuật toán là
+khi $a$ và $b$ là hai số Fibonacci liên tiếp.
+Ví dụ,
 \[\textrm{gcd}(13,8)=\textrm{gcd}(8,5)
 =\textrm{gcd}(5,3)=\textrm{gcd}(3,2)=\textrm{gcd}(2,1)=\textrm{gcd}(1,0)=1.\]
 
-\subsubsection{Euler's totient function}
+\subsubsection{Hàm phi Euler}
 
 \index{coprime}
 \index{Euler's totient function}
 
-Numbers $a$ and $b$ are \key{coprime}
-if $\textrm{gcd}(a,b)=1$.
-\key{Euler's totient function} $\varphi(n)$
+Hai số $a$ và $b$ là \key{nguyên tố cùng nhau}
+nếu $\textrm{gcd}(a,b)=1$.
+\key{Hàm phi Euler} $\varphi(n)$
 %\footnote{Euler presented this function in 1763.}
-gives the number of coprime numbers to $n$
-between $1$ and $n$.
-For example, $\varphi(12)=4$,
-because 1, 5, 7 and 11
-are coprime to 12.
+cho biết số lượng các số nguyên tố cùng nhau với $n$
+nằm giữa $1$ và $n$.
+Ví dụ, $\varphi(12)=4$,
+vì 1, 5, 7 và 11
+nguyên tố cùng nhau với 12.
 
-The value of $\varphi(n)$ can be calculated
-from the prime factorization of $n$
-using the formula
+Giá trị của $\varphi(n)$ có thể được tính
+từ phân tích thừa số nguyên tố của $n$
+bằng công thức
 \[ \varphi(n) = \prod_{i=1}^k p_i^{\alpha_i-1}(p_i-1). \]
-For example, $\varphi(12)=2^1 \cdot (2-1) \cdot 3^0 \cdot (3-1)=4$.
-Note that $\varphi(n)=n-1$ if $n$ is prime.
+Ví dụ, $\varphi(12)=2^1 \cdot (2-1) \cdot 3^0 \cdot (3-1)=4$.
+Lưu ý rằng $\varphi(n)=n-1$ nếu $n$ là số nguyên tố.
 
-\section{Modular arithmetic}
+\section{Số học modulo}
 
 \index{modular arithmetic}
 
-In \key{modular arithmetic},
-the set of numbers is limited so
-that only numbers $0,1,2,\ldots,m-1$ are used,
-where $m$ is a constant.
-Each number $x$ is
-represented by the number $x \bmod m$:
-the remainder after dividing $x$ by $m$.
-For example, if $m=17$, then $75$
-is represented by $75 \bmod 17 = 7$.
+Trong \key{số học modulo},
+tập các số được giới hạn sao cho
+chỉ dùng các số $0,1,2,\ldots,m-1$,
+trong đó $m$ là một hằng số.
+Mỗi số $x$ được
+biểu diễn bởi số $x \bmod m$:
+phần dư sau khi chia $x$ cho $m$.
+Ví dụ, nếu $m=17$, thì $75$
+được biểu diễn bởi $75 \bmod 17 = 7$.
 
-Often we can take remainders before doing
-calculations.
-In particular, the following formulas hold:
+Thông thường ta có thể lấy phần dư trước khi
+thực hiện tính toán.
+Cụ thể, các công thức sau đúng:
 \[
 \begin{array}{rcl}
 (x+y) \bmod m & = & (x \bmod m + y \bmod m) \bmod m \\
@@ -406,27 +406,27 @@ x^n \bmod m & = & (x \bmod m)^n \bmod m \\
 \end{array}
 \]
 
-\subsubsection{Modular exponentiation}
+\subsubsection{Lũy thừa modulo}
 
-There is often need to efficiently calculate
-the value of $x^n \bmod m$.
-This can be done in $O(\log n)$ time
-using the following recursion:
+Ta thường cần tính hiệu quả
+giá trị $x^n \bmod m$.
+Điều này có thể thực hiện trong thời gian $O(\log n)$
+bằng đệ quy sau:
 \begin{equation*}
     x^n = \begin{cases}
                1        & n = 0\\
-               x^{n/2} \cdot x^{n/2} & \text{$n$ is even}\\
-               x^{n-1} \cdot x & \text{$n$ is odd}
+               x^{n/2} \cdot x^{n/2} & \text{$n$ chẵn}\\
+               x^{n-1} \cdot x & \text{$n$ lẻ}
            \end{cases}
 \end{equation*}
 
-It is important that in the case of an even $n$,
-the value of $x^{n/2}$ is calculated only once.
-This guarantees that the time complexity of the
-algorithm is $O(\log n)$, because $n$ is always halved
-when it is even.
+Điều quan trọng là trong trường hợp $n$ chẵn,
+giá trị $x^{n/2}$ chỉ được tính một lần.
+Điều này đảm bảo rằng độ phức tạp thời gian của
+thuật toán là $O(\log n)$, vì $n$ luôn bị chia đôi
+khi nó chẵn.
 
-The following function calculates the value of
+Hàm sau tính giá trị
 $x^n \bmod m$:
 
 \begin{lstlisting}
@@ -439,89 +439,89 @@ int modpow(int x, int n, int m) {
 }
 \end{lstlisting}
 
-\subsubsection{Fermat's theorem and Euler's theorem}
+\subsubsection{Định lý Fermat và định lý Euler}
 
 \index{Fermat's theorem}
 \index{Euler's theorem}
 
-\key{Fermat's theorem}
+\key{Định lý Fermat}
 %\footnote{Fermat discovered this theorem in 1640.}
-states that
+phát biểu rằng
 \[x^{m-1} \bmod m = 1\]
-when $m$ is prime and $x$ and $m$ are coprime.
-This also yields
+khi $m$ là số nguyên tố và $x$ nguyên tố cùng nhau với $m$.
+Điều này cũng suy ra
 \[x^k \bmod m = x^{k \bmod (m-1)} \bmod m.\]
-More generally, \key{Euler's theorem}
+Tổng quát hơn, \key{định lý Euler}
 %\footnote{Euler published this theorem in 1763.}
-states that
+phát biểu rằng
 \[x^{\varphi(m)} \bmod m = 1\]
-when $x$ and $m$ are coprime.
-Fermat's theorem follows from Euler's theorem,
-because if $m$ is a prime, then $\varphi(m)=m-1$.
+khi $x$ và $m$ nguyên tố cùng nhau.
+Định lý Fermat suy ra từ định lý Euler,
+vì nếu $m$ là số nguyên tố, thì $\varphi(m)=m-1$.
 
-\subsubsection{Modular inverse}
+\subsubsection{Nghịch đảo modulo}
 
 \index{modular inverse}
 
-The inverse of $x$ modulo $m$
-is a number $x^{-1}$ such that
+Nghịch đảo của $x$ modulo $m$
+là một số $x^{-1}$ sao cho
 \[ x x^{-1} \bmod m = 1. \]
-For example, if $x=6$ and $m=17$,
-then $x^{-1}=3$, because $6\cdot3 \bmod 17=1$.
+Ví dụ, nếu $x=6$ và $m=17$,
+thì $x^{-1}=3$, vì $6\cdot3 \bmod 17=1$.
 
-Using modular inverses, we can divide numbers
-modulo $m$, because division by $x$
-corresponds to multiplication by $x^{-1}$.
-For example, to evaluate the value of $36/6 \bmod 17$,
-we can use the formula $2 \cdot 3 \bmod 17$,
-because $36 \bmod 17 = 2$ and $6^{-1} \bmod 17 = 3$.
+Dùng nghịch đảo modulo, ta có thể chia các số
+theo modulo $m$, vì chia cho $x$
+tương ứng với nhân với $x^{-1}$.
+Ví dụ, để tính giá trị $36/6 \bmod 17$,
+ta có thể dùng công thức $2 \cdot 3 \bmod 17$,
+vì $36 \bmod 17 = 2$ và $6^{-1} \bmod 17 = 3$.
 
-However, a modular inverse does not always exist.
-For example, if $x=2$ and $m=4$, the equation
+Tuy nhiên, nghịch đảo modulo không phải lúc nào cũng tồn tại.
+Ví dụ, nếu $x=2$ và $m=4$, phương trình
 \[ x x^{-1} \bmod m = 1 \]
-cannot be solved, because all multiples of 2
-are even and the remainder can never be 1 when $m=4$.
-It turns out that the value of $x^{-1} \bmod m$
-can be calculated exactly when $x$ and $m$ are coprime.
+không thể giải, vì mọi bội của 2
+đều chẵn và phần dư không bao giờ có thể là 1 khi $m=4$.
+Hóa ra giá trị $x^{-1} \bmod m$
+có thể được tính chính xác khi $x$ và $m$ nguyên tố cùng nhau.
 
-If a modular inverse exists, it can be
-calculated using the formula
+Nếu nghịch đảo modulo tồn tại, nó có thể được
+tính bằng công thức
 \[
 x^{-1} = x^{\varphi(m)-1}.
 \]
-If $m$ is prime, the formula becomes
+Nếu $m$ là số nguyên tố, công thức trở thành
 \[
 x^{-1} = x^{m-2}.
 \]
-For example,
+Ví dụ,
 \[6^{-1} \bmod 17 =6^{17-2} \bmod 17 = 3.\]
 
-This formula allows us to efficiently calculate
-modular inverses using the modular exponentation algorithm.
-The formula can be derived using Euler's theorem.
-First, the modular inverse should satisfy the following equation:
+Công thức này cho phép ta tính hiệu quả
+nghịch đảo modulo bằng thuật toán lũy thừa modulo.
+Công thức có thể được suy ra bằng định lý Euler.
+Trước hết, nghịch đảo modulo phải thỏa mãn phương trình sau:
 \[
 x x^{-1} \bmod m = 1.
 \]
-On the other hand, according to Euler's theorem,
+Mặt khác, theo định lý Euler,
 \[
 x^{\varphi(m)} \bmod m =  xx^{\varphi(m)-1} \bmod m = 1,
 \]
-so the numbers $x^{-1}$ and $x^{\varphi(m)-1}$ are equal.
+nên các số $x^{-1}$ và $x^{\varphi(m)-1}$ bằng nhau.
 
-\subsubsection{Computer arithmetic}
+\subsubsection{Số học trong máy tính}
 
-In programming, unsigned integers are represented modulo $2^k$,
-where $k$ is the number of bits of the data type.
-A usual consequence of this is that a number wraps around
-if it becomes too large.
+Trong lập trình, số nguyên không dấu được biểu diễn modulo $2^k$,
+trong đó $k$ là số bit của kiểu dữ liệu.
+Một hệ quả thường gặp là số sẽ bị quay vòng
+nếu nó trở nên quá lớn.
 
-For example, in C++, numbers of type \texttt{unsigned int}
-are represented modulo $2^{32}$.
-The following code declares an \texttt{unsigned int}
-variable whose value is $123456789$.
-After this, the value will be multiplied by itself,
-and the result is
+Ví dụ, trong C++, các số kiểu \texttt{unsigned int}
+được biểu diễn modulo $2^{32}$.
+Đoạn mã sau khai báo một biến \texttt{unsigned int}
+có giá trị $123456789$.
+Sau đó, giá trị này sẽ được nhân với chính nó,
+và kết quả là
 $123456789^2 \bmod 2^{32} = 2537071545$.
 
 \begin{lstlisting}
@@ -529,53 +529,53 @@ unsigned int x = 123456789;
 cout << x*x << "\n"; // 2537071545
 \end{lstlisting}
 
-\section{Solving equations}
+\section{Giải phương trình}
 
-\subsubsection*{Diophantine equations}
+\subsubsection*{Phương trình Diophantine}
 
 \index{Diophantine equation}
 
-A \key{Diophantine equation}
+Một \key{phương trình Diophantine}
 %\footnote{Diophantus of Alexandria was a Greek mathematician who lived in the 3th century.}
-is an equation of the form
+là một phương trình dạng
 \[ ax + by = c, \]
-where $a$, $b$ and $c$ are constants
-and the values of $x$ and $y$ should be found.
-Each number in the equation has to be an integer.
-For example, one solution for the equation
-$5x+2y=11$ is $x=3$ and $y=-2$.
+trong đó $a$, $b$ và $c$ là các hằng số
+và cần tìm các giá trị của $x$ và $y$.
+Mọi số trong phương trình phải là số nguyên.
+Ví dụ, một nghiệm của phương trình
+$5x+2y=11$ là $x=3$ và $y=-2$.
 
 \index{extended Euclid's algorithm}
 
-We can efficiently solve a Diophantine equation
-by using Euclid's algorithm.
-It turns out that we can extend Euclid's algorithm
-so that it will find numbers $x$ and $y$
-that satisfy the following equation:
+Ta có thể giải hiệu quả một phương trình Diophantine
+bằng thuật toán Euclid.
+Hóa ra ta có thể mở rộng thuật toán Euclid
+để nó tìm các số $x$ và $y$
+thỏa mãn phương trình sau:
 \[
 ax + by = \textrm{gcd}(a,b)
 \]
 
-A Diophantine equation can be solved if
-$c$ is divisible by
+Một phương trình Diophantine có thể giải được nếu
+$c$ chia hết cho
 $\textrm{gcd}(a,b)$,
-and otherwise it cannot be solved.
+và ngược lại thì không thể giải được.
 
-As an example, let us find numbers $x$ and $y$
-that satisfy the following equation:
+Ví dụ, hãy tìm các số $x$ và $y$
+thỏa mãn phương trình sau:
 \[
 39x + 15y = 12
 \]
-The equation can be solved, because
-$\textrm{gcd}(39,15)=3$ and $3 \mid 12$.
-When Euclid's algorithm calculates the
-greatest common divisor of 39 and 15,
-it produces the following sequence of function calls:
+Phương trình có thể giải được, vì
+$\textrm{gcd}(39,15)=3$ và $3 \mid 12$.
+Khi thuật toán Euclid tính
+ước chung lớn nhất của 39 và 15,
+nó tạo ra chuỗi lời gọi hàm sau:
 \[
 \textrm{gcd}(39,15) = \textrm{gcd}(15,9)
 = \textrm{gcd}(9,6) = \textrm{gcd}(6,3)
 = \textrm{gcd}(3,0) = 3 \]
-This corresponds to the following equations:
+Điều này tương ứng với các phương trình sau:
 \[
 \begin{array}{lcl}
 39 - 2 \cdot 15 & = & 9 \\
@@ -583,30 +583,30 @@ This corresponds to the following equations:
 9 - 1 \cdot 6 & = & 3 \\
 \end{array}
 \]
-Using these equations, we can derive
+Dùng các phương trình này, ta có thể suy ra
 \[
 39 \cdot 2 + 15 \cdot (-5) = 3
 \]
-and by multiplying this by 4, the result is
+và bằng cách nhân biểu thức này với 4, ta được
 \[
 39 \cdot 8 + 15 \cdot (-20) = 12,
 \]
-so a solution to the equation is
-$x=8$ and $y=-20$.
+nên một nghiệm của phương trình là
+$x=8$ và $y=-20$.
 
-A solution to a Diophantine equation is not unique,
-because we can form an infinite number of solutions
-if we know one solution.
-If a pair $(x,y)$ is a solution, then also all pairs
+Nghiệm của một phương trình Diophantine không duy nhất,
+vì ta có thể tạo vô hạn nghiệm
+nếu biết một nghiệm.
+Nếu một cặp $(x,y)$ là nghiệm, thì mọi cặp
 \[(x+\frac{kb}{\textrm{gcd}(a,b)},y-\frac{ka}{\textrm{gcd}(a,b)})\]
-are solutions, where $k$ is any integer.
+cũng là nghiệm, trong đó $k$ là số nguyên bất kỳ.
 
-\subsubsection{Chinese remainder theorem}
+\subsubsection{Định lý số dư Trung Hoa}
 
 \index{Chinese remainder theorem}
 
-The \key{Chinese remainder theorem} solves
-a group of equations of the form
+\key{Định lý số dư Trung Hoa} giải
+một hệ phương trình dạng
 \[
 \begin{array}{lcl}
 x & = & a_1 \bmod m_1 \\
@@ -615,21 +615,21 @@ x & = & a_2 \bmod m_2 \\
 x & = & a_n \bmod m_n \\
 \end{array}
 \]
-where all pairs of $m_1,m_2,\ldots,m_n$ are coprime.
+trong đó mọi cặp trong $m_1,m_2,\ldots,m_n$ đều nguyên tố cùng nhau.
 
-Let $x^{-1}_m$ be the inverse of $x$ modulo $m$, and
+Gọi $x^{-1}_m$ là nghịch đảo của $x$ modulo $m$, và
 \[ X_k = \frac{m_1 m_2 \cdots m_n}{m_k}.\]
-Using this notation, a solution to the equations is
+Dùng ký hiệu này, một nghiệm của các phương trình là
 \[x = a_1 X_1 {X_1}^{-1}_{m_1} + a_2 X_2 {X_2}^{-1}_{m_2} + \cdots + a_n X_n {X_n}^{-1}_{m_n}.\]
-In this solution, for each $k=1,2,\ldots,n$,
+Trong nghiệm này, với mỗi $k=1,2,\ldots,n$,
 \[a_k X_k {X_k}^{-1}_{m_k} \bmod m_k = a_k,\]
-because
+vì
 \[X_k {X_k}^{-1}_{m_k} \bmod m_k = 1.\]
-Since all other terms in the sum are divisible by $m_k$,
-they have no effect on the remainder,
-and $x \bmod m_k = a_k$.
+Vì tất cả các hạng tử khác trong tổng đều chia hết cho $m_k$,
+chúng không ảnh hưởng đến phần dư,
+và $x \bmod m_k = a_k$.
 
-For example, a solution for
+Ví dụ, một nghiệm của
 \[
 \begin{array}{lcl}
 x & = & 3 \bmod 5 \\
@@ -637,90 +637,88 @@ x & = & 4 \bmod 7 \\
 x & = & 2 \bmod 3 \\
 \end{array}
 \]
-is
+là
 \[ 3 \cdot 21 \cdot 1 + 4 \cdot 15 \cdot 1 + 2 \cdot 35 \cdot 2 = 263.\]
 
-Once we have found a solution $x$,
-we can create an infinite number of other solutions,
-because all numbers of the form
+Một khi đã tìm được một nghiệm $x$,
+ta có thể tạo vô hạn nghiệm khác,
+vì mọi số có dạng
 \[x+m_1 m_2 \cdots m_n\]
-are solutions.
+đều là nghiệm.
 
-\section{Other results}
+\section{Các kết quả khác}
 
-\subsubsection{Lagrange's theorem}
+\subsubsection{Định lý Lagrange}
 
 \index{Lagrange's theorem}
 
-\key{Lagrange's theorem}
+\key{Định lý Lagrange}
 %\footnote{J.-L. Lagrange (1736--1813) was an Italian mathematician.}
-states that every positive integer
-can be represented as a sum of four squares, i.e.,
+phát biểu rằng mọi số nguyên dương
+có thể được biểu diễn dưới dạng tổng của bốn bình phương, tức là
 $a^2+b^2+c^2+d^2$.
-For example, the number 123 can be represented
-as the sum $8^2+5^2+5^2+3^2$.
+Ví dụ, số 123 có thể được biểu diễn
+dưới dạng tổng $8^2+5^2+5^2+3^2$.
 
-\subsubsection{Zeckendorf's theorem}
+\subsubsection{Định lý Zeckendorf}
 
 \index{Zeckendorf's theorem}
 \index{Fibonacci number}
 
-\key{Zeckendorf's theorem}
+\key{Định lý Zeckendorf}
 %\footnote{E. Zeckendorf published the theorem in 1972 \cite{zec72}; however, this was not a new result.}
-states that every
-positive integer has a unique representation
-as a sum of Fibonacci numbers such that
-no two numbers are equal or consecutive
-Fibonacci numbers.
-For example, the number 74 can be represented
-as the sum $55+13+5+1$.
+phát biểu rằng mọi
+số nguyên dương có một biểu diễn duy nhất
+dưới dạng tổng các số Fibonacci sao cho
+không có hai số nào bằng nhau hoặc là hai số Fibonacci
+liên tiếp.
+Ví dụ, số 74 có thể được biểu diễn
+dưới dạng tổng $55+13+5+1$.
 
-\subsubsection{Pythagorean triples}
+\subsubsection{Bộ ba Pythagoras}
 
 \index{Pythagorean triple}
 \index{Euclid's formula}
 
-A \key{Pythagorean triple} is a triple $(a,b,c)$
-that satisfies the Pythagorean theorem
-$a^2+b^2=c^2$, which means that there is a right triangle
-with side lengths $a$, $b$ and $c$.
-For example, $(3,4,5)$ is a Pythagorean triple.
+Một \key{bộ ba Pythagoras} là một bộ ba $(a,b,c)$
+thỏa mãn định lý Pythagoras
+$a^2+b^2=c^2$, nghĩa là tồn tại một tam giác vuông
+có độ dài các cạnh là $a$, $b$ và $c$.
+Ví dụ, $(3,4,5)$ là một bộ ba Pythagoras.
 
-If $(a,b,c)$ is a Pythagorean triple,
-all triples of the form $(ka,kb,kc)$
-are also Pythagorean triples where $k>1$.
-A Pythagorean triple is \emph{primitive} if
-$a$, $b$ and $c$ are coprime,
-and all Pythagorean triples can be constructed
-from primitive triples using a multiplier $k$.
+Nếu $(a,b,c)$ là một bộ ba Pythagoras,
+mọi bộ ba dạng $(ka,kb,kc)$
+cũng là bộ ba Pythagoras với $k>1$.
+Một bộ ba Pythagoras là \emph{nguyên thủy} nếu
+$a$, $b$ và $c$ nguyên tố cùng nhau,
+và mọi bộ ba Pythagoras có thể được xây dựng
+từ các bộ ba nguyên thủy bằng một hệ số nhân $k$.
 
-\key{Euclid's formula} can be used to produce
-all primitive Pythagorean triples.
-Each such triple is of the form
+\key{Công thức Euclid} có thể được dùng để sinh
+tất cả các bộ ba Pythagoras nguyên thủy.
+Mỗi bộ ba như vậy có dạng
 \[(n^2-m^2,2nm,n^2+m^2),\]
-where $0<m<n$, $n$ and $m$ are coprime
-and at least one of $n$ and $m$ is even.
-For example, when $m=1$ and $n=2$, the formula
-produces the smallest Pythagorean triple
+trong đó $0<m<n$, $n$ và $m$ nguyên tố cùng nhau
+và ít nhất một trong $n$ và $m$ là số chẵn.
+Ví dụ, khi $m=1$ và $n=2$, công thức
+sinh ra bộ ba Pythagoras nhỏ nhất
 \[(2^2-1^2,2\cdot2\cdot1,2^2+1^2)=(3,4,5).\]
 
-\subsubsection{Wilson's theorem}
+\subsubsection{Định lý Wilson}
 
 \index{Wilson's theorem}
 
-\key{Wilson's theorem}
+\key{Định lý Wilson}
 %\footnote{J. Wilson (1741--1793) was an English mathematician.}
-states that a number $n$
-is prime exactly when
+phát biểu rằng một số $n$
+là số nguyên tố khi và chỉ khi
 \[(n-1)! \bmod n = n-1.\]
-For example, the number 11 is prime, because
+Ví dụ, số 11 là số nguyên tố, vì
 \[10! \bmod 11 = 10,\]
-and the number 12 is not prime, because
+và số 12 không phải số nguyên tố, vì
 \[11! \bmod 12 = 0 \neq 11.\]
 
-Hence, Wilson's theorem can be used to find out
-whether a number is prime. However, in practice, the theorem cannot be
-applied to large values of $n$, because it is difficult
-to calculate values of $(n-1)!$ when $n$ is large.
-
-
+Do đó, định lý Wilson có thể được dùng để xác định
+một số có phải số nguyên tố hay không. Tuy nhiên, trong thực tế, định lý này không thể
+áp dụng cho các giá trị lớn của $n$, vì rất khó
+tính các giá trị của $(n-1)!$ khi $n$ lớn.

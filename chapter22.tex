@@ -1,18 +1,18 @@
-\chapter{Combinatorics}
+\chapter{Tổ hợp}
 
 \index{combinatorics}
 
-\key{Combinatorics} studies methods for counting
-combinations of objects.
-Usually, the goal is to find a way to
-count the combinations efficiently
-without generating each combination separately.
+\key{Tổ hợp} nghiên cứu các phương pháp đếm
+các cách kết hợp của các đối tượng.
+Thông thường, mục tiêu là tìm một cách
+đếm các tổ hợp một cách hiệu quả
+mà không cần sinh riêng từng tổ hợp.
 
-As an example, consider the problem
-of counting the number of ways to
-represent an integer $n$ as a sum of positive integers.
-For example, there are 8 representations
-for $4$:
+Ví dụ, xét bài toán
+đếm số cách
+biểu diễn một số nguyên $n$ dưới dạng tổng các số nguyên dương.
+Ví dụ, có 8 biểu diễn
+cho $4$:
 \begin{multicols}{2}
 \begin{itemize}
 \item $1+1+1+1$
@@ -26,30 +26,30 @@ for $4$:
 \end{itemize}
 \end{multicols}
 
-A combinatorial problem can often be solved
-using a recursive function.
-In this problem, we can define a function $f(n)$
-that gives the number of representations for $n$.
-For example, $f(4)=8$ according to the above example.
-The values of the function
-can be recursively calculated as follows:
+Một bài toán tổ hợp thường có thể được giải
+bằng một hàm đệ quy.
+Trong bài toán này, ta có thể định nghĩa hàm $f(n)$
+cho biết số biểu diễn của $n$.
+Ví dụ, theo ví dụ trên, $f(4)=8$.
+Các giá trị của hàm
+có thể được tính đệ quy như sau:
 \begin{equation*}
     f(n) = \begin{cases}
                1               & n = 0\\
                f(0)+f(1)+\cdots+f(n-1) & n > 0\\
            \end{cases}
 \end{equation*}
-The base case is $f(0)=1$,
-because the empty sum represents the number 0.
-Then, if $n>0$, we consider all ways to
-choose the first number of the sum.
-If the first number is $k$,
-there are $f(n-k)$ representations
-for the remaining part of the sum.
-Thus, we calculate the sum of all values
-of the form $f(n-k)$ where $k<n$.
+Trường hợp cơ sở là $f(0)=1$,
+vì tổng rỗng biểu diễn số 0.
+Sau đó, nếu $n>0$, ta xét mọi cách
+chọn số đầu tiên của tổng.
+Nếu số đầu tiên là $k$,
+có $f(n-k)$ biểu diễn
+cho phần còn lại của tổng.
+Vì vậy, ta tính tổng của mọi giá trị
+dạng $f(n-k)$ với $k<n$.
 
-The first values for the function are:
+Các giá trị đầu tiên của hàm là:
 \[
 \begin{array}{lcl}
 f(0) & = & 1 \\
@@ -60,86 +60,86 @@ f(4) & = & 8 \\
 \end{array}
 \]
 
-Sometimes, a recursive formula can be replaced
-with a closed-form formula.
-In this problem,
+Đôi khi, một công thức đệ quy có thể được thay thế
+bằng một công thức đóng.
+Trong bài toán này,
 \[
 f(n)=2^{n-1},
 \]
-which is based on the fact that there are $n-1$
-possible positions for +-signs in the sum
-and we can choose any subset of them.
+dựa trên thực tế rằng có $n-1$
+vị trí có thể đặt dấu + trong tổng
+và ta có thể chọn bất kỳ tập con nào của chúng.
 
-\section{Binomial coefficients}
+\section{Hệ số nhị thức}
 
 \index{binomial coefficient}
 
-The \key{binomial coefficient} ${n \choose k}$
-equals the number of ways we can choose a subset
-of $k$ elements from a set of $n$ elements.
-For example, ${5 \choose 3}=10$,
-because the set $\{1,2,3,4,5\}$
-has 10 subsets of 3 elements:
+\key{Hệ số nhị thức} ${n \choose k}$
+bằng số cách ta có thể chọn một tập con
+gồm $k$ phần tử từ một tập có $n$ phần tử.
+Ví dụ, ${5 \choose 3}=10$,
+vì tập $\{1,2,3,4,5\}$
+có 10 tập con gồm 3 phần tử:
 \[ \{1,2,3\}, \{1,2,4\}, \{1,2,5\}, \{1,3,4\}, \{1,3,5\}, 
 \{1,4,5\}, \{2,3,4\}, \{2,3,5\}, \{2,4,5\}, \{3,4,5\} \]
 
-\subsubsection{Formula 1}
+\subsubsection{Công thức 1}
 
-Binomial coefficients can be
-recursively calculated as follows:
+Các hệ số nhị thức có thể được
+tính đệ quy như sau:
 
 \[
 {n \choose k}  =  {n-1 \choose k-1} + {n-1 \choose k}
 \]
 
-The idea is to fix an element $x$ in the set.
-If $x$ is included in the subset,
-we have to choose $k-1$
-elements from $n-1$ elements,
-and if $x$ is not included in the subset,
-we have to choose $k$ elements from $n-1$ elements.
+Ý tưởng là cố định một phần tử $x$ trong tập.
+Nếu $x$ được đưa vào tập con,
+ta phải chọn $k-1$
+phần tử từ $n-1$ phần tử,
+và nếu $x$ không được đưa vào tập con,
+ta phải chọn $k$ phần tử từ $n-1$ phần tử.
 
-The base cases for the recursion are
+Các trường hợp cơ sở của đệ quy là
 \[
 {n \choose 0}  =  {n \choose n} = 1,
 \]
-because there is always exactly
-one way to construct an empty subset
-and a subset that contains all the elements.
+vì luôn có đúng
+một cách để xây dựng tập con rỗng
+và một tập con chứa tất cả các phần tử.
 
-\subsubsection{Formula 2}
+\subsubsection{Công thức 2}
 
-Another way to calculate binomial coefficients is as follows:
+Một cách khác để tính các hệ số nhị thức là:
 \[
 {n \choose k}  =  \frac{n!}{k!(n-k)!}.
 \]
 
-There are $n!$ permutations of $n$ elements.
-We go through all permutations and always
-include the first $k$ elements of the permutation
-in the subset.
-Since the order of the elements in the subset
-and outside the subset does not matter,
-the result is divided by $k!$ and $(n-k)!$
+Có $n!$ hoán vị của $n$ phần tử.
+Ta xét tất cả các hoán vị và luôn
+đưa $k$ phần tử đầu tiên của hoán vị
+vào tập con.
+Vì thứ tự của các phần tử trong tập con
+và ngoài tập con không quan trọng,
+kết quả được chia cho $k!$ và $(n-k)!$
 
-\subsubsection{Properties}
+\subsubsection{Tính chất}
 
-For binomial coefficients,
+Với các hệ số nhị thức,
 \[
 {n \choose k}  =  {n \choose n-k},
 \]
-because we actually divide a set of $n$ elements into
-two subsets: the first contains $k$ elements
-and the second contains $n-k$ elements.
+vì thực chất ta chia một tập có $n$ phần tử thành
+hai tập con: tập thứ nhất chứa $k$ phần tử
+và tập thứ hai chứa $n-k$ phần tử.
 
-The sum of binomial coefficients is
+Tổng các hệ số nhị thức là
 \[
 {n \choose 0}+{n \choose 1}+{n \choose 2}+\ldots+{n \choose n}=2^n.
 \]
 
-The reason for the name ''binomial coefficient''
-can be seen when the binomial $(a+b)$ is raised to
-the $n$th power:
+Lý do có tên gọi ``hệ số nhị thức''
+có thể thấy khi nhị thức $(a+b)$ được nâng lên
+lũy thừa thứ $n$:
 
 \[ (a+b)^n =
 {n \choose 0} a^n b^0 + 
@@ -150,10 +150,10 @@ the $n$th power:
 
 \index{Pascal's triangle}
 
-Binomial coefficients also appear in
-\key{Pascal's triangle}
-where each value equals the sum of two
-above values:
+Các hệ số nhị thức cũng xuất hiện trong
+\key{tam giác Pascal},
+trong đó mỗi giá trị bằng tổng của hai
+giá trị phía trên:
 \begin{center}
 \begin{tikzpicture}{0.9}
 \node at (0,0) {1};
@@ -179,17 +179,17 @@ above values:
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Boxes and balls}
+\subsubsection{Hộp và bóng}
 
-''Boxes and balls'' is a useful model,
-where we count the ways to
-place $k$ balls in $n$ boxes.
-Let us consider three scenarios:
+``Hộp và bóng'' là một mô hình hữu ích,
+trong đó ta đếm các cách
+đặt $k$ quả bóng vào $n$ chiếc hộp.
+Hãy xét ba kịch bản:
 
-\textit{Scenario 1}: Each box can contain
-at most one ball.
-For example, when $n=5$ and $k=2$,
-there are 10 solutions:
+\textit{Kịch bản 1}: Mỗi hộp có thể chứa
+nhiều nhất một quả bóng.
+Ví dụ, khi $n=5$ và $k=2$,
+có 10 lời giải:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
@@ -222,12 +222,12 @@ there are 10 solutions:
 \end{tikzpicture}
 \end{center}
 
-In this scenario, the answer is directly the
-binomial coefficient ${n \choose k}$.
+Trong kịch bản này, đáp án trực tiếp là
+hệ số nhị thức ${n \choose k}$.
 
-\textit{Scenario 2}: A box can contain multiple balls.
-For example, when $n=5$ and $k=2$,
-there are 15 solutions:
+\textit{Kịch bản 2}: Một hộp có thể chứa nhiều quả bóng.
+Ví dụ, khi $n=5$ và $k=2$,
+có 15 lời giải:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
@@ -265,29 +265,29 @@ there are 15 solutions:
 \end{tikzpicture}
 \end{center}
 
-The process of placing the balls in the boxes
-can be represented as a string
-that consists of symbols
-''o'' and ''$\rightarrow$''.
-Initially, assume that we are standing at the leftmost box.
-The symbol ''o'' means that we place a ball
-in the current box, and the symbol
-''$\rightarrow$'' means that we move to
-the next box to the right.
+Quá trình đặt bóng vào các hộp
+có thể được biểu diễn bằng một chuỗi
+gồm các ký hiệu
+``o'' và ``$\rightarrow$''.
+Ban đầu, giả sử ta đang đứng ở hộp ngoài cùng bên trái.
+Ký hiệu ``o'' nghĩa là ta đặt một quả bóng
+vào hộp hiện tại, và ký hiệu
+``$\rightarrow$'' nghĩa là ta di chuyển sang
+hộp kế tiếp bên phải.
 
-Using this notation, each solution is a string
-that contains $k$ times the symbol ''o'' and
-$n-1$ times the symbol ''$\rightarrow$''.
-For example, the upper-right solution
-in the above picture corresponds to the string
-''$\rightarrow$ $\rightarrow$ o $\rightarrow$ o $\rightarrow$''.
-Thus, the number of solutions is
+Dùng ký hiệu này, mỗi lời giải là một chuỗi
+chứa $k$ lần ký hiệu ``o'' và
+$n-1$ lần ký hiệu ``$\rightarrow$''.
+Ví dụ, lời giải phía trên bên phải
+trong hình trên tương ứng với chuỗi
+``$\rightarrow$ $\rightarrow$ o $\rightarrow$ o $\rightarrow$''.
+Vì vậy, số lời giải là
 ${k+n-1 \choose k}$.
 
-\textit{Scenario 3}: Each box may contain at most one ball,
-and in addition, no two adjacent boxes may both contain a ball.
-For example, when $n=5$ and $k=2$,
-there are 6 solutions:
+\textit{Kịch bản 3}: Mỗi hộp có thể chứa nhiều nhất một quả bóng,
+và thêm nữa, không có hai hộp kề nhau cùng chứa bóng.
+Ví dụ, khi $n=5$ và $k=2$,
+có 6 lời giải:
 
 
 \begin{center}
@@ -316,48 +316,48 @@ there are 6 solutions:
 \end{tikzpicture}
 \end{center}
 
-In this scenario, we can assume that
-$k$ balls are initially placed in boxes
-and there is an empty box between each
-two adjacent boxes.
-The remaining task is to choose the
-positions for the remaining empty boxes.
-There are $n-2k+1$ such boxes and
-$k+1$ positions for them.
-Thus, using the formula of scenario 2,
-the number of solutions is
+Trong kịch bản này, ta có thể giả sử rằng
+$k$ quả bóng ban đầu đã được đặt vào các hộp
+và có một hộp trống giữa mỗi
+hai hộp kề nhau có bóng.
+Nhiệm vụ còn lại là chọn
+vị trí cho các hộp trống còn lại.
+Có $n-2k+1$ hộp như vậy và
+$k+1$ vị trí cho chúng.
+Vì vậy, dùng công thức của kịch bản 2,
+số lời giải là
 ${n-k+1 \choose n-2k+1}$.
 
-\subsubsection{Multinomial coefficients}
+\subsubsection{Hệ số đa thức}
 
 \index{multinomial coefficient}
 
-The \key{multinomial coefficient}
+\key{Hệ số đa thức}
 \[ {n \choose k_1,k_2,\ldots,k_m} = \frac{n!}{k_1! k_2! \cdots k_m!}, \]
-equals the number of ways
-we can divide $n$ elements into subsets
-of sizes $k_1,k_2,\ldots,k_m$,
-where $k_1+k_2+\cdots+k_m=n$.
-Multinomial coefficients can be seen as a
-generalization of binomial cofficients;
-if $m=2$, the above formula
-corresponds to the binomial coefficient formula.
+bằng số cách
+ta có thể chia $n$ phần tử thành các tập con
+có kích thước $k_1,k_2,\ldots,k_m$,
+trong đó $k_1+k_2+\cdots+k_m=n$.
+Hệ số đa thức có thể được xem là một
+tổng quát hóa của hệ số nhị thức;
+nếu $m=2$, công thức trên
+tương ứng với công thức hệ số nhị thức.
 
-\section{Catalan numbers}
+\section{Số Catalan}
 
 \index{Catalan number}
 
-The \key{Catalan number}
+\key{Số Catalan}
 %\footnote{E. C. Catalan (1814--1894) was a Belgian mathematician.}
-$C_n$ equals the
-number of valid
-parenthesis expressions that consist of
-$n$ left parentheses and $n$ right parentheses.
+$C_n$ bằng
+số lượng biểu thức ngoặc
+hợp lệ gồm
+$n$ dấu ngoặc trái và $n$ dấu ngoặc phải.
 
-For example, $C_3=5$, because
-we can construct the following parenthesis
-expressions using three
-left and right parentheses:
+Ví dụ, $C_3=5$, vì
+ta có thể xây dựng các biểu thức ngoặc
+sau bằng ba
+dấu ngoặc trái và ba dấu ngoặc phải:
 
 \begin{itemize}[noitemsep]
 \item \texttt{()()()}
@@ -367,102 +367,102 @@ left and right parentheses:
 \item \texttt{(()())}
 \end{itemize}
 
-\subsubsection{Parenthesis expressions}
+\subsubsection{Biểu thức ngoặc}
 
 \index{parenthesis expression}
 
-What is exactly a \emph{valid parenthesis expression}?
-The following rules precisely define all
-valid parenthesis expressions:
+Chính xác thì \emph{biểu thức ngoặc hợp lệ} là gì?
+Các quy tắc sau định nghĩa chính xác tất cả
+các biểu thức ngoặc hợp lệ:
 
 \begin{itemize}
-\item An empty parenthesis expression is valid.
-\item If an expression $A$ is valid,
-then also the expression
-\texttt{(}$A$\texttt{)} is valid.
-\item If expressions $A$ and $B$ are valid,
-then also the expression $AB$ is valid.
+\item Biểu thức ngoặc rỗng là hợp lệ.
+\item Nếu biểu thức $A$ hợp lệ,
+thì biểu thức
+\texttt{(}$A$\texttt{)} cũng hợp lệ.
+\item Nếu các biểu thức $A$ và $B$ hợp lệ,
+thì biểu thức $AB$ cũng hợp lệ.
 \end{itemize}
 
-Another way to characterize valid 
-parenthesis expressions is that if
-we choose any prefix of such an expression,
-it has to contain at least as many left
-parentheses as right parentheses.
-In addition, the complete expression has to
-contain an equal number of left and right
-parentheses.
+Một cách khác để đặc trưng các biểu thức
+ngoặc hợp lệ là nếu
+ta chọn bất kỳ tiền tố nào của biểu thức như vậy,
+nó phải chứa ít nhất nhiều dấu ngoặc trái
+bằng số dấu ngoặc phải.
+Ngoài ra, biểu thức đầy đủ phải
+chứa số lượng dấu ngoặc trái và dấu ngoặc phải
+bằng nhau.
 
-\subsubsection{Formula 1}
+\subsubsection{Công thức 1}
 
-Catalan numbers can be calculated using the formula
+Các số Catalan có thể được tính bằng công thức
 \[ C_n = \sum_{i=0}^{n-1} C_{i} C_{n-i-1}.\]
 
-The sum goes through the ways to divide the
-expression into two parts
-such that both parts are valid
-expressions and the first part is as short as possible
-but not empty.
-For any $i$, the first part contains $i+1$ pairs
-of parentheses and the number of expressions
-is the product of the following values:
+Tổng này xét các cách chia
+biểu thức thành hai phần
+sao cho cả hai phần đều là các biểu thức
+hợp lệ và phần thứ nhất ngắn nhất có thể
+nhưng không rỗng.
+Với mỗi $i$, phần thứ nhất chứa $i+1$ cặp
+dấu ngoặc và số lượng biểu thức
+là tích của các giá trị sau:
 
 \begin{itemize}
-\item $C_{i}$: the number of ways to construct an expression
-using the parentheses of the first part,
-not counting the outermost parentheses
-\item $C_{n-i-1}$: the number of ways to construct an
-expression using the parentheses of the second part
+\item $C_{i}$: số cách xây dựng một biểu thức
+bằng các dấu ngoặc của phần thứ nhất,
+không tính cặp ngoặc ngoài cùng
+\item $C_{n-i-1}$: số cách xây dựng một
+biểu thức bằng các dấu ngoặc của phần thứ hai
 \end{itemize}
 
-The base case is $C_0=1$,
-because we can construct an empty parenthesis
-expression using zero pairs of parentheses.
+Trường hợp cơ sở là $C_0=1$,
+vì ta có thể xây dựng một biểu thức ngoặc
+rỗng bằng không cặp ngoặc.
 
-\subsubsection{Formula 2}
+\subsubsection{Công thức 2}
 
-Catalan numbers can also be calculated
-using binomial coefficients:
+Các số Catalan cũng có thể được tính
+bằng hệ số nhị thức:
 \[ C_n = \frac{1}{n+1} {2n \choose n}\]
-The formula can be explained as follows:
+Công thức có thể được giải thích như sau:
 
-There are a total of ${2n \choose n}$ ways
-to construct a (not necessarily valid)
-parenthesis expression that contains $n$ left
-parentheses and $n$ right parentheses.
-Let us calculate the number of such
-expressions that are \emph{not} valid.
+Có tổng cộng ${2n \choose n}$ cách
+xây dựng một biểu thức ngoặc (không nhất thiết hợp lệ)
+chứa $n$ dấu ngoặc trái
+và $n$ dấu ngoặc phải.
+Hãy tính số lượng các biểu thức như vậy
+\emph{không} hợp lệ.
 
-If a parenthesis expression is not valid,
-it has to contain a prefix where the
-number of right parentheses exceeds the
-number of left parentheses.
-The idea is to reverse each parenthesis
-that belongs to such a prefix.
-For example, the expression
-\texttt{())()(} contains a prefix \texttt{())},
-and after reversing the prefix,
-the expression becomes \texttt{)((()(}.
+Nếu một biểu thức ngoặc không hợp lệ,
+nó phải chứa một tiền tố mà trong đó
+số dấu ngoặc phải lớn hơn
+số dấu ngoặc trái.
+Ý tưởng là đảo chiều từng dấu ngoặc
+thuộc tiền tố đó.
+Ví dụ, biểu thức
+\texttt{())()(} chứa tiền tố \texttt{())},
+và sau khi đảo tiền tố,
+biểu thức trở thành \texttt{)((()(}.
 
-The resulting expression consists of $n+1$
-left parentheses and $n-1$ right parentheses.
-The number of such expressions is ${2n \choose n+1}$,
-which equals the number of non-valid
-parenthesis expressions.
-Thus, the number of valid parenthesis
-expressions can be calculated using the formula
+Biểu thức thu được gồm $n+1$
+dấu ngoặc trái và $n-1$ dấu ngoặc phải.
+Số lượng các biểu thức như vậy là ${2n \choose n+1}$,
+bằng số lượng biểu thức ngoặc
+không hợp lệ.
+Vì vậy, số lượng biểu thức ngoặc
+hợp lệ có thể được tính bằng công thức
 \[{2n \choose n}-{2n \choose n+1} = {2n \choose n} - \frac{n}{n+1} {2n \choose n} = \frac{1}{n+1} {2n \choose n}.\]
 
-\subsubsection{Counting trees}
+\subsubsection{Đếm cây}
 
-Catalan numbers are also related to trees:
+Các số Catalan cũng liên quan đến cây:
 
 \begin{itemize}
-\item there are $C_n$ binary trees of $n$ nodes
-\item there are $C_{n-1}$ rooted trees of $n$ nodes
+\item có $C_n$ cây nhị phân gồm $n$ đỉnh
+\item có $C_{n-1}$ cây có gốc gồm $n$ đỉnh
 \end{itemize}
 \noindent
-For example, for $C_3=5$, the binary trees are
+Ví dụ, với $C_3=5$, các cây nhị phân là
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -493,7 +493,7 @@ For example, for $C_3=5$, the binary trees are
 \draw[fill=white] (11.5+1.5,-2) circle (0.3);
 \end{tikzpicture}
 \end{center}
-and the rooted trees are
+và các cây có gốc là
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \path[draw,thick,-] (0,0) -- (-1,-1);
@@ -534,19 +534,19 @@ and the rooted trees are
 \end{tikzpicture}
 \end{center}
 
-\section{Inclusion-exclusion}
+\section{Nguyên lý bù trừ}
 
 \index{inclusion-exclusion}
 
-\key{Inclusion-exclusion} is a technique
-that can be used for counting the size
-of a union of sets when the sizes of
-the intersections are known, and vice versa.
-A simple example of the technique is the formula
+\key{Nguyên lý bù trừ} là một kỹ thuật
+có thể dùng để đếm kích thước
+của hợp các tập khi biết kích thước của
+các giao, và ngược lại.
+Một ví dụ đơn giản của kỹ thuật này là công thức
 \[ |A \cup B| = |A| + |B| - |A \cap B|,\]
-where $A$ and $B$ are sets and $|X|$
-denotes the size of $X$.
-The formula can be illustrated as follows:
+trong đó $A$ và $B$ là các tập và $|X|$
+ký hiệu kích thước của $X$.
+Công thức có thể được minh họa như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -561,20 +561,20 @@ The formula can be illustrated as follows:
 \end{tikzpicture}
 \end{center}
 
-Our goal is to calculate
-the size of the union $A \cup B$
-that corresponds to the area of the region
-that belongs to at least one circle.
-The picture shows that we can calculate
-the area of $A \cup B$ by first summing the
-areas of $A$ and $B$ and then subtracting
-the area of $A \cap B$.
+Mục tiêu của ta là tính
+kích thước của hợp $A \cup B$,
+tương ứng với diện tích của vùng
+thuộc ít nhất một hình tròn.
+Hình vẽ cho thấy ta có thể tính
+diện tích của $A \cup B$ bằng cách trước hết cộng
+diện tích của $A$ và $B$, rồi trừ đi
+diện tích của $A \cap B$.
 
-The same idea can be applied when the number
-of sets is larger.
-When there are three sets, the inclusion-exclusion formula is
+Ý tưởng tương tự có thể được áp dụng khi số lượng
+tập lớn hơn.
+Khi có ba tập, công thức bù trừ là
 \[ |A \cup B \cup C| = |A| + |B| + |C| - |A \cap B|  - |A \cap C|  - |B \cap C| + |A \cap B \cap C| \]
-and the corresponding picture is
+và hình tương ứng là
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -594,37 +594,37 @@ and the corresponding picture is
 \end{tikzpicture}
 \end{center}
 
-In the general case, the size of the 
-union $X_1 \cup X_2 \cup \cdots \cup X_n$
-can be calculated by going through all possible
-intersections that contain some of the sets $X_1,X_2,\ldots,X_n$.
-If the intersection contains an odd number of sets,
-its size is added to the answer,
-and otherwise its size is subtracted from the answer.
+Trong trường hợp tổng quát, kích thước của
+hợp $X_1 \cup X_2 \cup \cdots \cup X_n$
+có thể được tính bằng cách xét mọi
+giao có thể chứa một số tập trong $X_1,X_2,\ldots,X_n$.
+Nếu giao chứa số lẻ tập,
+kích thước của nó được cộng vào đáp án,
+ngược lại kích thước của nó được trừ khỏi đáp án.
 
-Note that there are similar formulas
-for calculating
-the size of an intersection from the sizes of
-unions. For example,
+Lưu ý rằng cũng có các công thức tương tự
+để tính
+kích thước của một giao từ kích thước của
+các hợp. Ví dụ,
 \[ |A \cap B| = |A| + |B| - |A \cup B|\]
-and
+và
 \[ |A \cap B \cap C| = |A| + |B| + |C| - |A \cup B|  - |A \cup C|  - |B \cup C| + |A \cup B \cup C| .\]
 
-\subsubsection{Derangements}
+\subsubsection{Hoán vị mất trật tự}
 
 \index{derangement}
 
-As an example, let us count the number of \key{derangements}
-of elements $\{1,2,\ldots,n\}$, i.e., permutations
-where no element remains in its original place.
-For example, when $n=3$, there are
-two derangements: $(2,3,1)$ and $(3,1,2)$.
+Làm ví dụ, hãy đếm số \key{hoán vị mất trật tự}
+của các phần tử $\{1,2,\ldots,n\}$, tức là các hoán vị
+trong đó không phần tử nào nằm ở vị trí ban đầu của nó.
+Ví dụ, khi $n=3$, có
+hai hoán vị mất trật tự: $(2,3,1)$ và $(3,1,2)$.
 
-One approach for solving the problem is to use
-inclusion-exclusion.
-Let $X_k$ be the set of permutations
-that contain the element $k$ at position $k$.
-For example, when $n=3$, the sets are as follows:
+Một cách giải bài toán là dùng
+nguyên lý bù trừ.
+Gọi $X_k$ là tập các hoán vị
+chứa phần tử $k$ ở vị trí $k$.
+Ví dụ, khi $n=3$, các tập như sau:
 \[
 \begin{array}{lcl}
 X_1 & = & \{(1,2,3),(1,3,2)\} \\
@@ -632,14 +632,14 @@ X_2 & = & \{(1,2,3),(3,2,1)\} \\
 X_3 & = & \{(1,2,3),(2,1,3)\} \\
 \end{array}
 \]
-Using these sets, the number of derangements equals
+Dùng các tập này, số hoán vị mất trật tự bằng
 \[ n! - |X_1 \cup X_2 \cup \cdots \cup X_n|, \]
-so it suffices to calculate the size of the union.
-Using inclusion-exclusion, this reduces to
-calculating sizes of intersections which can be
-done efficiently.
-For example, when $n=3$, the size of
-$|X_1 \cup X_2 \cup X_3|$ is
+vì vậy chỉ cần tính kích thước của hợp.
+Dùng nguyên lý bù trừ, việc này quy về
+tính kích thước các giao, có thể thực hiện
+hiệu quả.
+Ví dụ, khi $n=3$, kích thước của
+$|X_1 \cup X_2 \cup X_3|$ là
 \[
 \begin{array}{lcl}
  & & |X_1| + |X_2| + |X_3| - |X_1 \cap X_2|  - |X_1 \cap X_3|  - |X_2 \cap X_3| + |X_1 \cap X_2 \cap X_3| \\
@@ -647,13 +647,13 @@ $|X_1 \cup X_2 \cup X_3|$ is
  & = & 4, \\
 \end{array}
 \]
-so the number of solutions is $3!-4=2$.
+nên số lời giải là $3!-4=2$.
 
-It turns out that the problem can also be solved
-without using inclusion-exclusion.
-Let $f(n)$ denote the number of derangements
-for $\{1,2,\ldots,n\}$. We can use the following
-recursive formula:
+Hóa ra bài toán cũng có thể được giải
+mà không dùng nguyên lý bù trừ.
+Gọi $f(n)$ là số hoán vị mất trật tự
+của $\{1,2,\ldots,n\}$. Ta có thể dùng
+công thức đệ quy sau:
 
 \begin{equation*}
     f(n) = \begin{cases}
@@ -663,49 +663,49 @@ recursive formula:
            \end{cases}
 \end{equation*}
 
-The formula can be derived by considering
-the possibilities how the element 1 changes
-in the derangement.
-There are $n-1$ ways to choose an element $x$
-that replaces the element 1.
-In each such choice, there are two options:
+Công thức có thể được suy ra bằng cách xét
+các khả năng phần tử 1 thay đổi vị trí
+trong hoán vị mất trật tự.
+Có $n-1$ cách chọn một phần tử $x$
+thay thế phần tử 1.
+Với mỗi lựa chọn như vậy, có hai khả năng:
 
-\textit{Option 1:} We also replace the element $x$
-with the element 1.
-After this, the remaining task is to construct
-a derangement of $n-2$ elements.
+\textit{Khả năng 1:} Ta cũng thay thế phần tử $x$
+bằng phần tử 1.
+Sau đó, nhiệm vụ còn lại là xây dựng
+một hoán vị mất trật tự của $n-2$ phần tử.
 
-\textit{Option 2:} We replace the element $x$
-with some other element than 1.
-Now we have to construct a derangement
-of $n-1$ element, because we cannot replace
-the element $x$ with the element $1$, and all other
-elements must be changed.
+\textit{Khả năng 2:} Ta thay thế phần tử $x$
+bằng một phần tử khác 1.
+Bây giờ ta phải xây dựng một hoán vị mất trật tự
+của $n-1$ phần tử, vì ta không thể thay thế
+phần tử $x$ bằng phần tử $1$, và tất cả các
+phần tử khác phải được thay đổi.
 
-\section{Burnside's lemma}
+\section{Bổ đề Burnside}
 
 \index{Burnside's lemma}
 
-\key{Burnside's lemma}
+\key{Bổ đề Burnside}
 %\footnote{Actually, Burnside did not discover this lemma; he only mentioned it in his book \cite{bur97}.}
-can be used to count
-the number of combinations so that
-only one representative is counted
-for each group of symmetric combinations.
-Burnside's lemma states that the number of
-combinations is
+có thể được dùng để đếm
+số tổ hợp sao cho
+chỉ một đại diện được tính
+cho mỗi nhóm các tổ hợp đối xứng.
+Bổ đề Burnside phát biểu rằng số lượng
+tổ hợp là
 \[\sum_{k=1}^n \frac{c(k)}{n},\]
-where there are $n$ ways to change the
-position of a combination,
-and there are $c(k)$ combinations that
-remain unchanged when the $k$th way is applied.
+trong đó có $n$ cách thay đổi
+vị trí của một tổ hợp,
+và có $c(k)$ tổ hợp
+không đổi khi áp dụng cách thứ $k$.
 
-As an example, let us calculate the number of
-necklaces of $n$ pearls,
-where each pearl has $m$ possible colors.
-Two necklaces are symmetric if they are
-similar after rotating them.
-For example, the necklace
+Làm ví dụ, hãy tính số
+vòng cổ gồm $n$ hạt,
+trong đó mỗi hạt có $m$ màu có thể.
+Hai vòng cổ là đối xứng nếu chúng
+giống nhau sau khi xoay.
+Ví dụ, vòng cổ
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw[fill=white] (0,0) circle (1);
@@ -715,7 +715,7 @@ For example, the necklace
 \draw[fill=green] (-1,0) circle (0.3);
 \end{tikzpicture}
 \end{center}
-has the following symmetric necklaces:
+có các vòng cổ đối xứng sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw[fill=white] (0,0) circle (1);
@@ -743,50 +743,50 @@ has the following symmetric necklaces:
 \draw[fill=red] (12+-1,0) circle (0.3);
 \end{tikzpicture}
 \end{center}
-There are $n$ ways to change the position
-of a necklace,
-because we can rotate it
-$0,1,\ldots,n-1$ steps clockwise.
-If the number of steps is 0,
-all $m^n$ necklaces remain the same,
-and if the number of steps is 1,
-only the $m$ necklaces where each
-pearl has the same color remain the same.
+Có $n$ cách thay đổi vị trí
+của một vòng cổ,
+vì ta có thể xoay nó
+$0,1,\ldots,n-1$ bước theo chiều kim đồng hồ.
+Nếu số bước là 0,
+tất cả $m^n$ vòng cổ giữ nguyên,
+và nếu số bước là 1,
+chỉ $m$ vòng cổ mà mọi
+hạt có cùng màu giữ nguyên.
 
-More generally, when the number of steps is $k$,
-a total of
+Tổng quát hơn, khi số bước là $k$,
+tổng cộng
 \[m^{\textrm{gcd}(k,n)}\]
-necklaces remain the same,
-where $\textrm{gcd}(k,n)$ is the greatest common
-divisor of $k$ and $n$.
-The reason for this is that blocks
-of pearls of size $\textrm{gcd}(k,n)$
-will replace each other.
-Thus, according to Burnside's lemma,
-the number of necklaces is
+vòng cổ giữ nguyên,
+trong đó $\textrm{gcd}(k,n)$ là ước chung
+lớn nhất của $k$ và $n$.
+Lý do là các khối
+hạt có kích thước $\textrm{gcd}(k,n)$
+sẽ thay thế lẫn nhau.
+Vì vậy, theo bổ đề Burnside,
+số vòng cổ là
 \[\sum_{i=0}^{n-1} \frac{m^{\textrm{gcd}(i,n)}}{n}. \]
-For example, the number of necklaces of length 4
-with 3 colors is
+Ví dụ, số vòng cổ độ dài 4
+với 3 màu là
 \[\frac{3^4+3+3^2+3}{4} = 24. \]
 
-\section{Cayley's formula}
+\section{Công thức Cayley}
 
 \index{Cayley's formula}
 
-\key{Cayley's formula}
+\key{Công thức Cayley}
 % \footnote{While the formula is named after A. Cayley,
 % who studied it in 1889, it was discovered earlier by C. W. Borchardt in 1860.}
-states that
-there are $n^{n-2}$ labeled trees
-that contain $n$ nodes.
-The nodes are labeled $1,2,\ldots,n$,
-and two trees are different
-if either their structure or
-labeling is different.
+phát biểu rằng
+có $n^{n-2}$ cây có nhãn
+chứa $n$ đỉnh.
+Các đỉnh được gán nhãn $1,2,\ldots,n$,
+và hai cây là khác nhau
+nếu cấu trúc hoặc
+cách gán nhãn của chúng khác nhau.
 
 \begin{samepage}
-For example, when $n=4$, the number of labeled
-trees is $4^{4-2}=16$:
+Ví dụ, khi $n=4$, số lượng cây có nhãn
+là $4^{4-2}=16$:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -832,24 +832,24 @@ trees is $4^{4-2}=16$:
 \end{center}
 \end{samepage}
 
-Next we will see how Cayley's formula can
-be derived using Prüfer codes.
+Tiếp theo ta sẽ xem công thức Cayley có thể
+được suy ra bằng mã Prüfer như thế nào.
 
-\subsubsection{Prüfer code}
+\subsubsection{Mã Prüfer}
 
 \index{Prüfer code}
 
-A \key{Prüfer code}
+Một \key{mã Prüfer}
 %\footnote{In 1918, H. Prüfer proved Cayley's theorem using Prüfer codes \cite{pru18}.}
-is a sequence of
-$n-2$ numbers that describes a labeled tree.
-The code is constructed by following a process
-that removes $n-2$ leaves from the tree.
-At each step, the leaf with the smallest label is removed,
-and the label of its only neighbor is added to the code.
+là một dãy gồm
+$n-2$ số mô tả một cây có nhãn.
+Mã được xây dựng bằng một quá trình
+xóa $n-2$ lá khỏi cây.
+Ở mỗi bước, lá có nhãn nhỏ nhất bị xóa,
+và nhãn của đỉnh kề duy nhất của nó được thêm vào mã.
 
-For example, let us calculate the Prüfer code
-of the following graph:
+Ví dụ, hãy tính mã Prüfer
+của đồ thị sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (2,3) {$1$};
@@ -865,7 +865,7 @@ of the following graph:
 \end{tikzpicture}
 \end{center}
 
-First we remove node 1 and add node 4 to the code:
+Trước hết ta xóa đỉnh 1 và thêm đỉnh 4 vào mã:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 %\node[draw, circle] (1) at (2,3) {$1$};
@@ -881,7 +881,7 @@ First we remove node 1 and add node 4 to the code:
 \end{tikzpicture}
 \end{center}
 
-Then we remove node 3 and add node 4 to the code:
+Sau đó ta xóa đỉnh 3 và thêm đỉnh 4 vào mã:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 %\node[draw, circle] (1) at (2,3) {$1$};
@@ -897,7 +897,7 @@ Then we remove node 3 and add node 4 to the code:
 \end{tikzpicture}
 \end{center}
 
-Finally we remove node 4 and add node 2 to the code:
+Cuối cùng ta xóa đỉnh 4 và thêm đỉnh 2 vào mã:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 %\node[draw, circle] (1) at (2,3) {$1$};
@@ -913,13 +913,13 @@ Finally we remove node 4 and add node 2 to the code:
 \end{tikzpicture}
 \end{center}
 
-Thus, the Prüfer code of the graph is $[4,4,2]$.
+Vì vậy, mã Prüfer của đồ thị là $[4,4,2]$.
 
-We can construct a Prüfer code for any tree,
-and more importantly,
-the original tree can be reconstructed
-from a Prüfer code.
-Hence, the number of labeled trees
-of $n$ nodes equals
-$n^{n-2}$, the number of Prüfer codes
-of size $n$.
+Ta có thể xây dựng mã Prüfer cho mọi cây,
+và quan trọng hơn,
+cây ban đầu có thể được khôi phục
+từ một mã Prüfer.
+Do đó, số lượng cây có nhãn
+gồm $n$ đỉnh bằng
+$n^{n-2}$, tức số lượng mã Prüfer
+có kích thước $n$.

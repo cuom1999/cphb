@@ -1,33 +1,34 @@
-\chapter{Paths and circuits}
+\chapter{Đường đi và chu trình}
 
-This chapter focuses on two types of paths in graphs:
+Chương này tập trung vào hai loại đường đi trong đồ thị:
 \begin{itemize}
-\item An \key{Eulerian path} is a path that
-goes through each edge exactly once.
-\item A \key{Hamiltonian path} is a path
-that visits each node exactly once.
+\item Một \key{đường đi Euler} (Eulerian path) là đường đi
+đi qua mỗi cạnh đúng một lần.
+\item Một \key{đường đi Hamilton} (Hamiltonian path) là đường đi
+thăm mỗi đỉnh đúng một lần.
 \end{itemize}
 
-While Eulerian and Hamiltonian paths look like
-similar concepts at first glance,
-the computational problems related to them
-are very different.
-It turns out that there is a simple rule that
-determines whether a graph contains an Eulerian path,
-and there is also an efficient algorithm to
-find such a path if it exists.
-On the contrary, checking the existence of a Hamiltonian path is a NP-hard
-problem, and no efficient algorithm is known for solving the problem.
+Mặc dù thoạt nhìn đường đi Euler và đường đi Hamilton
+có vẻ là các khái niệm tương tự,
+những bài toán tính toán liên quan đến chúng
+lại rất khác nhau.
+Hóa ra có một quy tắc đơn giản để
+xác định một đồ thị có chứa đường đi Euler hay không,
+và cũng có một thuật toán hiệu quả để
+tìm đường đi như vậy nếu nó tồn tại.
+Ngược lại, kiểm tra sự tồn tại của một đường đi Hamilton là một
+bài toán NP-khó, và hiện chưa biết thuật toán hiệu quả nào
+để giải bài toán này.
 
-\section{Eulerian paths}
+\section{Đường đi Euler}
 
 \index{Eulerian path}
 
-An \key{Eulerian path}\footnote{L. Euler studied such paths in 1736
-when he solved the famous Königsberg bridge problem.
-This was the birth of graph theory.} is a path
-that goes exactly once through each edge of the graph.
-For example, the graph
+Một \key{đường đi Euler}\footnote{L. Euler nghiên cứu các đường đi như vậy vào năm 1736
+khi ông giải bài toán bảy cây cầu Königsberg nổi tiếng.
+Đây là sự ra đời của lý thuyết đồ thị.} là một đường đi
+đi qua mỗi cạnh của đồ thị đúng một lần.
+Ví dụ, đồ thị
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -44,7 +45,7 @@ For example, the graph
 \path[draw,thick,-] (4) -- (5);
 \end{tikzpicture}
 \end{center}
-has an Eulerian path from node 2 to node 5:
+có một đường đi Euler từ đỉnh 2 đến đỉnh 5:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -69,10 +70,10 @@ has an Eulerian path from node 2 to node 5:
 \end{tikzpicture}
 \end{center}
 \index{Eulerian circuit}
-An \key{Eulerian circuit}
-is an Eulerian path that starts and ends
-at the same node.
-For example, the graph
+Một \key{chu trình Euler} (Eulerian circuit)
+là một đường đi Euler bắt đầu và kết thúc
+tại cùng một đỉnh.
+Ví dụ, đồ thị
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -89,7 +90,7 @@ For example, the graph
 \path[draw,thick,-] (2) -- (4);
 \end{tikzpicture}
 \end{center}
-has an Eulerian circuit that starts and ends at node 1:
+có một chu trình Euler bắt đầu và kết thúc tại đỉnh 1:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -114,25 +115,25 @@ has an Eulerian circuit that starts and ends at node 1:
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Existence}
+\subsubsection{Sự tồn tại}
 
-The existence of Eulerian paths and circuits
-depends on the degrees of the nodes.
-First, an undirected graph has an Eulerian path 
-exactly when all the edges
-belong to the same connected component and
+Sự tồn tại của đường đi và chu trình Euler
+phụ thuộc vào bậc của các đỉnh.
+Trước hết, một đồ thị vô hướng có đường đi Euler
+khi và chỉ khi mọi cạnh
+thuộc cùng một thành phần liên thông và
 \begin{itemize}
-\item the degree of each node is even \emph{or}
-\item the degree of exactly two nodes is odd,
-and the degree of all other nodes is even.
+\item bậc của mỗi đỉnh là chẵn \emph{hoặc}
+\item đúng hai đỉnh có bậc lẻ,
+và bậc của mọi đỉnh còn lại là chẵn.
 \end{itemize}
 
-In the first case, each Eulerian path is also an Eulerian circuit.
-In the second case, the odd-degree nodes are the starting
-and ending nodes of an Eulerian path which is not an Eulerian circuit.
+Trong trường hợp thứ nhất, mọi đường đi Euler cũng là chu trình Euler.
+Trong trường hợp thứ hai, hai đỉnh bậc lẻ là đỉnh bắt đầu
+và đỉnh kết thúc của một đường đi Euler không phải là chu trình Euler.
 
 \begin{samepage}
-For example, in the graph
+Ví dụ, trong đồ thị
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -150,32 +151,32 @@ For example, in the graph
 \end{tikzpicture}
 \end{center}
 \end{samepage}
-nodes 1, 3 and 4 have a degree of 2,
-and nodes 2 and 5 have a degree of 3.
-Exactly two nodes have an odd degree,
-so there is an Eulerian path between nodes 2 and 5,
-but the graph does not contain an Eulerian circuit.
+các đỉnh 1, 3 và 4 có bậc 2,
+còn các đỉnh 2 và 5 có bậc 3.
+Có đúng hai đỉnh có bậc lẻ,
+vì vậy tồn tại một đường đi Euler giữa các đỉnh 2 và 5,
+nhưng đồ thị không chứa chu trình Euler.
 
-In a directed graph,
-we focus on indegrees and outdegrees
-of the nodes.
-A directed graph contains an Eulerian path
-exactly when all the edges belong to the same
-connected component and
+Trong đồ thị có hướng,
+ta xét bậc vào và bậc ra
+của các đỉnh.
+Một đồ thị có hướng chứa đường đi Euler
+khi và chỉ khi mọi cạnh thuộc cùng một
+thành phần liên thông và
 \begin{itemize}
-\item in each node, the indegree equals the outdegree, \emph{or}
-\item in one node, the indegree is one larger than the outdegree,
-in another node, the outdegree is one larger than the indegree,
-and in all other nodes, the indegree equals the outdegree.
+\item tại mỗi đỉnh, bậc vào bằng bậc ra, \emph{hoặc}
+\item tại một đỉnh, bậc vào lớn hơn bậc ra đúng một đơn vị,
+tại một đỉnh khác, bậc ra lớn hơn bậc vào đúng một đơn vị,
+và tại mọi đỉnh còn lại, bậc vào bằng bậc ra.
 \end{itemize}
 
-In the first case, each Eulerian path
-is also an Eulerian circuit,
-and in the second case, the graph contains an Eulerian path
-that begins at the node whose outdegree is larger
-and ends at the node whose indegree is larger.
+Trong trường hợp thứ nhất, mọi đường đi Euler
+cũng là chu trình Euler,
+còn trong trường hợp thứ hai, đồ thị chứa một đường đi Euler
+bắt đầu tại đỉnh có bậc ra lớn hơn
+và kết thúc tại đỉnh có bậc vào lớn hơn.
 
-For example, in the graph
+Ví dụ, trong đồ thị
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -192,11 +193,11 @@ For example, in the graph
 \path[draw,thick,->,>=latex] (5) -- (4);
 \end{tikzpicture}
 \end{center}
-nodes 1, 3 and 4 have both indegree 1 and outdegree 1,
-node 2 has indegree 1 and outdegree 2,
-and node 5 has indegree 2 and outdegree 1.
-Hence, the graph contains an Eulerian path
-from node 2 to node 5:
+các đỉnh 1, 3 và 4 đều có bậc vào 1 và bậc ra 1,
+đỉnh 2 có bậc vào 1 và bậc ra 2,
+còn đỉnh 5 có bậc vào 2 và bậc ra 1.
+Do đó, đồ thị chứa một đường đi Euler
+từ đỉnh 2 đến đỉnh 5:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -221,52 +222,52 @@ from node 2 to node 5:
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Hierholzer's algorithm}
+\subsubsection{Thuật toán Hierholzer}
 
 \index{Hierholzer's algorithm}
 
-\key{Hierholzer's algorithm}\footnote{The algorithm was published
-in 1873 after Hierholzer's death \cite{hie73}.} is an efficient
-method for constructing
-an Eulerian circuit.
-The algorithm consists of several rounds,
-each of which adds new edges to the circuit.
-Of course, we assume that the graph contains
-an Eulerian circuit; otherwise Hierholzer's
-algorithm cannot find it.
+\key{Thuật toán Hierholzer} (Hierholzer's algorithm)\footnote{Thuật toán được công bố
+năm 1873 sau khi Hierholzer qua đời \cite{hie73}.} là một
+phương pháp hiệu quả để xây dựng
+một chu trình Euler.
+Thuật toán gồm nhiều vòng,
+mỗi vòng thêm các cạnh mới vào chu trình.
+Dĩ nhiên, ta giả sử đồ thị chứa
+một chu trình Euler; nếu không, thuật toán
+Hierholzer không thể tìm được nó.
 
-First, the algorithm constructs a circuit that contains
-some (not necessarily all) of the edges of the graph.
-After this, the algorithm extends the circuit
-step by step by adding subcircuits to it.
-The process continues until all edges have been added
-to the circuit.
+Đầu tiên, thuật toán xây dựng một chu trình chứa
+một số cạnh (không nhất thiết là tất cả) của đồ thị.
+Sau đó, thuật toán mở rộng chu trình
+từng bước bằng cách thêm các chu trình con vào nó.
+Quá trình tiếp tục cho đến khi mọi cạnh đã được thêm
+vào chu trình.
 
-The algorithm extends the circuit by always finding
-a node $x$ that belongs to the circuit but has
-an outgoing edge that is not included in the circuit.
-The algorithm constructs a new path from node $x$
-that only contains edges that are not yet in the circuit.
-Sooner or later,
-the path will return to node $x$,
-which creates a subcircuit.
+Thuật toán mở rộng chu trình bằng cách luôn tìm
+một đỉnh $x$ thuộc chu trình nhưng còn
+một cạnh đi ra chưa nằm trong chu trình.
+Thuật toán xây dựng một đường đi mới từ đỉnh $x$
+chỉ gồm các cạnh chưa có trong chu trình.
+Sớm hay muộn,
+đường đi sẽ quay lại đỉnh $x$,
+tạo thành một chu trình con.
 
-If the graph only contains an Eulerian path,
-we can still use Hierholzer's algorithm
-to find it by adding an extra edge to the graph
-and removing the edge after the circuit
-has been constructed.
-For example, in an undirected graph,
-we add the extra edge between the two
-odd-degree nodes.
+Nếu đồ thị chỉ chứa một đường đi Euler,
+ta vẫn có thể dùng thuật toán Hierholzer
+để tìm nó bằng cách thêm một cạnh phụ vào đồ thị
+và xóa cạnh đó sau khi chu trình
+đã được xây dựng.
+Ví dụ, trong đồ thị vô hướng,
+ta thêm cạnh phụ giữa hai
+đỉnh có bậc lẻ.
 
-Next we will see how Hierholzer's algorithm
-constructs an Eulerian circuit for an undirected graph.
+Tiếp theo ta sẽ xem thuật toán Hierholzer
+xây dựng một chu trình Euler cho đồ thị vô hướng như thế nào.
 
-\subsubsection{Example}
+\subsubsection{Ví dụ}
 
 \begin{samepage}
-Let us consider the following graph:
+Hãy xét đồ thị sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (3,5) {$1$};
@@ -292,9 +293,9 @@ Let us consider the following graph:
 \end{samepage}
 
 \begin{samepage}
-Suppose that the algorithm first creates a circuit
-that begins at node 1.
-A possible circuit is
+Giả sử thuật toán trước tiên tạo một chu trình
+bắt đầu tại đỉnh 1.
+Một chu trình có thể là
 $1 \rightarrow 2 \rightarrow 3 \rightarrow 1$:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -323,10 +324,10 @@ $1 \rightarrow 2 \rightarrow 3 \rightarrow 1$:
 \end{tikzpicture}
 \end{center}
 \end{samepage}
-After this, the algorithm adds
-the subcircuit
+Sau đó, thuật toán thêm
+chu trình con
 $2 \rightarrow 5 \rightarrow 6 \rightarrow 2$
-to the circuit:
+vào chu trình:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (3,5) {$1$};
@@ -356,9 +357,9 @@ to the circuit:
 \path[draw=red,thick,->,line width=2pt] (3) -- node[font=\small,label={[red]east:6.}] {} (1);
 \end{tikzpicture}
 \end{center}
-Finally, the algorithm adds the subcircuit
+Cuối cùng, thuật toán thêm chu trình con
 $6 \rightarrow 3 \rightarrow 4 \rightarrow 7 \rightarrow 6$
-to the circuit:
+vào chu trình:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (3,5) {$1$};
@@ -392,18 +393,18 @@ to the circuit:
 \path[draw=red,thick,->,line width=2pt] (3) -- node[font=\small,label={[red]east:10.}] {} (1);
 \end{tikzpicture}
 \end{center}
-Now all edges are included in the circuit,
-so we have successfully constructed an Eulerian circuit.
+Bây giờ mọi cạnh đều đã nằm trong chu trình,
+vì vậy ta đã xây dựng thành công một chu trình Euler.
 
-\section{Hamiltonian paths}
+\section{Đường đi Hamilton}
 
 \index{Hamiltonian path}
 
-A \key{Hamiltonian path}
+Một \key{đường đi Hamilton}
 %\footnote{W. R. Hamilton (1805--1865) was an Irish mathematician.}
-is a path
-that visits each node of the graph exactly once.
-For example, the graph
+là một đường đi
+thăm mỗi đỉnh của đồ thị đúng một lần.
+Ví dụ, đồ thị
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -420,7 +421,7 @@ For example, the graph
 \path[draw,thick,-] (4) -- (5);
 \end{tikzpicture}
 \end{center}
-contains a Hamiltonian path from node 1 to node 3:
+chứa một đường đi Hamilton từ đỉnh 1 đến đỉnh 3:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -445,10 +446,10 @@ contains a Hamiltonian path from node 1 to node 3:
 
 \index{Hamiltonian circuit}
 
-If a Hamiltonian path begins and ends at the same node,
-it is called a \key{Hamiltonian circuit}.
-The graph above also has an Hamiltonian circuit
-that begins and ends at node 1:
+Nếu một đường đi Hamilton bắt đầu và kết thúc tại cùng một đỉnh,
+nó được gọi là \key{chu trình Hamilton} (Hamiltonian circuit).
+Đồ thị trên cũng có một chu trình Hamilton
+bắt đầu và kết thúc tại đỉnh 1:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -472,86 +473,86 @@ that begins and ends at node 1:
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Existence}
+\subsubsection{Sự tồn tại}
 
-No efficient method is known for testing if a graph
-contains a Hamiltonian path, and the problem is NP-hard.
-Still, in some special cases, we can be certain
-that a graph contains a Hamiltonian path.
+Hiện chưa biết phương pháp hiệu quả nào để kiểm tra một đồ thị
+có chứa đường đi Hamilton hay không, và bài toán này là NP-khó.
+Tuy vậy, trong một số trường hợp đặc biệt, ta có thể chắc chắn
+rằng đồ thị chứa một đường đi Hamilton.
 
-A simple observation is that if the graph is complete,
-i.e., there is an edge between all pairs of nodes,
-it also contains a Hamiltonian path.
-Also stronger results have been achieved:
+Một nhận xét đơn giản là nếu đồ thị đầy đủ,
+tức là có cạnh giữa mọi cặp đỉnh,
+thì nó cũng chứa một đường đi Hamilton.
+Ngoài ra còn có các kết quả mạnh hơn:
 
 \begin{itemize}
 \item
 \index{Dirac's theorem}
-\key{Dirac's theorem}: %\cite{dir52}
-If the degree of each node is at least $n/2$,
-the graph contains a Hamiltonian path.
+\key{Định lý Dirac} (Dirac's theorem): %\cite{dir52}
+Nếu bậc của mỗi đỉnh ít nhất là $n/2$,
+đồ thị chứa một đường đi Hamilton.
 \item
 \index{Ore's theorem}
-\key{Ore's theorem}: %\cite{ore60}
-If the sum of degrees of each non-adjacent pair of nodes
-is at least $n$,
-the graph contains a Hamiltonian path.
+\key{Định lý Ore} (Ore's theorem): %\cite{ore60}
+Nếu tổng bậc của mỗi cặp đỉnh không kề nhau
+ít nhất là $n$,
+đồ thị chứa một đường đi Hamilton.
 \end{itemize}
 
-A common property in these theorems and other results is
-that they guarantee the existence of a Hamiltonian path
-if the graph has \emph{a large number} of edges.
-This makes sense, because the more edges the graph contains,
-the more possibilities there is to construct a Hamiltonian path.
+Một tính chất chung của các định lý này và các kết quả khác là
+chúng đảm bảo sự tồn tại của một đường đi Hamilton
+nếu đồ thị có \emph{rất nhiều} cạnh.
+Điều này hợp lý, vì đồ thị càng có nhiều cạnh,
+càng có nhiều khả năng để xây dựng một đường đi Hamilton.
 
-\subsubsection{Construction}
+\subsubsection{Xây dựng}
 
-Since there is no efficient way to check if a Hamiltonian
-path exists, it is clear that there is also no method
-to efficiently construct the path, because otherwise
-we could just try to construct the path and see
-whether it exists.
+Vì không có cách hiệu quả để kiểm tra liệu một đường đi Hamilton
+có tồn tại hay không, rõ ràng cũng không có phương pháp
+xây dựng đường đi đó một cách hiệu quả, bởi nếu có
+ta chỉ cần thử xây dựng đường đi và xem
+nó có tồn tại hay không.
 
-A simple way to search for a Hamiltonian path is
-to use a backtracking algorithm that goes through all
-possible ways to construct the path.
-The time complexity of such an algorithm is at least $O(n!)$,
-because there are $n!$ different ways to choose the order of $n$ nodes.
+Một cách đơn giản để tìm đường đi Hamilton là
+dùng thuật toán quay lui (backtracking) duyệt qua mọi
+cách có thể để xây dựng đường đi.
+Độ phức tạp thời gian của thuật toán như vậy ít nhất là $O(n!)$,
+vì có $n!$ cách khác nhau để chọn thứ tự của $n$ đỉnh.
 
-A more efficient solution is based on dynamic programming
-(see Chapter 10.5).
-The idea is to calculate values
-of a function $\texttt{possible}(S,x)$,
-where $S$ is a subset of nodes and $x$
-is one of the nodes.
-The function indicates whether there is a Hamiltonian path
-that visits the nodes of $S$ and ends at node $x$.
-It is possible to implement this solution in $O(2^n n^2)$ time.
+Một lời giải hiệu quả hơn dựa trên quy hoạch động
+(xem Chương 10.5).
+Ý tưởng là tính các giá trị
+của hàm $\texttt{possible}(S,x)$,
+trong đó $S$ là một tập con các đỉnh và $x$
+là một trong các đỉnh.
+Hàm này cho biết có tồn tại một đường đi Hamilton
+thăm các đỉnh của $S$ và kết thúc tại đỉnh $x$ hay không.
+Có thể cài đặt lời giải này trong thời gian $O(2^n n^2)$.
 
-\section{De Bruijn sequences}
+\section{Dãy De Bruijn}
 
 \index{De Bruijn sequence}
 
-A \key{De Bruijn sequence}
-is a string that contains
-every string of length $n$
-exactly once as a substring, for a fixed
-alphabet of $k$ characters.
-The length of such a string is 
-$k^n+n-1$ characters.
-For example, when $n=3$ and $k=2$,
-an example of a De Bruijn sequence is
+Một \key{dãy De Bruijn} (De Bruijn sequence)
+là một xâu chứa
+mọi xâu độ dài $n$
+đúng một lần dưới dạng xâu con, với một
+bảng chữ cái cố định gồm $k$ ký tự.
+Độ dài của xâu như vậy là
+$k^n+n-1$ ký tự.
+Ví dụ, khi $n=3$ và $k=2$,
+một ví dụ về dãy De Bruijn là
 \[0001011100.\]
-The substrings of this string are all
-combinations of three bits:
-000, 001, 010, 011, 100, 101, 110 and 111.
+Các xâu con của xâu này là tất cả
+các tổ hợp của ba bit:
+000, 001, 010, 011, 100, 101, 110 và 111.
 
-It turns out that each De Bruijn sequence
-corresponds to an Eulerian path in a graph.
-The idea is to construct a graph where
-each node contains a string of $n-1$ characters
-and each edge adds one character to the string.
-The following graph corresponds to the above scenario:
+Hóa ra mỗi dãy De Bruijn
+tương ứng với một đường đi Euler trong một đồ thị.
+Ý tưởng là xây dựng một đồ thị trong đó
+mỗi đỉnh chứa một xâu gồm $n-1$ ký tự
+và mỗi cạnh thêm một ký tự vào xâu.
+Đồ thị sau tương ứng với tình huống trên:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -573,27 +574,27 @@ The following graph corresponds to the above scenario:
 \end{tikzpicture}
 \end{center}
 
-An Eulerian path in this graph corresponds to a string
-that contains all strings of length $n$.
-The string contains the characters of the starting node
-and all characters of the edges.
-The starting node has $n-1$ characters
-and there are $k^n$ characters in the edges,
-so the length of the string is $k^n+n-1$.
+Một đường đi Euler trong đồ thị này tương ứng với một xâu
+chứa mọi xâu độ dài $n$.
+Xâu đó gồm các ký tự của đỉnh bắt đầu
+và tất cả ký tự trên các cạnh.
+Đỉnh bắt đầu có $n-1$ ký tự
+và có $k^n$ ký tự trên các cạnh,
+vì vậy độ dài của xâu là $k^n+n-1$.
 
-\section{Knight's tours}
+\section{Hành trình quân mã}
 
 \index{knight's tour}
 
-A \key{knight's tour} is a sequence of moves
-of a knight on an $n \times n$ chessboard
-following the rules of chess such that the knight
-visits each square exactly once.
-A knight's tour is called a \emph{closed} tour
-if the knight finally returns to the starting square and
-otherwise it is called an \emph{open} tour.
+Một \key{hành trình quân mã} (knight's tour) là một chuỗi nước đi
+của quân mã trên bàn cờ $n \times n$
+theo luật cờ vua sao cho quân mã
+thăm mỗi ô đúng một lần.
+Một hành trình quân mã được gọi là hành trình \emph{đóng}
+nếu cuối cùng quân mã quay lại ô xuất phát, và
+ngược lại được gọi là hành trình \emph{mở}.
 
-For example, here is an open knight's tour on a $5 \times 5$ board:
+Ví dụ, sau đây là một hành trình quân mã mở trên bàn $5 \times 5$:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -626,34 +627,34 @@ For example, here is an open knight's tour on a $5 \times 5$ board:
 \end{tikzpicture}
 \end{center}
 
-A knight's tour corresponds to a Hamiltonian path in a graph
-whose nodes represent the squares of the board,
-and two nodes are connected with an edge if a knight
-can move between the squares according to the rules of chess.
+Một hành trình quân mã tương ứng với một đường đi Hamilton trong đồ thị
+có các đỉnh biểu diễn các ô của bàn cờ,
+và hai đỉnh được nối bằng một cạnh nếu quân mã
+có thể di chuyển giữa hai ô đó theo luật cờ vua.
 
-A natural way to construct a knight's tour is to use backtracking.
-The search can be made more efficient by using
-\emph{heuristics} that attempt to guide the knight so that
-a complete tour will be found quickly.
+Một cách tự nhiên để xây dựng hành trình quân mã là dùng quay lui.
+Việc tìm kiếm có thể hiệu quả hơn nhờ dùng
+\emph{heuristic} cố gắng dẫn quân mã sao cho
+một hành trình hoàn chỉnh được tìm thấy nhanh chóng.
 
-\subsubsection{Warnsdorf's rule}
+\subsubsection{Quy tắc Warnsdorf}
 
 \index{heuristic}
 \index{Warnsdorf's rule}
 
-\key{Warnsdorf's rule} is a simple and effective heuristic
-for finding a knight's tour\footnote{This heuristic was proposed
-in Warnsdorf's book \cite{war23} in 1823. There are
-also polynomial algorithms for finding knight's tours
-\cite{par97}, but they are more complicated.}.
-Using the rule, it is possible to efficiently construct a tour
-even on a large board.
-The idea is to always move the knight so that it ends up
-in a square where the number of possible moves is as
-\emph{small} as possible.
+\key{Quy tắc Warnsdorf} (Warnsdorf's rule) là một heuristic đơn giản và hiệu quả
+để tìm hành trình quân mã\footnote{Heuristic này được đề xuất
+trong sách của Warnsdorf \cite{war23} năm 1823. Cũng có
+các thuật toán đa thức để tìm hành trình quân mã
+\cite{par97}, nhưng chúng phức tạp hơn.}.
+Với quy tắc này, có thể xây dựng hiệu quả một hành trình
+ngay cả trên bàn cờ lớn.
+Ý tưởng là luôn di chuyển quân mã sao cho nó đi đến
+một ô mà số nước đi tiếp theo có thể là
+\emph{nhỏ} nhất.
 
-For example, in the following situation, there are five
-possible squares to which the knight can move (squares $a \ldots e$):
+Ví dụ, trong tình huống sau, có năm
+ô mà quân mã có thể di chuyển tới (các ô $a \ldots e$):
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (5,5);
@@ -666,9 +667,7 @@ possible squares to which the knight can move (squares $a \ldots e$):
 \node at (3.5,1.5) {$d$};
 \end{tikzpicture}
 \end{center}
-In this situation, Warnsdorf's rule moves the knight to square $a$,
-because after this choice, there is only a single possible move.
-The other choices would move the knight to squares where
-there would be three moves available.
-
-
+Trong tình huống này, quy tắc Warnsdorf di chuyển quân mã tới ô $a$,
+vì sau lựa chọn này chỉ còn một nước đi có thể.
+Các lựa chọn khác sẽ đưa quân mã tới những ô mà
+sẽ còn ba nước đi khả dụng.

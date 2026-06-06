@@ -1,19 +1,27 @@
-\documentclass[twoside,12pt,a4paper,english]{book}
+\documentclass[twoside,12pt,a4paper]{book}
 
 %\includeonly{chapter04,list}
 
-\usepackage[english]{babel}
-\usepackage[utf8]{inputenc}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage{lmodern}
+\else
+  \usepackage[vietnamese,provide=*]{babel}
+  \usepackage{fontspec}
+  \setmainfont{DejaVu Serif}
+  \setsansfont{DejaVu Sans}
+  \setmonofont{DejaVu Sans Mono}
+\fi
 \usepackage{listings}
 \usepackage[table]{xcolor}
 \usepackage{tikz}
 \usepackage{multicol}
-\usepackage{hyperref}
+\usepackage[unicode]{hyperref}
 \usepackage{array}
 \usepackage{microtype}
-
-\usepackage{fouriernc}
-\usepackage[T1]{fontenc}
 
 \usepackage{graphicx}
 \usepackage{framed}
@@ -27,7 +35,7 @@
 
 \usepackage{titlesec}
 
-\usepackage{skak}
+\IfFileExists{skak.sty}{\usepackage{skak}}{}
 \usepackage[scaled=0.95]{inconsolata}
 
 
@@ -53,11 +61,15 @@
     stringstyle=\color{strings}
 }
 
-\date{Draft \today}
+\date{Bản nháp \today}
 
 \usepackage[a4paper,vmargin=30mm,hmargin=33mm,footskip=15mm]{geometry}
 
-\title{\Huge Competitive Programmer's Handbook}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\bibname}{Tài liệu tham khảo}
+\renewcommand{\indexname}{Chỉ mục}
+
+\title{\Huge Cẩm nang lập trình thi đấu}
 \author{\Large Antti Laaksonen}
 
 \makeindex
@@ -86,7 +98,7 @@
 
 \newcommand{\key}[1] {\textbf{#1}}
 
-\part{Basic techniques}
+\part{Kỹ thuật cơ bản}
 \include{chapter01}
 \include{chapter02}
 \include{chapter03}
@@ -97,7 +109,7 @@
 \include{chapter08}
 \include{chapter09}
 \include{chapter10}
-\part{Graph algorithms}
+\part{Thuật toán đồ thị}
 \include{chapter11}
 \include{chapter12}
 \include{chapter13}
@@ -108,7 +120,7 @@
 \include{chapter18}
 \include{chapter19}
 \include{chapter20}
-\part{Advanced topics}
+\part{Chủ đề nâng cao}
 \include{chapter21}
 \include{chapter22}
 \include{chapter23}
@@ -122,7 +134,7 @@
 
 \cleardoublepage
 \phantomsection
-\addcontentsline{toc}{chapter}{Bibliography}
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
 \include{list}
 
 \cleardoublepage

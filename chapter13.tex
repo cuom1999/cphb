@@ -1,52 +1,45 @@
-\chapter{Shortest paths}
+\chapter{Đường đi ngắn nhất}
 
 \index{shortest path}
 
-Finding a shortest path between two nodes
-of a graph
-is an important problem that has many
-practical applications.
-For example, a natural problem related to a road network
-is to calculate the shortest possible length of a route
-between two cities, given the lengths of the roads.
+Tìm đường đi ngắn nhất giữa hai đỉnh của một đồ thị
+là một bài toán quan trọng với nhiều ứng dụng thực tế.
+Ví dụ, một bài toán tự nhiên liên quan đến mạng lưới đường bộ
+là tính độ dài nhỏ nhất có thể của một tuyến đường
+giữa hai thành phố, khi biết độ dài của các con đường.
 
-In an unweighted graph, the length of a path equals
-the number of its edges, and we can
-simply use breadth-first search to find
-a shortest path.
-However, in this chapter we focus on
-weighted graphs
-where more sophisticated algorithms
-are needed
-for finding shortest paths.
+Trong đồ thị không trọng số, độ dài của một đường đi
+bằng số cạnh của nó, và ta có thể chỉ cần dùng
+tìm kiếm theo chiều rộng để tìm đường đi ngắn nhất.
+Tuy nhiên, trong chương này ta tập trung vào
+đồ thị có trọng số, nơi cần các thuật toán tinh vi hơn
+để tìm đường đi ngắn nhất.
 
-\section{Bellman–Ford algorithm}
+\section{Thuật toán Bellman–Ford}
 
 \index{Bellman–Ford algorithm}
 
-The \key{Bellman–Ford algorithm}\footnote{The algorithm is named after
-R. E. Bellman and L. R. Ford who published it independently
-in 1958 and 1956, respectively \cite{bel58,for56a}.} finds
-shortest paths from a starting node to all
-nodes of the graph.
-The algorithm can process all kinds of graphs,
-provided that the graph does not contain a
-cycle with negative length.
-If the graph contains a negative cycle,
-the algorithm can detect this.
+\key{Thuật toán Bellman–Ford}\footnote{Thuật toán được đặt theo tên
+R. E. Bellman và L. R. Ford, những người công bố nó độc lập
+lần lượt vào các năm 1958 và 1956 \cite{bel58,for56a}.}
+tìm các đường đi ngắn nhất từ một đỉnh xuất phát
+tới tất cả các đỉnh của đồ thị.
+Thuật toán có thể xử lý mọi loại đồ thị,
+miễn là đồ thị không chứa chu trình có độ dài âm.
+Nếu đồ thị chứa chu trình âm, thuật toán có thể phát hiện điều đó.
 
-The algorithm keeps track of distances
-from the starting node to all nodes of the graph.
-Initially, the distance to the starting node is 0
-and the distance to all other nodes in infinite.
-The algorithm reduces the distances by finding
-edges that shorten the paths until it is not
-possible to reduce any distance.
+Thuật toán theo dõi khoảng cách từ đỉnh xuất phát
+tới tất cả các đỉnh của đồ thị.
+Ban đầu, khoảng cách tới đỉnh xuất phát là 0
+và khoảng cách tới mọi đỉnh khác là vô cực.
+Thuật toán giảm dần các khoảng cách bằng cách tìm
+những cạnh làm ngắn đường đi, cho tới khi không thể
+giảm thêm khoảng cách nào.
 
-\subsubsection{Example}
+\subsubsection{Ví dụ}
 
-Let us consider how the Bellman–Ford algorithm
-works in the following graph:
+Hãy xét cách thuật toán Bellman–Ford hoạt động
+trên đồ thị sau:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (1,3) {1};
@@ -68,12 +61,13 @@ works in the following graph:
 \path[draw,thick,-] (1) -- node[font=\small,label=above:7] {} (4);
 \end{tikzpicture}
 \end{center}
-Each node of the graph is assigned a distance.
-Initially, the distance to the starting node is 0,
-and the distance to all other nodes is infinite.
+Mỗi đỉnh của đồ thị được gán một khoảng cách.
+Ban đầu, khoảng cách tới đỉnh xuất phát là 0,
+và khoảng cách tới mọi đỉnh khác là vô cực.
 
-The algorithm searches for edges that reduce distances.
-First, all edges from node 1 reduce distances:
+Thuật toán tìm các cạnh làm giảm khoảng cách.
+Đầu tiên, tất cả các cạnh xuất phát từ đỉnh 1
+đều làm giảm khoảng cách:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (1,3) {1};
@@ -99,9 +93,9 @@ First, all edges from node 1 reduce distances:
 \path[draw=red,thick,->,line width=2pt] (1) -- (4);
 \end{tikzpicture}
 \end{center}
-After this, edges
-$2 \rightarrow 5$ and $3 \rightarrow 4$
-reduce distances:
+Sau đó, các cạnh
+$2 \rightarrow 5$ và $3 \rightarrow 4$
+làm giảm khoảng cách:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (1,3) {1};
@@ -126,7 +120,7 @@ reduce distances:
 \path[draw=red,thick,->,line width=2pt] (3) -- (4);
 \end{tikzpicture}
 \end{center}
-Finally, there is one more change:
+Cuối cùng, còn một thay đổi nữa:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (1,3) {1};
@@ -151,15 +145,14 @@ Finally, there is one more change:
 \end{tikzpicture}
 \end{center}
 
-After this, no edge can reduce any distance.
-This means that the distances are final,
-and we have successfully
-calculated the shortest distances
-from the starting node to all nodes of the graph.
+Sau bước này, không cạnh nào có thể làm giảm khoảng cách.
+Điều đó nghĩa là các khoảng cách đã là cuối cùng,
+và ta đã tính thành công các khoảng cách ngắn nhất
+từ đỉnh xuất phát tới tất cả các đỉnh của đồ thị.
 
-For example, the shortest distance 3
-from node 1 to node 5 corresponds to
-the following path:
+Ví dụ, khoảng cách ngắn nhất 3
+từ đỉnh 1 tới đỉnh 5 tương ứng với
+đường đi sau:
 
 \begin{center}
 \begin{tikzpicture}
@@ -187,25 +180,22 @@ the following path:
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Implementation}
+\subsubsection{Cài đặt}
 
-The following implementation of the
-Bellman–Ford algorithm determines the shortest distances
-from a node $x$ to all nodes of the graph.
-The code assumes that the graph is stored
-as an edge list \texttt{edges}
-that consists of tuples of the form $(a,b,w)$,
-meaning that there is an edge from node $a$ to node $b$
-with weight $w$.
+Cài đặt sau của thuật toán Bellman–Ford
+xác định các khoảng cách ngắn nhất từ một đỉnh $x$
+tới tất cả các đỉnh của đồ thị.
+Đoạn mã giả sử đồ thị được lưu dưới dạng danh sách cạnh
+\texttt{edges}, gồm các bộ có dạng $(a,b,w)$,
+nghĩa là có một cạnh từ đỉnh $a$ tới đỉnh $b$
+với trọng số $w$.
 
-The algorithm consists of $n-1$ rounds,
-and on each round the algorithm goes through
-all edges of the graph and tries to
-reduce the distances.
-The algorithm constructs an array \texttt{distance}
-that will contain the distances from $x$
-to all nodes of the graph.
-The constant \texttt{INF} denotes an infinite distance.
+Thuật toán gồm $n-1$ vòng,
+và ở mỗi vòng thuật toán duyệt qua tất cả các cạnh
+của đồ thị rồi cố gắng giảm các khoảng cách.
+Thuật toán xây dựng mảng \texttt{distance}
+chứa khoảng cách từ $x$ tới tất cả các đỉnh của đồ thị.
+Hằng \texttt{INF} biểu diễn khoảng cách vô cực.
 
 \begin{lstlisting}
 for (int i = 1; i <= n; i++) distance[i] = INF;
@@ -219,26 +209,26 @@ for (int i = 1; i <= n-1; i++) {
 }
 \end{lstlisting}
 
-The time complexity of the algorithm is $O(nm)$,
-because the algorithm consists of $n-1$ rounds and
-iterates through all $m$ edges during a round.
-If there are no negative cycles in the graph,
-all distances are final after $n-1$ rounds,
-because each shortest path can contain at most $n-1$ edges.
+Độ phức tạp thời gian của thuật toán là $O(nm)$,
+vì thuật toán gồm $n-1$ vòng và duyệt qua tất cả $m$ cạnh
+trong mỗi vòng.
+Nếu đồ thị không có chu trình âm,
+tất cả khoảng cách sẽ là cuối cùng sau $n-1$ vòng,
+vì mỗi đường đi ngắn nhất có thể chứa nhiều nhất $n-1$ cạnh.
 
-In practice, the final distances can usually
-be found faster than in $n-1$ rounds.
-Thus, a possible way to make the algorithm more efficient
-is to stop the algorithm if no distance
-can be reduced during a round.
+Trong thực tế, các khoảng cách cuối cùng thường được tìm thấy
+nhanh hơn $n-1$ vòng.
+Do đó, một cách để làm thuật toán hiệu quả hơn
+là dừng thuật toán nếu trong một vòng không có khoảng cách nào
+có thể được giảm.
 
-\subsubsection{Negative cycles}
+\subsubsection{Chu trình âm}
 
 \index{negative cycle}
 
-The Bellman–Ford algorithm can also be used to
-check if the graph contains a cycle with negative length.
-For example, the graph
+Thuật toán Bellman–Ford cũng có thể được dùng để
+kiểm tra đồ thị có chứa chu trình độ dài âm hay không.
+Ví dụ, đồ thị
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -255,46 +245,42 @@ For example, the graph
 \end{tikzpicture}
 \end{center}
 \noindent
-contains a negative cycle
+chứa một chu trình âm
 $2 \rightarrow 3 \rightarrow 4 \rightarrow 2$
-with length $-4$.
+có độ dài $-4$.
 
-If the graph contains a negative cycle,
-we can shorten infinitely many times
-any path that contains the cycle by repeating the cycle
-again and again.
-Thus, the concept of a shortest path
-is not meaningful in this situation.
+Nếu đồ thị chứa chu trình âm,
+ta có thể làm ngắn vô hạn lần
+bất kỳ đường đi nào chứa chu trình đó bằng cách lặp lại
+chu trình nhiều lần.
+Vì vậy, khái niệm đường đi ngắn nhất
+không còn có ý nghĩa trong tình huống này.
 
-A negative cycle can be detected
-using the Bellman–Ford algorithm by
-running the algorithm for $n$ rounds.
-If the last round reduces any distance,
-the graph contains a negative cycle.
-Note that this algorithm can be used to
-search for
-a negative cycle in the whole graph
-regardless of the starting node.
+Có thể phát hiện chu trình âm bằng thuật toán Bellman–Ford
+bằng cách chạy thuật toán trong $n$ vòng.
+Nếu vòng cuối cùng làm giảm bất kỳ khoảng cách nào,
+đồ thị chứa một chu trình âm.
+Lưu ý rằng thuật toán này có thể được dùng để
+tìm chu trình âm trong toàn bộ đồ thị,
+bất kể đỉnh xuất phát là gì.
 
-\subsubsection{SPFA algorithm}
+\subsubsection{Thuật toán SPFA}
 
 \index{SPFA algorithm}
 
-The \key{SPFA algorithm} (''Shortest Path Faster Algorithm'') \cite{fan94}
-is a variant of the Bellman–Ford algorithm,
-that is often more efficient than the original algorithm.
-The SPFA algorithm does not go through all the edges on each round,
-but instead, it chooses the edges to be examined
-in a more intelligent way.
+\key{Thuật toán SPFA} (''Shortest Path Faster Algorithm'') \cite{fan94}
+là một biến thể của thuật toán Bellman–Ford,
+thường hiệu quả hơn thuật toán gốc.
+SPFA không duyệt qua tất cả các cạnh ở mỗi vòng,
+mà chọn các cạnh cần xét một cách thông minh hơn.
 
-The algorithm maintains a queue of nodes that might
-be used for reducing the distances.
-First, the algorithm adds the starting node $x$
-to the queue.
-Then, the algorithm always processes the
-first node in the queue, and when an edge
-$a \rightarrow b$ reduces a distance,
-node $b$ is added to the queue.
+Thuật toán duy trì một hàng đợi các đỉnh có thể
+được dùng để giảm khoảng cách.
+Đầu tiên, thuật toán thêm đỉnh xuất phát $x$
+vào hàng đợi.
+Sau đó, thuật toán luôn xử lý đỉnh đầu tiên trong hàng đợi,
+và khi một cạnh $a \rightarrow b$ làm giảm một khoảng cách,
+đỉnh $b$ được thêm vào hàng đợi.
 % 
 % The following implementation uses a 
 % \texttt{queue} \texttt{q}.
@@ -319,42 +305,36 @@ node $b$ is added to the queue.
 % }
 % \end{lstlisting}
 
-The efficiency of the SPFA algorithm depends
-on the structure of the graph:
-the algorithm is often efficient,
-but its worst case time complexity is still
-$O(nm)$ and it is possible to create inputs
-that make the algorithm as slow as the
-original Bellman–Ford algorithm.
+Hiệu quả của thuật toán SPFA phụ thuộc vào cấu trúc của đồ thị:
+thuật toán thường chạy nhanh,
+nhưng độ phức tạp thời gian trong trường hợp xấu nhất
+vẫn là $O(nm)$, và có thể tạo các bộ dữ liệu
+khiến thuật toán chậm như Bellman–Ford gốc.
 
-\section{Dijkstra's algorithm}
+\section{Thuật toán Dijkstra}
 
 \index{Dijkstra's algorithm}
 
-\key{Dijkstra's algorithm}\footnote{E. W. Dijkstra published the algorithm in 1959 \cite{dij59};
-however, his original paper does not mention how to implement the algorithm efficiently.}
-finds shortest
-paths from the starting node to all nodes of the graph,
-like the Bellman–Ford algorithm.
-The benefit of Dijsktra's algorithm is that
-it is more efficient and can be used for
-processing large graphs.
-However, the algorithm requires that there
-are no negative weight edges in the graph.
+\key{Thuật toán Dijkstra}\footnote{E. W. Dijkstra công bố thuật toán này vào năm 1959 \cite{dij59};
+tuy nhiên, bài báo gốc của ông không nói cách cài đặt thuật toán hiệu quả.}
+tìm các đường đi ngắn nhất từ đỉnh xuất phát
+tới tất cả các đỉnh của đồ thị,
+tương tự thuật toán Bellman–Ford.
+Ưu điểm của thuật toán Dijkstra là nó hiệu quả hơn
+và có thể dùng để xử lý các đồ thị lớn.
+Tuy nhiên, thuật toán yêu cầu đồ thị không có cạnh trọng số âm.
 
-Like the Bellman–Ford algorithm,
-Dijkstra's algorithm maintains distances
-to the nodes and reduces them during the search.
-Dijkstra's algorithm is efficient, because
-it only processes
-each edge in the graph once, using the fact
-that there are no negative edges.
+Giống thuật toán Bellman–Ford,
+thuật toán Dijkstra duy trì khoảng cách tới các đỉnh
+và giảm chúng trong quá trình tìm kiếm.
+Thuật toán Dijkstra hiệu quả vì nó chỉ xử lý
+mỗi cạnh trong đồ thị một lần, dựa trên việc
+không có cạnh âm.
 
-\subsubsection{Example}
+\subsubsection{Ví dụ}
 
-Let us consider how Dijkstra's algorithm
-works in the following graph when the
-starting node is node 1:
+Hãy xét cách thuật toán Dijkstra hoạt động
+trên đồ thị sau khi đỉnh xuất phát là đỉnh 1:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,3) {3};
@@ -377,18 +357,17 @@ starting node is node 1:
 \path[draw,thick,-] (4) -- node[font=\small,label=below:1] {} (5);
 \end{tikzpicture}
 \end{center}
-Like in the Bellman–Ford algorithm,
-initially the distance to the starting node is 0
-and the distance to all other nodes is infinite.
+Giống thuật toán Bellman–Ford,
+ban đầu khoảng cách tới đỉnh xuất phát là 0
+và khoảng cách tới mọi đỉnh khác là vô cực.
 
-At each step, Dijkstra's algorithm selects a node
-that has not been processed yet and whose distance
-is as small as possible.
-The first such node is node 1 with distance 0.
+Ở mỗi bước, thuật toán Dijkstra chọn một đỉnh
+chưa được xử lý và có khoảng cách nhỏ nhất có thể.
+Đỉnh đầu tiên như vậy là đỉnh 1 với khoảng cách 0.
 
-When a node is selected, the algorithm
-goes through all edges that start at the node
-and reduces the distances using them:
+Khi một đỉnh được chọn, thuật toán duyệt qua
+tất cả các cạnh xuất phát từ đỉnh đó
+và dùng chúng để giảm các khoảng cách:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,3) {3};
@@ -415,12 +394,12 @@ and reduces the distances using them:
 \path[draw=red,thick,->,line width=2pt] (4) -- (5);
 \end{tikzpicture}
 \end{center}
-In this case,
-the edges from node 1 reduced the distances of
-nodes 2, 4 and 5, whose distances are now 5, 9 and 1.
+Trong trường hợp này,
+các cạnh từ đỉnh 1 làm giảm khoảng cách của
+các đỉnh 2, 4 và 5; khoảng cách của chúng hiện là 5, 9 và 1.
 
-The next node to be processed is node 5 with distance 1.
-This reduces the distance to node 4 from 9 to 3:
+Đỉnh tiếp theo được xử lý là đỉnh 5 với khoảng cách 1.
+Điều này làm giảm khoảng cách tới đỉnh 4 từ 9 xuống 3:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (1,3) {3};
@@ -445,8 +424,8 @@ This reduces the distance to node 4 from 9 to 3:
 \path[draw=red,thick,->,line width=2pt] (5) -- (2);
 \end{tikzpicture}
 \end{center}
-After this, the next node is node 4, which reduces
-the distance to node 3 to 9:
+Sau đó, đỉnh tiếp theo là đỉnh 4, làm giảm
+khoảng cách tới đỉnh 3 xuống 9:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,3) {3};
@@ -472,14 +451,14 @@ the distance to node 3 to 9:
 \end{tikzpicture}
 \end{center}
 
-A remarkable property in Dijkstra's algorithm is that
-whenever a node is selected, its distance is final.
-For example, at this point of the algorithm,
-the distances 0, 1 and 3 are the final distances
-to nodes 1, 5 and 4.
+Một tính chất đáng chú ý của thuật toán Dijkstra là
+mỗi khi một đỉnh được chọn, khoảng cách của nó đã là cuối cùng.
+Ví dụ, tại thời điểm này của thuật toán,
+các khoảng cách 0, 1 và 3 là khoảng cách cuối cùng
+tới các đỉnh 1, 5 và 4.
 
-After this, the algorithm processes the two
-remaining nodes, and the final distances are as follows:
+Sau đó, thuật toán xử lý hai đỉnh còn lại,
+và các khoảng cách cuối cùng như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -504,14 +483,12 @@ remaining nodes, and the final distances are as follows:
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Negative edges}
+\subsubsection{Cạnh âm}
 
-The efficiency of Dijkstra's algorithm is
-based on the fact that the graph does not
-contain negative edges.
-If there is a negative edge,
-the algorithm may give incorrect results.
-As an example, consider the following graph:
+Tính hiệu quả của thuật toán Dijkstra dựa trên giả thiết
+rằng đồ thị không chứa cạnh âm.
+Nếu có cạnh âm, thuật toán có thể cho kết quả sai.
+Ví dụ, hãy xét đồ thị sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -527,41 +504,40 @@ As an example, consider the following graph:
 \end{tikzpicture}
 \end{center}
 \noindent
-The shortest path from node 1 to node 4 is
+Đường đi ngắn nhất từ đỉnh 1 tới đỉnh 4 là
 $1 \rightarrow 3 \rightarrow 4$
-and its length is 1.
-However, Dijkstra's algorithm
-finds the path $1 \rightarrow 2 \rightarrow 4$
-by following the minimum weight edges.
-The algorithm does not take into account that
-on the other path, the weight $-5$
-compensates the previous large weight $6$.
+và có độ dài 1.
+Tuy nhiên, thuật toán Dijkstra
+tìm đường đi $1 \rightarrow 2 \rightarrow 4$
+bằng cách đi theo các cạnh có trọng số nhỏ nhất.
+Thuật toán không xét đến việc trên đường đi kia,
+trọng số $-5$ bù lại trọng số lớn $6$ trước đó.
 
-\subsubsection{Implementation}
+\subsubsection{Cài đặt}
 
-The following implementation of Dijkstra's algorithm
-calculates the minimum distances from a node $x$
-to other nodes of the graph.
-The graph is stored as adjacency lists
-so that \texttt{adj[$a$]} contains a pair $(b,w)$
-always when there is an edge from node $a$ to node $b$
-with weight $w$.
+Cài đặt sau của thuật toán Dijkstra
+tính các khoảng cách nhỏ nhất từ một đỉnh $x$
+tới các đỉnh khác của đồ thị.
+Đồ thị được lưu dưới dạng danh sách kề,
+sao cho \texttt{adj[$a$]} chứa một cặp $(b,w)$
+mỗi khi có một cạnh từ đỉnh $a$ tới đỉnh $b$
+với trọng số $w$.
 
-An efficient implementation of Dijkstra's algorithm
-requires that it is possible to efficiently find the
-minimum distance node that has not been processed.
-An appropriate data structure for this is a priority queue
-that contains the nodes ordered by their distances.
-Using a priority queue, the next node to be processed
-can be retrieved in logarithmic time.
+Một cài đặt hiệu quả của thuật toán Dijkstra
+cần có khả năng tìm nhanh đỉnh chưa xử lý
+có khoảng cách nhỏ nhất.
+Cấu trúc dữ liệu phù hợp cho việc này là hàng đợi ưu tiên
+chứa các đỉnh được sắp theo khoảng cách của chúng.
+Dùng hàng đợi ưu tiên, ta có thể lấy đỉnh tiếp theo
+cần xử lý trong thời gian logarit.
 
-In the following code, the priority queue
-\texttt{q} contains pairs of the form $(-d,x)$,
-meaning that the current distance to node $x$ is $d$.
-The array $\texttt{distance}$ contains the distance to
-each node, and the array $\texttt{processed}$ indicates
-whether a node has been processed.
-Initially the distance is $0$ to $x$ and $\infty$ to all other nodes.
+Trong đoạn mã sau, hàng đợi ưu tiên \texttt{q}
+chứa các cặp dạng $(-d,x)$,
+nghĩa là khoảng cách hiện tại tới đỉnh $x$ là $d$.
+Mảng $\texttt{distance}$ chứa khoảng cách tới từng đỉnh,
+và mảng $\texttt{processed}$ cho biết một đỉnh
+đã được xử lý hay chưa.
+Ban đầu, khoảng cách tới $x$ là $0$ và tới mọi đỉnh khác là $\infty$.
 
 \begin{lstlisting}
 for (int i = 1; i <= n; i++) distance[i] = INF;
@@ -581,48 +557,47 @@ while (!q.empty()) {
 }
 \end{lstlisting}
 
-Note that the priority queue contains \emph{negative}
-distances to nodes.
-The reason for this is that the
-default version of the C++ priority queue finds maximum
-elements, while we want to find minimum elements.
-By using negative distances,
-we can directly use the default priority queue\footnote{Of
-course, we could also declare the priority queue as in Chapter 4.5
-and use positive distances, but the implementation would be a bit longer.}.
-Also note that there may be several instances of the same
-node in the priority queue; however, only the instance with the
-minimum distance will be processed.
+Lưu ý rằng hàng đợi ưu tiên chứa các khoảng cách
+\emph{âm} tới các đỉnh.
+Lý do là phiên bản mặc định của hàng đợi ưu tiên trong C++
+tìm phần tử lớn nhất, trong khi ta muốn tìm phần tử nhỏ nhất.
+Bằng cách dùng khoảng cách âm,
+ta có thể dùng trực tiếp hàng đợi ưu tiên mặc định\footnote{Tất nhiên,
+ta cũng có thể khai báo hàng đợi ưu tiên như trong Chương 4.5
+và dùng khoảng cách dương, nhưng cài đặt sẽ dài hơn một chút.}.
+Cũng lưu ý rằng có thể có nhiều bản sao của cùng một đỉnh
+trong hàng đợi ưu tiên; tuy nhiên, chỉ bản sao có khoảng cách
+nhỏ nhất mới được xử lý.
 
-The time complexity of the above implementation is
-$O(n+m \log m)$, because the algorithm goes through
-all nodes of the graph and adds for each edge
-at most one distance to the priority queue.
+Độ phức tạp thời gian của cài đặt trên là
+$O(n+m \log m)$, vì thuật toán duyệt qua
+tất cả các đỉnh của đồ thị và với mỗi cạnh,
+thêm nhiều nhất một khoảng cách vào hàng đợi ưu tiên.
 
-\section{Floyd–Warshall algorithm}
+\section{Thuật toán Floyd–Warshall}
 
 \index{Floyd–Warshall algorithm}
 
-The \key{Floyd–Warshall algorithm}\footnote{The algorithm
-is named after R. W. Floyd and S. Warshall
-who published it independently in 1962 \cite{flo62,war62}.}
-provides an alternative way to approach the problem
-of finding shortest paths.
-Unlike the other algorithms of this chapter,
-it finds all shortest paths between the nodes
-in a single run.
+\key{Thuật toán Floyd–Warshall}\footnote{Thuật toán
+được đặt theo tên R. W. Floyd và S. Warshall,
+những người công bố nó độc lập vào năm 1962 \cite{flo62,war62}.}
+cung cấp một cách tiếp cận khác cho bài toán
+tìm đường đi ngắn nhất.
+Khác với các thuật toán khác trong chương này,
+nó tìm mọi đường đi ngắn nhất giữa các đỉnh
+chỉ trong một lần chạy.
 
-The algorithm maintains a two-dimensional array
-that contains distances between the nodes.
-First, distances are calculated only using
-direct edges between the nodes,
-and after this, the algorithm reduces distances
-by using intermediate nodes in paths.
+Thuật toán duy trì một mảng hai chiều
+chứa khoảng cách giữa các đỉnh.
+Đầu tiên, các khoảng cách chỉ được tính bằng
+các cạnh trực tiếp giữa các đỉnh,
+sau đó thuật toán giảm khoảng cách bằng cách
+dùng các đỉnh trung gian trên đường đi.
 
-\subsubsection{Example}
+\subsubsection{Ví dụ}
 
-Let us consider how the Floyd–Warshall algorithm
-works in the following graph:
+Hãy xét cách thuật toán Floyd–Warshall hoạt động
+trên đồ thị sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -641,12 +616,12 @@ works in the following graph:
 \end{tikzpicture}
 \end{center}
 
-Initially, the distance from each node to itself is $0$,
-and the distance between nodes $a$ and $b$ is $x$
-if there is an edge between nodes $a$ and $b$ with weight $x$.
-All other distances are infinite.
+Ban đầu, khoảng cách từ mỗi đỉnh tới chính nó là $0$,
+và khoảng cách giữa hai đỉnh $a$ và $b$ là $x$
+nếu có một cạnh giữa $a$ và $b$ với trọng số $x$.
+Mọi khoảng cách khác là vô cực.
 
-In this graph, the initial array is as follows:
+Trong đồ thị này, mảng ban đầu như sau:
 \begin{center}
 \begin{tabular}{r|rrrrr}
  & 1 & 2 & 3 & 4 & 5 \\
@@ -659,16 +634,16 @@ In this graph, the initial array is as follows:
 \end{tabular}
 \end{center}
 \vspace{10pt}
-The algorithm consists of consecutive rounds.
-On each round, the algorithm selects a new node
-that can act as an intermediate node in paths from now on,
-and distances are reduced using this node.
+Thuật toán gồm các vòng liên tiếp.
+Ở mỗi vòng, thuật toán chọn một đỉnh mới
+có thể đóng vai trò đỉnh trung gian trên các đường đi từ lúc này,
+và các khoảng cách được giảm bằng đỉnh đó.
 
-On the first round, node 1 is the new intermediate node.
-There is a new path between nodes 2 and 4
-with length 14, because node 1 connects them.
-There is also a new path 
-between nodes 2 and 5 with length 6.
+Ở vòng đầu tiên, đỉnh 1 là đỉnh trung gian mới.
+Có một đường đi mới giữa các đỉnh 2 và 4
+có độ dài 14, vì đỉnh 1 nối chúng lại.
+Cũng có một đường đi mới
+giữa các đỉnh 2 và 5 có độ dài 6.
 
 \begin{center}
 \begin{tabular}{r|rrrrr}
@@ -683,9 +658,9 @@ between nodes 2 and 5 with length 6.
 \end{center}
 \vspace{10pt}
 
-On the second round, node 2 is the new intermediate node.
-This creates new paths between nodes 1 and 3
-and between nodes 3 and 5:
+Ở vòng thứ hai, đỉnh 2 là đỉnh trung gian mới.
+Điều này tạo ra các đường đi mới giữa các đỉnh 1 và 3
+và giữa các đỉnh 3 và 5:
 
 \begin{center}
 \begin{tabular}{r|rrrrr}
@@ -700,8 +675,8 @@ and between nodes 3 and 5:
 \end{center}
 \vspace{10pt}
 
-On the third round, node 3 is the new intermediate round.
-There is a new path between nodes 2 and 4:
+Ở vòng thứ ba, đỉnh 3 là đỉnh trung gian mới.
+Có một đường đi mới giữa các đỉnh 2 và 4:
 
 \begin{center}
 \begin{tabular}{r|rrrrr}
@@ -716,10 +691,10 @@ There is a new path between nodes 2 and 4:
 \end{center}
 \vspace{10pt}
 
-The algorithm continues like this,
-until all nodes have been appointed intermediate nodes.
-After the algorithm has finished, the array contains
-the minimum distances between any two nodes:
+Thuật toán tiếp tục như vậy
+cho tới khi tất cả các đỉnh đã được chọn làm đỉnh trung gian.
+Sau khi thuật toán kết thúc, mảng chứa
+khoảng cách nhỏ nhất giữa mọi cặp đỉnh:
 
 \begin{center}
 \begin{tabular}{r|rrrrr}
@@ -733,9 +708,9 @@ the minimum distances between any two nodes:
 \end{tabular}
 \end{center}
 
-For example, the array tells us that the
-shortest distance between nodes 2 and 4 is 8.
-This corresponds to the following path:
+Ví dụ, mảng cho biết rằng
+khoảng cách ngắn nhất giữa các đỉnh 2 và 4 là 8.
+Điều này tương ứng với đường đi sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -758,16 +733,15 @@ This corresponds to the following path:
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Implementation}
+\subsubsection{Cài đặt}
 
-The advantage of the
-Floyd–Warshall algorithm that it is
-easy to implement.
-The following code constructs a
-distance matrix where $\texttt{distance}[a][b]$
-is the shortest distance between nodes $a$ and $b$.
-First, the algorithm initializes \texttt{distance}
-using the adjacency matrix \texttt{adj} of the graph:
+Ưu điểm của thuật toán Floyd–Warshall là
+nó dễ cài đặt.
+Đoạn mã sau xây dựng một ma trận khoảng cách,
+trong đó $\texttt{distance}[a][b]$
+là khoảng cách ngắn nhất giữa hai đỉnh $a$ và $b$.
+Đầu tiên, thuật toán khởi tạo \texttt{distance}
+bằng ma trận kề \texttt{adj} của đồ thị:
 
 \begin{lstlisting}
 for (int i = 1; i <= n; i++) {
@@ -778,7 +752,7 @@ for (int i = 1; i <= n; i++) {
     }
 }
 \end{lstlisting}
-After this, the shortest distances can be found as follows:
+Sau đó, các khoảng cách ngắn nhất có thể được tìm như sau:
 \begin{lstlisting}
 for (int k = 1; k <= n; k++) {
     for (int i = 1; i <= n; i++) {
@@ -790,13 +764,12 @@ for (int k = 1; k <= n; k++) {
 }
 \end{lstlisting}
 
-The time complexity of the algorithm is $O(n^3)$,
-because it contains three nested loops
-that go through the nodes of the graph.
+Độ phức tạp thời gian của thuật toán là $O(n^3)$,
+vì nó chứa ba vòng lặp lồng nhau
+duyệt qua các đỉnh của đồ thị.
 
-Since the implementation of the Floyd–Warshall
-algorithm is simple, the algorithm can be
-a good choice even if it is only needed to find a
-single shortest path in the graph.
-However, the algorithm can only be used when the graph
-is so small that a cubic time complexity is fast enough.
+Vì cài đặt thuật toán Floyd–Warshall đơn giản,
+thuật toán có thể là một lựa chọn tốt ngay cả khi
+ta chỉ cần tìm một đường đi ngắn nhất duy nhất trong đồ thị.
+Tuy nhiên, thuật toán chỉ có thể dùng khi đồ thị
+đủ nhỏ để độ phức tạp bậc ba chạy đủ nhanh.
